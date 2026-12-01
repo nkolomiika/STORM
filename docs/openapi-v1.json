@@ -7001,6 +7001,104 @@
         }
       }
     },
+    "/api/v1/projects/{project_id}/hosts/{host_id}/endpoint-group": {
+      "put": {
+        "tags": [
+          "assets"
+        ],
+        "summary": "Set Endpoint Group Host",
+        "description": "Меняет адрес группы эндпоинтов в пределах доступного проекта.",
+        "operationId": "set_endpoint_group_host_api_v1_projects__project_id__hosts__host_id__endpoint_group_put",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "host_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Host Id"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Origin"
+            }
+          },
+          {
+            "name": "access_token",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EndpointGroupHostUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Set Endpoint Group Host Api V1 Projects  Project Id  Hosts  Host Id  Endpoint Group Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/projects/{project_id}/hosts/{host_id}/endpoints/{endpoint_id}": {
       "put": {
         "tags": [
@@ -12134,6 +12232,21 @@
         },
         "type": "object",
         "title": "EndpointCreate"
+      },
+      "EndpointGroupHostUpdate": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Hostname"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hostname"
+        ],
+        "title": "EndpointGroupHostUpdate"
       },
       "EndpointOut": {
         "properties": {

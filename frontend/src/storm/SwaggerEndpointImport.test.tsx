@@ -5,14 +5,22 @@ import { useToastStore } from "../store";
 
 describe("Swagger upload dialog", () => {
   beforeEach(() => useToastStore.setState({ toasts: [] }));
-  it("opens a modal and parses dropped JSON using unknown for missing hosts", async () => {
+  it("opens a host picker before applying a hostless specification", async () => {
     const parsed = vi.fn();
-    render(<SwaggerEndpointImport onParsed={parsed} />);
+    render(<SwaggerEndpointImport hosts={["api.example"]} onParsed={parsed} />);
     fireEvent.click(screen.getByRole("button", { name: "Upload Swagger JSON" }));
     const dialog = screen.getByRole("dialog", { name: "Upload Swagger JSON" });
     const file = new File([JSON.stringify({ openapi: "3.1.0", paths: { "/pets": { get: {} } } })], "api.json", { type: "application/json" });
     fireEvent.drop(within(dialog).getByRole("button", { name: "Drop Swagger JSON here" }), { dataTransfer: { files: [file] } });
-    await waitFor(() => expect(parsed).toHaveBeenCalledWith(["GET https://unknown/pets"]));
+    const host = await screen.findByRole("combobox", { name: "Host" });
+    expect(parsed).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Use this host" })).toBeDisabled();
+    fireEvent.change(host, { target: { value: "ftp://invalid.example" } });
+    expect(screen.getByRole("button", { name: "Use this host" })).toBeDisabled();
+    fireEvent.change(host, { target: { value: "api" } });
+    fireEvent.click(screen.getByRole("option", { name: "api.example" }));
+    fireEvent.click(screen.getByRole("button", { name: "Use this host" }));
+    expect(parsed).toHaveBeenCalledExactlyOnceWith(["GET https://api.example/pets"]);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
   it("keeps the dialog open and reports malformed JSON as a toast", async () => {

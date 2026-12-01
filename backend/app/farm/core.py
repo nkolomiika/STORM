@@ -127,7 +127,7 @@ def parse_token(token: str) -> tuple[str, bool, int | None, str | None] | None:
     if scheme is not None and scheme not in ("http", "https"):
         return None  # ftp:// и прочее — не веб, отклоняем
     host = split.hostname
-    if not host:
+    if not host or "%" in host:
         return None
     host = host.lower().rstrip(".")
     try:
@@ -139,7 +139,7 @@ def parse_token(token: str) -> tuple[str, bool, int | None, str | None] | None:
 
     is_ip = False
     try:
-        ipaddress.ip_address(host)
+        host = str(ipaddress.ip_address(host))
         is_ip = True
     except ValueError:
         try:

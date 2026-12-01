@@ -2,11 +2,11 @@
 
 Сгенерировано из объявлений кода. [Правила чтения](../../../../METHODS.md).
 
-Методов и именованных функций: **5**.
+Методов и именованных функций: **6**.
 
 ## readJson
 
-[frontend/src/storm/SwaggerEndpointImport.tsx:11](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L11)
+[frontend/src/storm/SwaggerEndpointImport.tsx:13](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L13)
 
 ```typescript
 readJson(file: File) => Promise<unknown>
@@ -22,17 +22,17 @@ readJson(file: File) => Promise<unknown>
 
 ## SwaggerEndpointImport
 
-[frontend/src/storm/SwaggerEndpointImport.tsx:21](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L21)
+[frontend/src/storm/SwaggerEndpointImport.tsx:23](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L23)
 
 ```typescript
-SwaggerEndpointImport({ onParsed, disabled = false }: { disabled?: boolean; onParsed: (lines: string[]) => void }) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
+SwaggerEndpointImport({ onParsed, hosts = [], disabled = false }: { hosts?: string[]; disabled?: boolean; onParsed: (lines: string[]) => void }) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
 ```
 
-В теле вызывает `createPortal`, `t`, `useEffect`, `useRef`, `useState`, `useToastStore`.
+В теле вызывает `createPortal`, `parseHostOrigin`, `t`, `useEffect`, `useRef`, `useState`, `useToastStore`.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
-| `{ onParsed, disabled = false }` | `{ disabled?: boolean; onParsed: (lines: string[]) => void }` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
+| `{ onParsed, hosts = [], disabled = false }` | `{ hosts?: string[]; disabled?: boolean; onParsed: (lines: string[]) => void }` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
 
 Возвращает: `import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element`.
 
@@ -40,6 +40,7 @@ SwaggerEndpointImport({ onParsed, disabled = false }: { disabled?: boolean; onPa
 <summary>Прямые вызовы в теле</summary>
 
 - `createPortal`
+- `parseHostOrigin`
 - `t`
 - `useEffect`
 - `useRef`
@@ -50,13 +51,13 @@ SwaggerEndpointImport({ onParsed, disabled = false }: { disabled?: boolean; onPa
 
 ## SwaggerEndpointImport.close
 
-[frontend/src/storm/SwaggerEndpointImport.tsx:31](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L31)
+[frontend/src/storm/SwaggerEndpointImport.tsx:35](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L35)
 
 ```typescript
 close() => void
 ```
 
-В теле вызывает `setBusy`, `setOpen`.
+В теле вызывает `setBusy`, `setDragging`, `setHost`, `setOpen`, `setPending`.
 
 Возвращает: `void`.
 
@@ -64,19 +65,22 @@ close() => void
 <summary>Прямые вызовы в теле</summary>
 
 - `setBusy`
+- `setDragging`
+- `setHost`
 - `setOpen`
+- `setPending`
 
 </details>
 
 ## SwaggerEndpointImport.onKey
 
-[frontend/src/storm/SwaggerEndpointImport.tsx:34](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L34)
+[frontend/src/storm/SwaggerEndpointImport.tsx:38](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L38)
 
 ```typescript
 onKey(event: KeyboardEvent) => void
 ```
 
-В теле вызывает `setBusy`, `setOpen`.
+В теле вызывает `close`.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -87,20 +91,49 @@ onKey(event: KeyboardEvent) => void
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- `setBusy`
-- `setOpen`
+- `close`
+
+</details>
+
+## SwaggerEndpointImport.preview
+
+[frontend/src/storm/SwaggerEndpointImport.tsx:42](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L42)
+
+```typescript
+preview(documents: SwaggerDocument[], origin?: string) => void
+```
+
+В теле вызывает `close`, `getApiErrorMessage`, `onParsed`, `parseSwaggerDocuments`, `pushToast`, `setPending`, `t`.
+
+| Параметр | Тип | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `documents` | `SwaggerDocument[]` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
+| `origin` | `string` | `undefined (optional)` | Определяется именем/типом и контрактом вызывающего кода. |
+
+Возвращает: `void`.
+
+<details>
+<summary>Прямые вызовы в теле</summary>
+
+- `close`
+- `getApiErrorMessage`
+- `onParsed`
+- `parseSwaggerDocuments`
+- `pushToast`
+- `setPending`
+- `t`
 
 </details>
 
 ## SwaggerEndpointImport.load
 
-[frontend/src/storm/SwaggerEndpointImport.tsx:38](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L38)
+[frontend/src/storm/SwaggerEndpointImport.tsx:54](../../../../../frontend/src/storm/SwaggerEndpointImport.tsx#L54)
 
 ```typescript
 async load(files: File[]) => Promise<void>
 ```
 
-В теле вызывает `Promise.all`, `files.map`, `files.reduce`, `files.some`, `getApiErrorMessage`, `onParsed`, `parseSwaggerDocuments`, `pushToast`; полный список ниже.
+В теле вызывает `Promise.all`, `files.map`, `files.reduce`, `files.some`, `getApiErrorMessage`, `preview`, `pushToast`, `setBusy`; полный список ниже.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -123,11 +156,9 @@ new UserInputError(t("Choose JSON files"))
 - `files.reduce`
 - `files.some`
 - `getApiErrorMessage`
-- `onParsed`
-- `parseSwaggerDocuments`
+- `preview`
 - `pushToast`
 - `setBusy`
-- `setOpen`
 - `t`
 
 </details>

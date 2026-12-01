@@ -56,7 +56,7 @@ export function StormSelect({ value, options, onChange, id, placeholder }: Storm
       <button
         type="button"
         id={id}
-        className="clk"
+        className="finp clk"
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
@@ -66,7 +66,6 @@ export function StormSelect({ value, options, onChange, id, placeholder }: Storm
           display: "flex",
           alignItems: "center",
           gap: 9,
-          border: "1px solid var(--st-border)",
           borderRadius: 11,
           padding: "0 12px",
           background: "var(--st-surface)",

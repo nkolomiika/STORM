@@ -419,9 +419,11 @@ export async function updateProject(
   payload: {
     name?: string;
     folder?: string;
-    start_date?: string;
-    end_date?: string;
+    start_date?: string | null;
+    end_date?: string | null;
     status?: Project["status"];
+    appsec_components?: WorksRef[];
+    appsec_product_code?: string | null;
     appsec_component_code?: string | null;
     appsec_component_name?: string | null;
     appsec_version_code?: string | null;
@@ -708,6 +710,11 @@ export async function createEndpointComment(projectId: number, hostId: number, e
 export async function getEndpoints(projectId: number, hostId: number): Promise<Endpoint[]> {
   const { data } = await api.get<Endpoint[]>(`/projects/${projectId}/hosts/${hostId}/endpoints`);
   return data;
+}
+
+/** Переносит все эндпоинты между хостами одного проекта. */
+export async function setEndpointGroupHost(projectId: number, hostId: number, hostname: string): Promise<void> {
+  await api.put(`/projects/${projectId}/hosts/${hostId}/endpoint-group`, { hostname });
 }
 
 export async function createEndpoint(

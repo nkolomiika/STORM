@@ -653,6 +653,10 @@ class HostCreate(InputBaseModel):
         return self
 
 
+class EndpointGroupHostUpdate(InputBaseModel):
+    hostname: str = Field(min_length=1, max_length=255)
+
+
 class HostUpdate(InputBaseModel):
     ip_address: str | None = Field(default=None, max_length=45)
     ip_addresses: list[HostIpAddressCreate] | None = None

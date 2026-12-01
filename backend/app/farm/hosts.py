@@ -10,12 +10,13 @@ from app.farm.job_access import get_recon_job
 
 from datetime import UTC, datetime
 
-from sqlalchemy import and_, delete, select
+from sqlalchemy import and_, delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 from sqlalchemy.orm.attributes import set_committed_value
 
 from app.config import get_settings
+from app.asset_identity import lock_asset_addresses
 from app.enums import HostStatus, PortState, Protocol, ReconJobKind, ReconJobStatus
 from app.exceptions import NotFoundError, ValidationError
 from app.farm import core
@@ -79,13 +80,14 @@ class HostFarmService:
         self, project_id: int, tgt: ParsedTarget, r: ResolvedHost | None, status: HostStatus
     ) -> tuple[Host, bool]:
         ip_value = r.ip if (r and r.ip) else None
+        await lock_asset_addresses(self.db, project_id, [tgt.hostname])
         if tgt.is_ip:
             query = select(Host).options(selectinload(Host.ip_addresses)).where(
-                and_(Host.project_id == project_id, Host.ip_address == tgt.hostname)
+                and_(Host.project_id == project_id, Host.hostname.is_(None), Host.ip_address == tgt.hostname)
             )
         else:
             query = select(Host).options(selectinload(Host.ip_addresses)).where(
-                and_(Host.project_id == project_id, Host.hostname == tgt.hostname)
+                and_(Host.project_id == project_id, func.lower(func.rtrim(Host.hostname, ".")) == tgt.hostname)
             )
         existing = await self.db.scalar(query)
         if existing:
@@ -94,9 +96,9 @@ class HostFarmService:
         host = Host(
             project_id=project_id,
             hostname=None if tgt.is_ip else tgt.hostname,
-            ip_address=ip_value,
+            ip_address=tgt.hostname if tgt.is_ip else ip_value,
             status=status,
-            origin="host",
+            origin="ip" if tgt.is_ip else "host",
         )
         self.db.add(host)
         await self.db.flush()
@@ -361,23 +363,24 @@ class HostFarmService:
         ip_keys = [k for k, t in targets.items() if t.is_ip]
         existing: set[str] = set()
         if name_keys:
+            name = func.lower(func.rtrim(Host.hostname, "."))
             rows = await self.db.scalars(
-                select(Host.hostname).where(
-                    and_(Host.project_id == project_id, Host.hostname.in_(name_keys))
+                select(name).where(
+                    and_(Host.project_id == project_id, name.in_(name_keys))
                 )
             )
             existing.update(h for h in rows.all() if h)
         if ip_keys:
             rows = await self.db.scalars(
                 select(Host.ip_address).where(
-                    and_(Host.project_id == project_id, Host.ip_address.in_(ip_keys))
+                    and_(Host.project_id == project_id, Host.hostname.is_(None), Host.ip_address.in_(ip_keys))
                 )
             )
             existing.update(h for h in rows.all() if h)
         return existing
 
-    async def _ensure_skeletons(
-        self, project_id: int, targets: dict[str, ParsedTarget], existing: set[str], *, commit: bool = True
+    def _ensure_skeletons(
+        self, project_id: int, targets: dict[str, ParsedTarget], existing: set[str]
     ) -> None:
         """Заводит хосты-заготовки (status unknown) сразу, чтобы список показался
         мгновенно; статус/порты подтянет фоновый пробив. Уже добавленные (existing)
@@ -391,13 +394,9 @@ class HostFarmService:
                     hostname=None if tgt.is_ip else hostname,
                     ip_address=hostname if tgt.is_ip else None,
                     status=HostStatus.UNKNOWN,
-                    origin="host",
+                    origin="ip" if tgt.is_ip else "host",
                 )
             )
-        if commit:
-            await self.db.commit()
-        else:
-            await self.db.flush()
 
     async def create_job(self, project_id: int, raw: str, actor_id: int, *, probe_existing: bool = False, commit: bool = True) -> HostFarmJob:
         """Ставит пробив; probe_existing включает только что созданный CRUD-хост.
@@ -412,11 +411,12 @@ class HostFarmService:
             raise ValidationError("Не удалось распознать ни одного хоста")
         # Существующие цели фиксируем ДО заготовок: иначе заготовка этой же задачи
         # выглядела бы как «уже добавленная». Воркер исключит их из пробива.
+        await lock_asset_addresses(self.db, project_id, targets)
         present = await self._existing_target_keys(project_id, targets)
         existing = set() if probe_existing else present
         new_count = len(targets) - len(existing)
         # Заготовки создаём синхронно в запросе — фронт после ответа сразу видит хосты.
-        await self._ensure_skeletons(project_id, targets, present, commit=commit)
+        self._ensure_skeletons(project_id, targets, present)
         job = HostFarmJob(
             project_id=project_id,
             created_by=actor_id,

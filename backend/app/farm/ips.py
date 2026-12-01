@@ -21,6 +21,7 @@ from sqlalchemy.orm import selectinload
 from sqlalchemy.orm.attributes import set_committed_value
 
 from app.config import get_settings
+from app.asset_identity import lock_asset_addresses
 from app.enums import HostStatus, ReconJobKind, ReconJobStatus
 from app.exceptions import ValidationError
 from app.farm import core
@@ -28,7 +29,7 @@ from app.farm.core import ParsedTarget, ProbeResult
 from app.farm.fingerprint import Tech, detect_services
 from app.farm.hosts import HostFarmService
 from app.farm.resolver import ResolvedHost, ResolvedName, ReverseResult, reverse_resolve
-from app.models import Host, HostFarmJob, HostIpAddress, ProjectHiddenIp
+from app.models import Host, HostFarmJob, ProjectHiddenIp
 from app.schemas import HostFarmPortResult, IpFarmIpResult, IpFarmResult
 from app.ws_manager import ws_manager
 
@@ -65,13 +66,12 @@ class IpFarmService(HostFarmService):
         if not ip_keys:
             return set()
         rows = await self.db.scalars(
-            select(HostIpAddress.ip_address)
-            .join(Host, Host.id == HostIpAddress.host_id)
+            select(Host.ip_address)
             .where(
                 and_(
                     Host.project_id == project_id,
-                    Host.origin == "ip",
-                    HostIpAddress.ip_address.in_(ip_keys),
+                    Host.hostname.is_(None),
+                    Host.ip_address.in_(ip_keys),
                 )
             )
         )
@@ -113,20 +113,21 @@ class IpFarmService(HostFarmService):
 
         Возвращает (host, host_created, attached_to_existing).
         """
+        await lock_asset_addresses(self.db, project_id, [ip])
         existing = await self.db.scalar(
             select(Host)
             .options(selectinload(Host.ip_addresses))
-            .join(HostIpAddress, HostIpAddress.host_id == Host.id)
             .where(
                 and_(
                     Host.project_id == project_id,
-                    Host.origin == "ip",
-                    HostIpAddress.ip_address == ip,
+                    Host.hostname.is_(None),
+                    Host.ip_address == ip,
                 )
             )
-            .order_by(Host.created_at)
+            .order_by(Host.origin.desc(), Host.id)
         )
         if existing is not None:
+            existing.origin = "ip"
             return existing, False, True
 
         host = Host(
@@ -298,17 +299,19 @@ class IpFarmService(HostFarmService):
             raise ValidationError("Не удалось распознать ни одного IP-адреса")
         # Явное «Add IPs» снимает адреса со скрытия: если пользователь раньше удалил
         # адрес из списка IP, повторное добавление возвращает его в список.
+        await lock_asset_addresses(self.db, project_id, targets)
         await self.db.execute(
             delete(ProjectHiddenIp).where(
                 and_(ProjectHiddenIp.project_id == project_id, ProjectHiddenIp.ip_address.in_(list(targets.keys())))
             )
         )
         # Уже добавленные адреса фиксируем синхронно — воркер исключит их из пробива.
-        existing = set() if force else await self._existing_target_keys(project_id, targets)
+        present = await self._existing_target_keys(project_id, targets)
+        existing = set() if force else present
         new_count = len(targets) - len(existing)
-        # Заготовок, в отличие от фермы хостов, не создаём: до обратного резолва
-        # неизвестно, заводить ли новый Host или подшить адрес к существующему.
-        # Строки всё равно появляются по ходу — _persist_ips коммитит поадресно.
+        # Резервируем владельца адреса в транзакции задания. Импорт эндпоинтов
+        # переиспользует этот ID, даже если воркер ещё не записал результаты.
+        self._ensure_skeletons(project_id, targets, present)
         job = HostFarmJob(
             project_id=project_id,
             created_by=actor_id,

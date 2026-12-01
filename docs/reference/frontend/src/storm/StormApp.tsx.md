@@ -2,11 +2,11 @@
 
 Сгенерировано из объявлений кода. [Правила чтения](../../../../METHODS.md).
 
-Методов и именованных функций: **326**.
+Методов и именованных функций: **323**.
 
 ## getApiErrorMessage
 
-[frontend/src/storm/StormApp.tsx:201](../../../../../frontend/src/storm/StormApp.tsx#L201)
+[frontend/src/storm/StormApp.tsx:204](../../../../../frontend/src/storm/StormApp.tsx#L204)
 
 ```typescript
 getApiErrorMessage(error: unknown, fallback: string) => string
@@ -31,7 +31,7 @@ getApiErrorMessage(error: unknown, fallback: string) => string
 
 ## stop
 
-[frontend/src/storm/StormApp.tsx:729](../../../../../frontend/src/storm/StormApp.tsx#L729)
+[frontend/src/storm/StormApp.tsx:732](../../../../../frontend/src/storm/StormApp.tsx#L732)
 
 ```typescript
 stop(e: { stopPropagation: () => void }) => void
@@ -54,7 +54,7 @@ stop(e: { stopPropagation: () => void }) => void
 
 ## cap
 
-[frontend/src/storm/StormApp.tsx:730](../../../../../frontend/src/storm/StormApp.tsx#L730)
+[frontend/src/storm/StormApp.tsx:733](../../../../../frontend/src/storm/StormApp.tsx#L733)
 
 ```typescript
 cap(s: string) => string
@@ -79,7 +79,7 @@ cap(s: string) => string
 
 ## Collapse
 
-[frontend/src/storm/StormApp.tsx:739](../../../../../frontend/src/storm/StormApp.tsx#L739)
+[frontend/src/storm/StormApp.tsx:742](../../../../../frontend/src/storm/StormApp.tsx#L742)
 
 ```typescript
 Collapse({ open, children }: { open: boolean; children: ReactNode }) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -95,7 +95,7 @@ Collapse({ open, children }: { open: boolean; children: ReactNode }) => import("
 
 ## FilePreview
 
-[frontend/src/storm/StormApp.tsx:752](../../../../../frontend/src/storm/StormApp.tsx#L752)
+[frontend/src/storm/StormApp.tsx:755](../../../../../frontend/src/storm/StormApp.tsx#L755)
 
 ```typescript
 FilePreview({ file, onClose }: { file: ApiVulnFile; onClose: () => void }) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").ReactPortal
@@ -124,7 +124,7 @@ FilePreview({ file, onClose }: { file: ApiVulnFile; onClose: () => void }) => im
 
 ## toggleIn
 
-[frontend/src/storm/StormApp.tsx:826](../../../../../frontend/src/storm/StormApp.tsx#L826)
+[frontend/src/storm/StormApp.tsx:829](../../../../../frontend/src/storm/StormApp.tsx#L829)
 
 ```typescript
 toggleIn<T>(arr: T[], v: T) => T[]
@@ -149,7 +149,7 @@ Multi-select filter toggle: add the value if absent, drop it if already held.
 
 ## fstr
 
-[frontend/src/storm/StormApp.tsx:828](../../../../../frontend/src/storm/StormApp.tsx#L828)
+[frontend/src/storm/StormApp.tsx:831](../../../../../frontend/src/storm/StormApp.tsx#L831)
 
 ```typescript
 fstr(v: string | string[] | undefined) => string
@@ -165,7 +165,7 @@ Coerce an editor-form value (string or tag-array) to a plain string.
 
 ## toDispDate
 
-[frontend/src/storm/StormApp.tsx:831](../../../../../frontend/src/storm/StormApp.tsx#L831)
+[frontend/src/storm/StormApp.tsx:834](../../../../../frontend/src/storm/StormApp.tsx#L834)
 
 ```typescript
 toDispDate(s?: string) => string
@@ -189,7 +189,7 @@ dd.mm.yyyy → yyyy-mm-dd (for <input type=date>) and back.
 
 ## fmtDateTime
 
-[frontend/src/storm/StormApp.tsx:838](../../../../../frontend/src/storm/StormApp.tsx#L838)
+[frontend/src/storm/StormApp.tsx:841](../../../../../frontend/src/storm/StormApp.tsx#L841)
 
 ```typescript
 fmtDateTime(s?: string | null) => string
@@ -220,7 +220,7 @@ ISO-таймстамп → «ДД.ММ.ГГГГ, ЧЧ:ММ» (привлекат
 
 ## fmtDateTime.p
 
-[frontend/src/storm/StormApp.tsx:842](../../../../../frontend/src/storm/StormApp.tsx#L842)
+[frontend/src/storm/StormApp.tsx:845](../../../../../frontend/src/storm/StormApp.tsx#L845)
 
 ```typescript
 p(n: number) => string
@@ -244,7 +244,7 @@ p(n: number) => string
 
 ## pathFor
 
-[frontend/src/storm/StormApp.tsx:853](../../../../../frontend/src/storm/StormApp.tsx#L853)
+[frontend/src/storm/StormApp.tsx:856](../../../../../frontend/src/storm/StormApp.tsx#L856)
 
 ```typescript
 pathFor(s: { view: ViewId; nav: NavId; openProjectId: number | null; section: SectionId; reconView: ReconView; profileTab: ProfileTab; openVulnId: number | null; openNoteId: number | null; openHostId: number | null; openIp: string | null; openJsFileId: number | null; tasksOpenKey: string | null; }) => string
@@ -272,7 +272,7 @@ parsed back there, or the round-trip through the router will drop it.
 
 ## navStateFromPath
 
-[frontend/src/storm/StormApp.tsx:890](../../../../../frontend/src/storm/StormApp.tsx#L890)
+[frontend/src/storm/StormApp.tsx:893](../../../../../frontend/src/storm/StormApp.tsx#L893)
 
 ```typescript
 navStateFromPath(path: string) => Partial<StormState>
@@ -301,7 +301,7 @@ Parse a URL path back into the navigation-state fields it encodes.
 
 ## navStateFromPath.entityId
 
-[frontend/src/storm/StormApp.tsx:910](../../../../../frontend/src/storm/StormApp.tsx#L910)
+[frontend/src/storm/StormApp.tsx:913](../../../../../frontend/src/storm/StormApp.tsx#L913)
 
 ```typescript
 entityId() => number | null
@@ -321,7 +321,7 @@ entityId() => number | null
 
 ## avatarLetter
 
-[frontend/src/storm/StormApp.tsx:958](../../../../../frontend/src/storm/StormApp.tsx#L958)
+[frontend/src/storm/StormApp.tsx:961](../../../../../frontend/src/storm/StormApp.tsx#L961)
 
 ```typescript
 avatarLetter(username: string) => string
@@ -346,7 +346,7 @@ avatarLetter(username: string) => string
 
 ## computeCvss4
 
-[frontend/src/storm/StormApp.tsx:971](../../../../../frontend/src/storm/StormApp.tsx#L971)
+[frontend/src/storm/StormApp.tsx:974](../../../../../frontend/src/storm/StormApp.tsx#L974)
 
 ```typescript
 computeCvss4(vector?: string) => { score: number; sev: Severity } | null
@@ -380,7 +380,7 @@ CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N давала 8.8
 
 ## renderMarkdown
 
-[frontend/src/storm/StormApp.tsx:980](../../../../../frontend/src/storm/StormApp.tsx#L980)
+[frontend/src/storm/StormApp.tsx:983](../../../../../frontend/src/storm/StormApp.tsx#L983)
 
 ```typescript
 renderMarkdown(src: string) => ReactNode
@@ -396,7 +396,7 @@ renderMarkdown(src: string) => ReactNode
 
 ## cumulativeSpark
 
-[frontend/src/storm/StormApp.tsx:998](../../../../../frontend/src/storm/StormApp.tsx#L998)
+[frontend/src/storm/StormApp.tsx:1001](../../../../../frontend/src/storm/StormApp.tsx#L1001)
 
 ```typescript
 cumulativeSpark(timestamps: (string | null | undefined)[], startMs: number, endMs: number, w = 111, h = 30, pad = 3) => string
@@ -442,7 +442,7 @@ renders something meaningful.
 
 ## sparkArea
 
-[frontend/src/storm/StormApp.tsx:1046](../../../../../frontend/src/storm/StormApp.tsx#L1046)
+[frontend/src/storm/StormApp.tsx:1049](../../../../../frontend/src/storm/StormApp.tsx#L1049)
 
 ```typescript
 sparkArea(points: string, w: number, h = 30) => string
@@ -460,7 +460,7 @@ sparkArea(points: string, w: number, h = 30) => string
 
 ## toStormMethod
 
-[frontend/src/storm/StormApp.tsx:1060](../../../../../frontend/src/storm/StormApp.tsx#L1060)
+[frontend/src/storm/StormApp.tsx:1063](../../../../../frontend/src/storm/StormApp.tsx#L1063)
 
 ```typescript
 toStormMethod(m: ApiEndpoint["method"]) => Method
@@ -483,7 +483,7 @@ toStormMethod(m: ApiEndpoint["method"]) => Method
 
 ## isFarmJobInFlight
 
-[frontend/src/storm/StormApp.tsx:1066](../../../../../frontend/src/storm/StormApp.tsx#L1066)
+[frontend/src/storm/StormApp.tsx:1069](../../../../../frontend/src/storm/StormApp.tsx#L1069)
 
 ```typescript
 isFarmJobInFlight(status: string) => boolean
@@ -500,7 +500,7 @@ pre-run states — a job sits there until the worker picks it off the queue.
 
 ## toStormPort
 
-[frontend/src/storm/StormApp.tsx:1071](../../../../../frontend/src/storm/StormApp.tsx#L1071)
+[frontend/src/storm/StormApp.tsx:1074](../../../../../frontend/src/storm/StormApp.tsx#L1074)
 
 ```typescript
 toStormPort(p: ApiPortWithServices) => Host["ports"][number]
@@ -523,7 +523,7 @@ Ports live under each IP on the backend; Storm shows them flat per host.
 
 ## toStormPorts
 
-[frontend/src/storm/StormApp.tsx:1082](../../../../../frontend/src/storm/StormApp.tsx#L1082)
+[frontend/src/storm/StormApp.tsx:1085](../../../../../frontend/src/storm/StormApp.tsx#L1085)
 
 ```typescript
 toStormPorts(h: ApiHost) => Host["ports"]
@@ -546,7 +546,7 @@ toStormPorts(h: ApiHost) => Host["ports"]
 
 ## toStormHost
 
-[frontend/src/storm/StormApp.tsx:1086](../../../../../frontend/src/storm/StormApp.tsx#L1086)
+[frontend/src/storm/StormApp.tsx:1089](../../../../../frontend/src/storm/StormApp.tsx#L1089)
 
 ```typescript
 toStormHost(h: ApiHost, endpoints: Endpoint[] = []) => Host
@@ -571,7 +571,7 @@ toStormHost(h: ApiHost, endpoints: Endpoint[] = []) => Host
 
 ## toStormVuln
 
-[frontend/src/storm/StormApp.tsx:1107](../../../../../frontend/src/storm/StormApp.tsx#L1107)
+[frontend/src/storm/StormApp.tsx:1112](../../../../../frontend/src/storm/StormApp.tsx#L1112)
 
 ```typescript
 toStormVuln(v: ApiVulnerability, hostName: string) => Vuln
@@ -595,7 +595,7 @@ Backend workflow steps carry ids/endpoints/images; Storm's editor shows the text
 
 ## toStormNote
 
-[frontend/src/storm/StormApp.tsx:1138](../../../../../frontend/src/storm/StormApp.tsx#L1138)
+[frontend/src/storm/StormApp.tsx:1143](../../../../../frontend/src/storm/StormApp.tsx#L1143)
 
 ```typescript
 toStormNote(n: ProjectNote) => Note
@@ -619,7 +619,7 @@ toStormNote(n: ProjectNote) => Note
 
 ## toStormCred
 
-[frontend/src/storm/StormApp.tsx:1148](../../../../../frontend/src/storm/StormApp.tsx#L1148)
+[frontend/src/storm/StormApp.tsx:1153](../../../../../frontend/src/storm/StormApp.tsx#L1153)
 
 ```typescript
 toStormCred(c: ApiProjectCredential) => Cred
@@ -643,7 +643,7 @@ toStormCred(c: ApiProjectCredential) => Cred
 
 ## toStormMember
 
-[frontend/src/storm/StormApp.tsx:1160](../../../../../frontend/src/storm/StormApp.tsx#L1160)
+[frontend/src/storm/StormApp.tsx:1165](../../../../../frontend/src/storm/StormApp.tsx#L1165)
 
 ```typescript
 toStormMember(m: ApiProjectMember, idx: number) => Member
@@ -667,7 +667,7 @@ toStormMember(m: ApiProjectMember, idx: number) => Member
 
 ## actDetail
 
-[frontend/src/storm/StormApp.tsx:1238](../../../../../frontend/src/storm/StormApp.tsx#L1238)
+[frontend/src/storm/StormApp.tsx:1243](../../../../../frontend/src/storm/StormApp.tsx#L1243)
 
 ```typescript
 actDetail(a: ProjectActivityItem, k: string) => string
@@ -691,7 +691,7 @@ actDetail(a: ProjectActivityItem, k: string) => string
 
 ## activityLine
 
-[frontend/src/storm/StormApp.tsx:1253](../../../../../frontend/src/storm/StormApp.tsx#L1253)
+[frontend/src/storm/StormApp.tsx:1258](../../../../../frontend/src/storm/StormApp.tsx#L1258)
 
 ```typescript
 activityLine(a: ProjectActivityItem, resolve: ActivityResolver) => ActivityLine
@@ -721,7 +721,7 @@ activityLine(a: ProjectActivityItem, resolve: ActivityResolver) => ActivityLine
 
 ## activitySubject
 
-[frontend/src/storm/StormApp.tsx:1299](../../../../../frontend/src/storm/StormApp.tsx#L1299)
+[frontend/src/storm/StormApp.tsx:1304](../../../../../frontend/src/storm/StormApp.tsx#L1304)
 
 ```typescript
 activitySubject(type: string, n: number) => string
@@ -746,7 +746,7 @@ What the action applied to, straight after the verb: "3 IP addresses", "finding"
 
 ## groupActivity
 
-[frontend/src/storm/StormApp.tsx:1308](../../../../../frontend/src/storm/StormApp.tsx#L1308)
+[frontend/src/storm/StormApp.tsx:1313](../../../../../frontend/src/storm/StormApp.tsx#L1313)
 
 ```typescript
 groupActivity(items: ProjectActivityItem[], resolve: ActivityResolver = () => null) => ActivityGroup[]
@@ -772,7 +772,7 @@ groupActivity(items: ProjectActivityItem[], resolve: ActivityResolver = () => nu
 
 ## groupActivity.flush
 
-[frontend/src/storm/StormApp.tsx:1311](../../../../../frontend/src/storm/StormApp.tsx#L1311)
+[frontend/src/storm/StormApp.tsx:1316](../../../../../frontend/src/storm/StormApp.tsx#L1316)
 
 ```typescript
 flush() => void
@@ -797,7 +797,7 @@ flush() => void
 
 ## elapsedPct
 
-[frontend/src/storm/StormApp.tsx:1358](../../../../../frontend/src/storm/StormApp.tsx#L1358)
+[frontend/src/storm/StormApp.tsx:1363](../../../../../frontend/src/storm/StormApp.tsx#L1363)
 
 ```typescript
 elapsedPct(startISO: string, endISO: string) => number
@@ -826,7 +826,7 @@ Percentage of the engagement window that has elapsed (the overview progress bar)
 
 ## StormApp
 
-[frontend/src/storm/StormApp.tsx:1366](../../../../../frontend/src/storm/StormApp.tsx#L1366)
+[frontend/src/storm/StormApp.tsx:1371](../../../../../frontend/src/storm/StormApp.tsx#L1371)
 
 ```typescript
 StormApp() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -879,6 +879,7 @@ StormApp() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_mo
 - `efCfg.filter`
 - `efCfg.map`
 - `elapsedPct`
+- `emptyAppsecFields`
 - `endpointGroups.reduce`
 - `fileBase`
 - `fstr`
@@ -950,7 +951,7 @@ StormApp() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_mo
 
 ## StormApp.sync
 
-[frontend/src/storm/StormApp.tsx:1370](../../../../../frontend/src/storm/StormApp.tsx#L1370)
+[frontend/src/storm/StormApp.tsx:1375](../../../../../frontend/src/storm/StormApp.tsx#L1375)
 
 ```typescript
 sync() => void
@@ -969,7 +970,7 @@ sync() => void
 
 ## StormApp.setState
 
-[frontend/src/storm/StormApp.tsx:1387](../../../../../frontend/src/storm/StormApp.tsx#L1387)
+[frontend/src/storm/StormApp.tsx:1392](../../../../../frontend/src/storm/StormApp.tsx#L1392)
 
 ```typescript
 setState(patch: Partial<StormState> | ((s: StormState) => Partial<StormState>)) => void
@@ -992,7 +993,7 @@ setState(patch: Partial<StormState> | ((s: StormState) => Partial<StormState>)) 
 
 ## StormApp.toggle
 
-[frontend/src/storm/StormApp.tsx:1389](../../../../../frontend/src/storm/StormApp.tsx#L1389)
+[frontend/src/storm/StormApp.tsx:1394](../../../../../frontend/src/storm/StormApp.tsx#L1394)
 
 ```typescript
 toggle(k: keyof StormState) => void
@@ -1015,7 +1016,7 @@ toggle(k: keyof StormState) => void
 
 ## StormApp.clearAvatarPick
 
-[frontend/src/storm/StormApp.tsx:1426](../../../../../frontend/src/storm/StormApp.tsx#L1426)
+[frontend/src/storm/StormApp.tsx:1431](../../../../../frontend/src/storm/StormApp.tsx#L1431)
 
 ```typescript
 clearAvatarPick() => void
@@ -1035,7 +1036,7 @@ clearAvatarPick() => void
 
 ## StormApp.onAvatarPick
 
-[frontend/src/storm/StormApp.tsx:1434](../../../../../frontend/src/storm/StormApp.tsx#L1434)
+[frontend/src/storm/StormApp.tsx:1439](../../../../../frontend/src/storm/StormApp.tsx#L1439)
 
 ```typescript
 onAvatarPick(e: ChangeEvent<HTMLInputElement>) => void
@@ -1062,7 +1063,7 @@ onAvatarPick(e: ChangeEvent<HTMLInputElement>) => void
 
 ## StormApp.saveAvatar
 
-[frontend/src/storm/StormApp.tsx:1453](../../../../../frontend/src/storm/StormApp.tsx#L1453)
+[frontend/src/storm/StormApp.tsx:1458](../../../../../frontend/src/storm/StormApp.tsx#L1458)
 
 ```typescript
 async saveAvatar(action: "upload" | "delete") => Promise<void>
@@ -1092,7 +1093,7 @@ async saveAvatar(action: "upload" | "delete") => Promise<void>
 
 ## StormApp.meAvatar
 
-[frontend/src/storm/StormApp.tsx:1475](../../../../../frontend/src/storm/StormApp.tsx#L1475)
+[frontend/src/storm/StormApp.tsx:1480](../../../../../frontend/src/storm/StormApp.tsx#L1480)
 
 ```typescript
 meAvatar(size: number, fontPx: number, text: string, src: string | null = authUser?.avatar_url ?? null) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -1111,7 +1112,7 @@ meAvatar(size: number, fontPx: number, text: string, src: string | null = authUs
 
 ## StormApp.handleProjectError
 
-[frontend/src/storm/StormApp.tsx:1479](../../../../../frontend/src/storm/StormApp.tsx#L1479)
+[frontend/src/storm/StormApp.tsx:1484](../../../../../frontend/src/storm/StormApp.tsx#L1484)
 
 ```typescript
 handleProjectError(e: unknown, fallback: string) => void
@@ -1138,7 +1139,7 @@ Any request that 403s for the open project flips the no-access screen on.
 
 ## StormApp.reloadProjects
 
-[frontend/src/storm/StormApp.tsx:1488](../../../../../frontend/src/storm/StormApp.tsx#L1488)
+[frontend/src/storm/StormApp.tsx:1493](../../../../../frontend/src/storm/StormApp.tsx#L1493)
 
 ```typescript
 reloadProjects() => void
@@ -1157,7 +1158,7 @@ reloadProjects() => void
 
 ## StormApp.reloadUsers
 
-[frontend/src/storm/StormApp.tsx:1588](../../../../../frontend/src/storm/StormApp.tsx#L1588)
+[frontend/src/storm/StormApp.tsx:1610](../../../../../frontend/src/storm/StormApp.tsx#L1610)
 
 ```typescript
 reloadUsers() => void
@@ -1176,7 +1177,7 @@ reloadUsers() => void
 
 ## StormApp.reloadHosts
 
-[frontend/src/storm/StormApp.tsx:1646](../../../../../frontend/src/storm/StormApp.tsx#L1646)
+[frontend/src/storm/StormApp.tsx:1668](../../../../../frontend/src/storm/StormApp.tsx#L1668)
 
 ```typescript
 reloadHosts() => void
@@ -1195,7 +1196,7 @@ reloadHosts() => void
 
 ## StormApp.reloadJsFiles
 
-[frontend/src/storm/StormApp.tsx:1688](../../../../../frontend/src/storm/StormApp.tsx#L1688)
+[frontend/src/storm/StormApp.tsx:1710](../../../../../frontend/src/storm/StormApp.tsx#L1710)
 
 ```typescript
 reloadJsFiles() => void
@@ -1214,7 +1215,7 @@ reloadJsFiles() => void
 
 ## StormApp.reloadJsFilesThrottled
 
-[frontend/src/storm/StormApp.tsx:1690](../../../../../frontend/src/storm/StormApp.tsx#L1690)
+[frontend/src/storm/StormApp.tsx:1712](../../../../../frontend/src/storm/StormApp.tsx#L1712)
 
 ```typescript
 reloadJsFilesThrottled() => void
@@ -1234,7 +1235,7 @@ reloadJsFilesThrottled() => void
 
 ## StormApp.hostFarmDoneToast
 
-[frontend/src/storm/StormApp.tsx:1738](../../../../../frontend/src/storm/StormApp.tsx#L1738)
+[frontend/src/storm/StormApp.tsx:1760](../../../../../frontend/src/storm/StormApp.tsx#L1760)
 
 ```typescript
 hostFarmDoneToast(r: NonNullable<ApiHostFarmJob["result"]>) => void
@@ -1258,7 +1259,7 @@ hostFarmDoneToast(r: NonNullable<ApiHostFarmJob["result"]>) => void
 
 ## StormApp.ipFarmDoneToast
 
-[frontend/src/storm/StormApp.tsx:1746](../../../../../frontend/src/storm/StormApp.tsx#L1746)
+[frontend/src/storm/StormApp.tsx:1768](../../../../../frontend/src/storm/StormApp.tsx#L1768)
 
 ```typescript
 ipFarmDoneToast(r: NonNullable<ApiIpFarmJob["result"]>) => void
@@ -1282,7 +1283,7 @@ ipFarmDoneToast(r: NonNullable<ApiIpFarmJob["result"]>) => void
 
 ## StormApp.update
 
-[frontend/src/storm/StormApp.tsx:1757](../../../../../frontend/src/storm/StormApp.tsx#L1757)
+[frontend/src/storm/StormApp.tsx:1779](../../../../../frontend/src/storm/StormApp.tsx#L1779)
 
 ```typescript
 update(next) => void
@@ -1309,7 +1310,7 @@ update(next) => void
 
 ## StormApp.retry
 
-[frontend/src/storm/StormApp.tsx:1763](../../../../../frontend/src/storm/StormApp.tsx#L1763)
+[frontend/src/storm/StormApp.tsx:1785](../../../../../frontend/src/storm/StormApp.tsx#L1785)
 
 ```typescript
 retry() => void
@@ -1328,7 +1329,7 @@ retry() => void
 
 ## StormApp.error
 
-[frontend/src/storm/StormApp.tsx:1764](../../../../../frontend/src/storm/StormApp.tsx#L1764)
+[frontend/src/storm/StormApp.tsx:1786](../../../../../frontend/src/storm/StormApp.tsx#L1786)
 
 ```typescript
 error(error) => void
@@ -1352,7 +1353,7 @@ error(error) => void
 
 ## StormApp.update
 
-[frontend/src/storm/StormApp.tsx:1769](../../../../../frontend/src/storm/StormApp.tsx#L1769)
+[frontend/src/storm/StormApp.tsx:1791](../../../../../frontend/src/storm/StormApp.tsx#L1791)
 
 ```typescript
 update(next) => void
@@ -1379,7 +1380,7 @@ update(next) => void
 
 ## StormApp.retry
 
-[frontend/src/storm/StormApp.tsx:1775](../../../../../frontend/src/storm/StormApp.tsx#L1775)
+[frontend/src/storm/StormApp.tsx:1797](../../../../../frontend/src/storm/StormApp.tsx#L1797)
 
 ```typescript
 retry() => void
@@ -1398,7 +1399,7 @@ retry() => void
 
 ## StormApp.error
 
-[frontend/src/storm/StormApp.tsx:1776](../../../../../frontend/src/storm/StormApp.tsx#L1776)
+[frontend/src/storm/StormApp.tsx:1798](../../../../../frontend/src/storm/StormApp.tsx#L1798)
 
 ```typescript
 error(error) => void
@@ -1422,7 +1423,7 @@ error(error) => void
 
 ## StormApp.update
 
-[frontend/src/storm/StormApp.tsx:1781](../../../../../frontend/src/storm/StormApp.tsx#L1781)
+[frontend/src/storm/StormApp.tsx:1803](../../../../../frontend/src/storm/StormApp.tsx#L1803)
 
 ```typescript
 update(next) => void
@@ -1450,7 +1451,7 @@ update(next) => void
 
 ## StormApp.retry
 
-[frontend/src/storm/StormApp.tsx:1787](../../../../../frontend/src/storm/StormApp.tsx#L1787)
+[frontend/src/storm/StormApp.tsx:1809](../../../../../frontend/src/storm/StormApp.tsx#L1809)
 
 ```typescript
 retry() => void
@@ -1469,7 +1470,7 @@ retry() => void
 
 ## StormApp.error
 
-[frontend/src/storm/StormApp.tsx:1788](../../../../../frontend/src/storm/StormApp.tsx#L1788)
+[frontend/src/storm/StormApp.tsx:1810](../../../../../frontend/src/storm/StormApp.tsx#L1810)
 
 ```typescript
 error(error) => void
@@ -1493,7 +1494,7 @@ error(error) => void
 
 ## StormApp.subdomainsOf
 
-[frontend/src/storm/StormApp.tsx:1797](../../../../../frontend/src/storm/StormApp.tsx#L1797)
+[frontend/src/storm/StormApp.tsx:1820](../../../../../frontend/src/storm/StormApp.tsx#L1820)
 
 ```typescript
 subdomainsOf(host: Host) => Host[]
@@ -1516,7 +1517,7 @@ subdomainsOf(host: Host) => Host[]
 
 ## StormApp.reloadMembers
 
-[frontend/src/storm/StormApp.tsx:1801](../../../../../frontend/src/storm/StormApp.tsx#L1801)
+[frontend/src/storm/StormApp.tsx:1824](../../../../../frontend/src/storm/StormApp.tsx#L1824)
 
 ```typescript
 reloadMembers() => void
@@ -1535,7 +1536,7 @@ reloadMembers() => void
 
 ## StormApp.reloadVulns
 
-[frontend/src/storm/StormApp.tsx:1831](../../../../../frontend/src/storm/StormApp.tsx#L1831)
+[frontend/src/storm/StormApp.tsx:1854](../../../../../frontend/src/storm/StormApp.tsx#L1854)
 
 ```typescript
 reloadVulns() => void
@@ -1554,7 +1555,7 @@ reloadVulns() => void
 
 ## StormApp.reloadNotes
 
-[frontend/src/storm/StormApp.tsx:1868](../../../../../frontend/src/storm/StormApp.tsx#L1868)
+[frontend/src/storm/StormApp.tsx:1891](../../../../../frontend/src/storm/StormApp.tsx#L1891)
 
 ```typescript
 reloadNotes() => void
@@ -1573,7 +1574,7 @@ reloadNotes() => void
 
 ## StormApp.reloadCreds
 
-[frontend/src/storm/StormApp.tsx:1894](../../../../../frontend/src/storm/StormApp.tsx#L1894)
+[frontend/src/storm/StormApp.tsx:1917](../../../../../frontend/src/storm/StormApp.tsx#L1917)
 
 ```typescript
 reloadCreds() => void
@@ -1592,7 +1593,7 @@ reloadCreds() => void
 
 ## StormApp.canExportFinding
 
-[frontend/src/storm/StormApp.tsx:1938](../../../../../frontend/src/storm/StormApp.tsx#L1938)
+[frontend/src/storm/StormApp.tsx:1961](../../../../../frontend/src/storm/StormApp.tsx#L1961)
 
 ```typescript
 canExportFinding(severity?: Severity) => boolean
@@ -1608,7 +1609,7 @@ canExportFinding(severity?: Severity) => boolean
 
 ## StormApp.findingExportHint
 
-[frontend/src/storm/StormApp.tsx:1939](../../../../../frontend/src/storm/StormApp.tsx#L1939)
+[frontend/src/storm/StormApp.tsx:1962](../../../../../frontend/src/storm/StormApp.tsx#L1962)
 
 ```typescript
 findingExportHint(severity?: Severity) => string
@@ -1631,7 +1632,7 @@ findingExportHint(severity?: Severity) => string
 
 ## StormApp.canDeleteProjectRow
 
-[frontend/src/storm/StormApp.tsx:1971](../../../../../frontend/src/storm/StormApp.tsx#L1971)
+[frontend/src/storm/StormApp.tsx:1994](../../../../../frontend/src/storm/StormApp.tsx#L1994)
 
 ```typescript
 canDeleteProjectRow(row: ApiProjectRow) => boolean
@@ -1647,7 +1648,7 @@ canDeleteProjectRow(row: ApiProjectRow) => boolean
 
 ## StormApp.selProjects
 
-[frontend/src/storm/StormApp.tsx:1977](../../../../../frontend/src/storm/StormApp.tsx#L1977)
+[frontend/src/storm/StormApp.tsx:2000](../../../../../frontend/src/storm/StormApp.tsx#L2000)
 
 ```typescript
 selProjects() => void
@@ -1666,7 +1667,7 @@ selProjects() => void
 
 ## StormApp.openProject
 
-[frontend/src/storm/StormApp.tsx:1989](../../../../../frontend/src/storm/StormApp.tsx#L1989)
+[frontend/src/storm/StormApp.tsx:2012](../../../../../frontend/src/storm/StormApp.tsx#L2012)
 
 ```typescript
 openProject(id: number) => void
@@ -1689,7 +1690,7 @@ openProject(id: number) => void
 
 ## StormApp.openProfile
 
-[frontend/src/storm/StormApp.tsx:1991](../../../../../frontend/src/storm/StormApp.tsx#L1991)
+[frontend/src/storm/StormApp.tsx:2014](../../../../../frontend/src/storm/StormApp.tsx#L2014)
 
 ```typescript
 openProfile() => void
@@ -1708,7 +1709,7 @@ openProfile() => void
 
 ## StormApp.selWSMembers
 
-[frontend/src/storm/StormApp.tsx:1992](../../../../../frontend/src/storm/StormApp.tsx#L1992)
+[frontend/src/storm/StormApp.tsx:2015](../../../../../frontend/src/storm/StormApp.tsx#L2015)
 
 ```typescript
 selWSMembers() => void
@@ -1727,7 +1728,7 @@ selWSMembers() => void
 
 ## StormApp.reloadActivity
 
-[frontend/src/storm/StormApp.tsx:1995](../../../../../frontend/src/storm/StormApp.tsx#L1995)
+[frontend/src/storm/StormApp.tsx:2018](../../../../../frontend/src/storm/StormApp.tsx#L2018)
 
 ```typescript
 reloadActivity() => void
@@ -1746,7 +1747,7 @@ reloadActivity() => void
 
 ## StormApp.loadActivity
 
-[frontend/src/storm/StormApp.tsx:1996](../../../../../frontend/src/storm/StormApp.tsx#L1996)
+[frontend/src/storm/StormApp.tsx:2019](../../../../../frontend/src/storm/StormApp.tsx#L2019)
 
 ```typescript
 loadActivity(pid: number) => void
@@ -1770,7 +1771,7 @@ loadActivity(pid: number) => void
 
 ## StormApp.setSection
 
-[frontend/src/storm/StormApp.tsx:2017](../../../../../frontend/src/storm/StormApp.tsx#L2017)
+[frontend/src/storm/StormApp.tsx:2040](../../../../../frontend/src/storm/StormApp.tsx#L2040)
 
 ```typescript
 setSection(s: SectionId) => void
@@ -1793,7 +1794,7 @@ A section tab always lands on that section's list, never on a card left open in 
 
 ## StormApp.selRecon
 
-[frontend/src/storm/StormApp.tsx:2019](../../../../../frontend/src/storm/StormApp.tsx#L2019)
+[frontend/src/storm/StormApp.tsx:2042](../../../../../frontend/src/storm/StormApp.tsx#L2042)
 
 ```typescript
 selRecon(v: ReconView) => void
@@ -1816,7 +1817,7 @@ selRecon(v: ReconView) => void
 
 ## StormApp.loadTasks
 
-[frontend/src/storm/StormApp.tsx:2078](../../../../../frontend/src/storm/StormApp.tsx#L2078)
+[frontend/src/storm/StormApp.tsx:2101](../../../../../frontend/src/storm/StormApp.tsx#L2101)
 
 ```typescript
 loadTasks(append = false, refresh = false) => void
@@ -1842,7 +1843,7 @@ loadTasks(append = false, refresh = false) => void
 
 ## StormApp.reloadTasks
 
-[frontend/src/storm/StormApp.tsx:2105](../../../../../frontend/src/storm/StormApp.tsx#L2105)
+[frontend/src/storm/StormApp.tsx:2128](../../../../../frontend/src/storm/StormApp.tsx#L2128)
 
 ```typescript
 reloadTasks() => void
@@ -1861,7 +1862,7 @@ reloadTasks() => void
 
 ## StormApp.onKeyDown
 
-[frontend/src/storm/StormApp.tsx:2183](../../../../../frontend/src/storm/StormApp.tsx#L2183)
+[frontend/src/storm/StormApp.tsx:2206](../../../../../frontend/src/storm/StormApp.tsx#L2206)
 
 ```typescript
 onKeyDown(e: KeyboardEvent) => void
@@ -1888,7 +1889,7 @@ onKeyDown(e: KeyboardEvent) => void
 
 ## StormApp.datesInvalid
 
-[frontend/src/storm/StormApp.tsx:2204](../../../../../frontend/src/storm/StormApp.tsx#L2204)
+[frontend/src/storm/StormApp.tsx:2227](../../../../../frontend/src/storm/StormApp.tsx#L2227)
 
 ```typescript
 datesInvalid(startISO: string, endISO: string) => boolean
@@ -1905,7 +1906,7 @@ The backend rejects this too (422) — checked here so the form says so before s
 
 ## StormApp.emptyProjectDraft
 
-[frontend/src/storm/StormApp.tsx:2207](../../../../../frontend/src/storm/StormApp.tsx#L2207)
+[frontend/src/storm/StormApp.tsx:2230](../../../../../frontend/src/storm/StormApp.tsx#L2230)
 
 ```typescript
 emptyProjectDraft() => { newName: string; newStart: string; newEnd: string; newNameError: boolean; newAppsec: AppSecFieldsValue; }
@@ -1924,7 +1925,7 @@ emptyProjectDraft() => { newName: string; newStart: string; newEnd: string; newN
 
 ## StormApp.openNewProject
 
-[frontend/src/storm/StormApp.tsx:2208](../../../../../frontend/src/storm/StormApp.tsx#L2208)
+[frontend/src/storm/StormApp.tsx:2231](../../../../../frontend/src/storm/StormApp.tsx#L2231)
 
 ```typescript
 openNewProject() => void
@@ -1944,7 +1945,7 @@ openNewProject() => void
 
 ## StormApp.closeNewProject
 
-[frontend/src/storm/StormApp.tsx:2213](../../../../../frontend/src/storm/StormApp.tsx#L2213)
+[frontend/src/storm/StormApp.tsx:2236](../../../../../frontend/src/storm/StormApp.tsx#L2236)
 
 ```typescript
 closeNewProject() => void
@@ -1964,7 +1965,7 @@ closeNewProject() => void
 
 ## StormApp.createProject
 
-[frontend/src/storm/StormApp.tsx:2218](../../../../../frontend/src/storm/StormApp.tsx#L2218)
+[frontend/src/storm/StormApp.tsx:2241](../../../../../frontend/src/storm/StormApp.tsx#L2241)
 
 ```typescript
 async createProject() => Promise<void>
@@ -1989,40 +1990,15 @@ async createProject() => Promise<void>
 
 </details>
 
-## StormApp.loadProjAppsec
-
-[frontend/src/storm/StormApp.tsx:2254](../../../../../frontend/src/storm/StormApp.tsx#L2254)
-
-```typescript
-loadProjAppsec(id: number | null) => void
-```
-
-В теле вызывает `apiGetProject`, `apiGetProject(id) .then`, `apiGetProject(id) .then((p) => setState({ projEditAppsec: { appsec_components: p.appsec_components?.length ? p.appsec_components : p.appsec_component_code ? [{ code: p.appsec_component_code, name: p.appsec_component_name || p.appsec_component_code }] : [], appsec_product_code: p.appsec_product_code ?? null, appsec_component_code: p.appsec_component_code, appsec_component_name: p.appsec_component_name, appsec_versions: p.appsec_versions?.length ? p.appsec_versions : p.appsec_version_code ? [{ code: p.appsec_version_code, name: p.appsec_version_name || p.appsec_version_code }] : [], appsec_assignee_name: p.appsec_assignee_name ?? null, appsec_assignee: p.appsec_assignee, appsec_ticket_url: p.appsec_ticket_url, appsec_ticket_key: p.appsec_ticket_key, }, }) ) .catch`.
-
-| Параметр | Тип | По умолчанию | Назначение |
-| --- | --- | --- | --- |
-| `id` | `number \| null` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
-
-Возвращает: `void`.
-
-<details>
-<summary>Прямые вызовы в теле</summary>
-
-- `apiGetProject`
-- `apiGetProject(id) .then`
-- `apiGetProject(id) .then((p) => setState({ projEditAppsec: { appsec_components: p.appsec_components?.length ? p.appsec_components : p.appsec_component_code ? [{ code: p.appsec_component_code, name: p.appsec_component_name || p.appsec_component_code }] : [], appsec_product_code: p.appsec_product_code ?? null, appsec_component_code: p.appsec_component_code, appsec_component_name: p.appsec_component_name, appsec_versions: p.appsec_versions?.length ? p.appsec_versions : p.appsec_version_code ? [{ code: p.appsec_version_code, name: p.appsec_version_name || p.appsec_version_code }] : [], appsec_assignee_name: p.appsec_assignee_name ?? null, appsec_assignee: p.appsec_assignee, appsec_ticket_url: p.appsec_ticket_url, appsec_ticket_key: p.appsec_ticket_key, }, }) ) .catch`
-
-</details>
-
-## StormApp.openProjEditRow
+## StormApp.openProjEdit
 
 [frontend/src/storm/StormApp.tsx:2275](../../../../../frontend/src/storm/StormApp.tsx#L2275)
 
 ```typescript
-openProjEditRow(row: ApiProjectRow) => void
+openProjEdit(row: ApiProjectRow) => void
 ```
 
-В теле вызывает `loadProjAppsec`, `setState`.
+Открывает редактор с данными выбранного проекта, включая прежний формат полей APPSEC.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -2033,34 +2009,13 @@ openProjEditRow(row: ApiProjectRow) => void
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- `loadProjAppsec`
-- `setState`
-
-</details>
-
-## StormApp.openProjEdit
-
-[frontend/src/storm/StormApp.tsx:2288](../../../../../frontend/src/storm/StormApp.tsx#L2288)
-
-```typescript
-openProjEdit() => void
-```
-
-В теле вызывает `loadProjAppsec`, `setState`.
-
-Возвращает: `void`.
-
-<details>
-<summary>Прямые вызовы в теле</summary>
-
-- `loadProjAppsec`
 - `setState`
 
 </details>
 
 ## StormApp.closeProjEdit
 
-[frontend/src/storm/StormApp.tsx:2300](../../../../../frontend/src/storm/StormApp.tsx#L2300)
+[frontend/src/storm/StormApp.tsx:2286](../../../../../frontend/src/storm/StormApp.tsx#L2286)
 
 ```typescript
 closeProjEdit() => void
@@ -2079,19 +2034,20 @@ closeProjEdit() => void
 
 ## StormApp.saveProjEdit
 
-[frontend/src/storm/StormApp.tsx:2301](../../../../../frontend/src/storm/StormApp.tsx#L2301)
+[frontend/src/storm/StormApp.tsx:2287](../../../../../frontend/src/storm/StormApp.tsx#L2287)
 
 ```typescript
 async saveProjEdit() => Promise<void>
 ```
 
-В теле вызывает `apiUpdateProject`, `datesInvalid`, `getApiErrorMessage`, `pushToast`, `reloadProjects`, `setState`, `state.projEditName.trim`, `t`.
+В теле вызывает `Object.keys`, `apiUpdateProject`, `datesInvalid`, `getApiErrorMessage`, `pushToast`, `reloadProjects`, `setState`, `state.projEditName.trim`; полный список ниже.
 
 Возвращает: `Promise<void>`.
 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
+- `Object.keys`
 - `apiUpdateProject`
 - `datesInvalid`
 - `getApiErrorMessage`
@@ -2105,7 +2061,7 @@ async saveProjEdit() => Promise<void>
 
 ## StormApp.askDeleteProject
 
-[frontend/src/storm/StormApp.tsx:2325](../../../../../frontend/src/storm/StormApp.tsx#L2325)
+[frontend/src/storm/StormApp.tsx:2311](../../../../../frontend/src/storm/StormApp.tsx#L2311)
 
 ```typescript
 askDeleteProject(row: ApiProjectRow) => void
@@ -2128,7 +2084,7 @@ askDeleteProject(row: ApiProjectRow) => void
 
 ## StormApp.openExportModal
 
-[frontend/src/storm/StormApp.tsx:2331](../../../../../frontend/src/storm/StormApp.tsx#L2331)
+[frontend/src/storm/StormApp.tsx:2317](../../../../../frontend/src/storm/StormApp.tsx#L2317)
 
 ```typescript
 openExportModal() => void
@@ -2147,7 +2103,7 @@ openExportModal() => void
 
 ## StormApp.closeExportModal
 
-[frontend/src/storm/StormApp.tsx:2332](../../../../../frontend/src/storm/StormApp.tsx#L2332)
+[frontend/src/storm/StormApp.tsx:2318](../../../../../frontend/src/storm/StormApp.tsx#L2318)
 
 ```typescript
 closeExportModal() => void
@@ -2166,7 +2122,7 @@ closeExportModal() => void
 
 ## StormApp.downloadText
 
-[frontend/src/storm/StormApp.tsx:2338](../../../../../frontend/src/storm/StormApp.tsx#L2338)
+[frontend/src/storm/StormApp.tsx:2324](../../../../../frontend/src/storm/StormApp.tsx#L2324)
 
 ```typescript
 downloadText(text: string, filename: string, mime = "text/plain") => void
@@ -2196,7 +2152,7 @@ downloadText(text: string, filename: string, mime = "text/plain") => void
 
 ## StormApp.slug
 
-[frontend/src/storm/StormApp.tsx:2349](../../../../../frontend/src/storm/StormApp.tsx#L2349)
+[frontend/src/storm/StormApp.tsx:2335](../../../../../frontend/src/storm/StormApp.tsx#L2335)
 
 ```typescript
 slug(s: string) => string
@@ -2221,7 +2177,7 @@ slug(s: string) => string
 
 ## StormApp.exportTextLines
 
-[frontend/src/storm/StormApp.tsx:2352](../../../../../frontend/src/storm/StormApp.tsx#L2352)
+[frontend/src/storm/StormApp.tsx:2338](../../../../../frontend/src/storm/StormApp.tsx#L2338)
 
 ```typescript
 exportTextLines(text: string) => string[]
@@ -2246,7 +2202,7 @@ Non-empty, trimmed lines of the editable pane — what actually gets written.
 
 ## StormApp.exportLinesFor
 
-[frontend/src/storm/StormApp.tsx:2358](../../../../../frontend/src/storm/StormApp.tsx#L2358)
+[frontend/src/storm/StormApp.tsx:2344](../../../../../frontend/src/storm/StormApp.tsx#L2344)
 
 ```typescript
 exportLinesFor(scope: ExportScope) => string[]
@@ -2278,7 +2234,7 @@ exportLinesFor(scope: ExportScope) => string[]
 
 ## StormApp.exportLinesFor.add
 
-[frontend/src/storm/StormApp.tsx:2392](../../../../../frontend/src/storm/StormApp.tsx#L2392)
+[frontend/src/storm/StormApp.tsx:2378](../../../../../frontend/src/storm/StormApp.tsx#L2378)
 
 ```typescript
 add(x: Host) => void
@@ -2303,7 +2259,7 @@ add(x: Host) => void
 
 ## StormApp.endpointLinesToOpenApi
 
-[frontend/src/storm/StormApp.tsx:2407](../../../../../frontend/src/storm/StormApp.tsx#L2407)
+[frontend/src/storm/StormApp.tsx:2393](../../../../../frontend/src/storm/StormApp.tsx#L2393)
 
 ```typescript
 endpointLinesToOpenApi(lines: string[]) => string
@@ -2327,7 +2283,7 @@ Rebuilds the OpenAPI doc from the edited lines, so edits reach the JSON too.
 
 ## StormApp.doReconExport
 
-[frontend/src/storm/StormApp.tsx:2437](../../../../../frontend/src/storm/StormApp.tsx#L2437)
+[frontend/src/storm/StormApp.tsx:2423](../../../../../frontend/src/storm/StormApp.tsx#L2423)
 
 ```typescript
 doReconExport() => void
@@ -2351,7 +2307,7 @@ doReconExport() => void
 
 ## StormApp.openReconExport
 
-[frontend/src/storm/StormApp.tsx:2454](../../../../../frontend/src/storm/StormApp.tsx#L2454)
+[frontend/src/storm/StormApp.tsx:2440](../../../../../frontend/src/storm/StormApp.tsx#L2440)
 
 ```typescript
 openReconExport(scope: ExportScope) => void
@@ -2376,7 +2332,7 @@ openReconExport(scope: ExportScope) => void
 
 ## StormApp.closeReconExport
 
-[frontend/src/storm/StormApp.tsx:2456](../../../../../frontend/src/storm/StormApp.tsx#L2456)
+[frontend/src/storm/StormApp.tsx:2442](../../../../../frontend/src/storm/StormApp.tsx#L2442)
 
 ```typescript
 closeReconExport() => void
@@ -2395,7 +2351,7 @@ closeReconExport() => void
 
 ## StormApp.doExport
 
-[frontend/src/storm/StormApp.tsx:2457](../../../../../frontend/src/storm/StormApp.tsx#L2457)
+[frontend/src/storm/StormApp.tsx:2443](../../../../../frontend/src/storm/StormApp.tsx#L2443)
 
 ```typescript
 async doExport() => Promise<void>
@@ -2424,7 +2380,7 @@ async doExport() => Promise<void>
 
 ## StormApp.checkProjectForSts
 
-[frontend/src/storm/StormApp.tsx:2484](../../../../../frontend/src/storm/StormApp.tsx#L2484)
+[frontend/src/storm/StormApp.tsx:2470](../../../../../frontend/src/storm/StormApp.tsx#L2470)
 
 ```typescript
 async checkProjectForSts(projectId: number) => Promise<boolean>
@@ -2455,7 +2411,7 @@ async checkProjectForSts(projectId: number) => Promise<boolean>
 
 ## StormApp.openTaskTrackerExport
 
-[frontend/src/storm/StormApp.tsx:2501](../../../../../frontend/src/storm/StormApp.tsx#L2501)
+[frontend/src/storm/StormApp.tsx:2487](../../../../../frontend/src/storm/StormApp.tsx#L2487)
 
 ```typescript
 async openTaskTrackerExport(vulnId: number) => Promise<void>
@@ -2483,7 +2439,7 @@ async openTaskTrackerExport(vulnId: number) => Promise<void>
 
 ## StormApp.closeTaskTrackerExport
 
-[frontend/src/storm/StormApp.tsx:2519](../../../../../frontend/src/storm/StormApp.tsx#L2519)
+[frontend/src/storm/StormApp.tsx:2505](../../../../../frontend/src/storm/StormApp.tsx#L2505)
 
 ```typescript
 closeTaskTrackerExport() => void
@@ -2502,7 +2458,7 @@ closeTaskTrackerExport() => void
 
 ## StormApp.doTaskTrackerExport
 
-[frontend/src/storm/StormApp.tsx:2520](../../../../../frontend/src/storm/StormApp.tsx#L2520)
+[frontend/src/storm/StormApp.tsx:2506](../../../../../frontend/src/storm/StormApp.tsx#L2506)
 
 ```typescript
 async doTaskTrackerExport() => Promise<void>
@@ -2526,7 +2482,7 @@ async doTaskTrackerExport() => Promise<void>
 
 ## StormApp.openBulkTaskTracker
 
-[frontend/src/storm/StormApp.tsx:2538](../../../../../frontend/src/storm/StormApp.tsx#L2538)
+[frontend/src/storm/StormApp.tsx:2524](../../../../../frontend/src/storm/StormApp.tsx#L2524)
 
 ```typescript
 async openBulkTaskTracker() => Promise<void>
@@ -2546,7 +2502,7 @@ async openBulkTaskTracker() => Promise<void>
 
 ## StormApp.closeBulkTaskTracker
 
-[frontend/src/storm/StormApp.tsx:2554](../../../../../frontend/src/storm/StormApp.tsx#L2554)
+[frontend/src/storm/StormApp.tsx:2540](../../../../../frontend/src/storm/StormApp.tsx#L2540)
 
 ```typescript
 closeBulkTaskTracker() => void
@@ -2565,7 +2521,7 @@ closeBulkTaskTracker() => void
 
 ## StormApp.doBulkTaskTrackerExport
 
-[frontend/src/storm/StormApp.tsx:2557](../../../../../frontend/src/storm/StormApp.tsx#L2557)
+[frontend/src/storm/StormApp.tsx:2543](../../../../../frontend/src/storm/StormApp.tsx#L2543)
 
 ```typescript
 async doBulkTaskTrackerExport() => Promise<void>
@@ -2594,7 +2550,7 @@ async doBulkTaskTrackerExport() => Promise<void>
 
 ## StormApp.doBulkTaskTrackerExport.rememberProjectUrl
 
-[frontend/src/storm/StormApp.tsx:2568](../../../../../frontend/src/storm/StormApp.tsx#L2568)
+[frontend/src/storm/StormApp.tsx:2554](../../../../../frontend/src/storm/StormApp.tsx#L2554)
 
 ```typescript
 rememberProjectUrl(issueUrl?: string) => void
@@ -2617,7 +2573,7 @@ rememberProjectUrl(issueUrl?: string) => void
 
 ## StormApp.toggleHost
 
-[frontend/src/storm/StormApp.tsx:2596](../../../../../frontend/src/storm/StormApp.tsx#L2596)
+[frontend/src/storm/StormApp.tsx:2582](../../../../../frontend/src/storm/StormApp.tsx#L2582)
 
 ```typescript
 toggleHost(id: number) => void
@@ -2640,7 +2596,7 @@ toggleHost(id: number) => void
 
 ## StormApp.openHostDetail
 
-[frontend/src/storm/StormApp.tsx:2598](../../../../../frontend/src/storm/StormApp.tsx#L2598)
+[frontend/src/storm/StormApp.tsx:2584](../../../../../frontend/src/storm/StormApp.tsx#L2584)
 
 ```typescript
 openHostDetail(id: number) => void
@@ -2663,7 +2619,7 @@ openHostDetail(id: number) => void
 
 ## StormApp.closeHostDetail
 
-[frontend/src/storm/StormApp.tsx:2599](../../../../../frontend/src/storm/StormApp.tsx#L2599)
+[frontend/src/storm/StormApp.tsx:2585](../../../../../frontend/src/storm/StormApp.tsx#L2585)
 
 ```typescript
 closeHostDetail() => void
@@ -2682,7 +2638,7 @@ closeHostDetail() => void
 
 ## StormApp.openIpDetail
 
-[frontend/src/storm/StormApp.tsx:2600](../../../../../frontend/src/storm/StormApp.tsx#L2600)
+[frontend/src/storm/StormApp.tsx:2586](../../../../../frontend/src/storm/StormApp.tsx#L2586)
 
 ```typescript
 openIpDetail(ip: string) => void
@@ -2705,7 +2661,7 @@ openIpDetail(ip: string) => void
 
 ## StormApp.closeIpDetail
 
-[frontend/src/storm/StormApp.tsx:2601](../../../../../frontend/src/storm/StormApp.tsx#L2601)
+[frontend/src/storm/StormApp.tsx:2587](../../../../../frontend/src/storm/StormApp.tsx#L2587)
 
 ```typescript
 closeIpDetail() => void
@@ -2724,7 +2680,7 @@ closeIpDetail() => void
 
 ## StormApp.toggleReconMenu
 
-[frontend/src/storm/StormApp.tsx:2602](../../../../../frontend/src/storm/StormApp.tsx#L2602)
+[frontend/src/storm/StormApp.tsx:2588](../../../../../frontend/src/storm/StormApp.tsx#L2588)
 
 ```typescript
 toggleReconMenu() => void
@@ -2743,7 +2699,7 @@ toggleReconMenu() => void
 
 ## StormApp.toggleEpGroup
 
-[frontend/src/storm/StormApp.tsx:2604](../../../../../frontend/src/storm/StormApp.tsx#L2604)
+[frontend/src/storm/StormApp.tsx:2590](../../../../../frontend/src/storm/StormApp.tsx#L2590)
 
 ```typescript
 toggleEpGroup(host: string) => void
@@ -2766,7 +2722,7 @@ toggleEpGroup(host: string) => void
 
 ## StormApp.toggleJsGroup
 
-[frontend/src/storm/StormApp.tsx:2609](../../../../../frontend/src/storm/StormApp.tsx#L2609)
+[frontend/src/storm/StormApp.tsx:2595](../../../../../frontend/src/storm/StormApp.tsx#L2595)
 
 ```typescript
 toggleJsGroup(host: string) => void
@@ -2789,7 +2745,7 @@ toggleJsGroup(host: string) => void
 
 ## StormApp.deleteJsHost
 
-[frontend/src/storm/StormApp.tsx:2614](../../../../../frontend/src/storm/StormApp.tsx#L2614)
+[frontend/src/storm/StormApp.tsx:2600](../../../../../frontend/src/storm/StormApp.tsx#L2600)
 
 ```typescript
 deleteJsHost(hostId: number | undefined, label: string) => void
@@ -2815,7 +2771,7 @@ Deletes every JS finding of one host, after confirmation.
 
 ## StormApp.submitJsScan
 
-[frontend/src/storm/StormApp.tsx:2631](../../../../../frontend/src/storm/StormApp.tsx#L2631)
+[frontend/src/storm/StormApp.tsx:2617](../../../../../frontend/src/storm/StormApp.tsx#L2617)
 
 ```typescript
 async submitJsScan() => Promise<void>
@@ -2843,7 +2799,7 @@ async submitJsScan() => Promise<void>
 
 ## StormApp.downloadJsArchive
 
-[frontend/src/storm/StormApp.tsx:2650](../../../../../frontend/src/storm/StormApp.tsx#L2650)
+[frontend/src/storm/StormApp.tsx:2636](../../../../../frontend/src/storm/StormApp.tsx#L2636)
 
 ```typescript
 async downloadJsArchive(hostId: number | undefined, label: string) => Promise<void>
@@ -2877,13 +2833,13 @@ async downloadJsArchive(hostId: number | undefined, label: string) => Promise<vo
 
 ## StormApp.formatEndpointRequest
 
-[frontend/src/storm/StormApp.tsx:2672](../../../../../frontend/src/storm/StormApp.tsx#L2672)
+[frontend/src/storm/StormApp.tsx:2658](../../../../../frontend/src/storm/StormApp.tsx#L2658)
 
 ```typescript
 formatEndpointRequest(endpoint: ApiEndpoint, host: string) => string
 ```
 
-В теле вызывает `(endpoint.request_headers ?? []).filter`, `(endpoint.request_headers ?? []).filter((header) => !["host", "content-type"].includes(header.name.toLowerCase())).map`, `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${host}`, ...headers, "", endpoint.request_body ?? ""].join`, `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${host}`, ...headers, "", endpoint.request_body ?? ""].join("\n").trimEnd`, `headers.unshift`, `params.append`, `params.toString`.
+В теле вызывает `(endpoint.request_headers ?? []).filter`, `(endpoint.request_headers ?? []).filter((header) => !["host", "content-type"].includes(header.name.toLowerCase())).map`, `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${urlHostname(host)}`, ...headers, "", endpoint.request_body ?? ""].join`, `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${urlHostname(host)}`, ...headers, "", endpoint.request_body ?? ""].join("\n").trimEnd`, `headers.unshift`, `params.append`, `params.toString`, `urlHostname`.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -2897,23 +2853,24 @@ formatEndpointRequest(endpoint: ApiEndpoint, host: string) => string
 
 - `(endpoint.request_headers ?? []).filter`
 - `(endpoint.request_headers ?? []).filter((header) => !["host", "content-type"].includes(header.name.toLowerCase())).map`
-- `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${host}`, ...headers, "", endpoint.request_body ?? ""].join`
-- `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${host}`, ...headers, "", endpoint.request_body ?? ""].join("\n").trimEnd`
+- `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${urlHostname(host)}`, ...headers, "", endpoint.request_body ?? ""].join`
+- `[`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${urlHostname(host)}`, ...headers, "", endpoint.request_body ?? ""].join("\n").trimEnd`
 - `headers.unshift`
 - `params.append`
 - `params.toString`
+- `urlHostname`
 
 </details>
 
 ## StormApp.openEndpoint
 
-[frontend/src/storm/StormApp.tsx:2681](../../../../../frontend/src/storm/StormApp.tsx#L2681)
+[frontend/src/storm/StormApp.tsx:2667](../../../../../frontend/src/storm/StormApp.tsx#L2667)
 
 ```typescript
 openEndpoint(ep: { method: Method; path: string; host: string; hostId: number; endpointId: number }, projectId = state.openProjectId) => void
 ```
 
-В теле вызывает `(async () => { try { const list = await apiGetEndpoints(pid, ep.hostId); const stored = list.find((entry) => entry.id === ep.endpointId); const request = stored ? formatEndpointRequest(stored, ep.host) : raw; if (version === endpointRequestVersion.current) setState({ epRequest: request, epRequestOriginal: request }); } catch (error) { if (version === endpointRequestVersion.current) pushToast(getApiErrorMessage(error, t("Couldn't load endpoint request")), "error"); } finally { if (version === endpointRequestVersion.current) setState({ epLoading: false }); } })`, `setState`.
+В теле вызывает `(async () => { try { const list = await apiGetEndpoints(pid, ep.hostId); const stored = list.find((entry) => entry.id === ep.endpointId); const request = stored ? formatEndpointRequest(stored, ep.host) : raw; if (version === endpointRequestVersion.current) setState({ epRequest: request, epRequestOriginal: request }); } catch (error) { if (version === endpointRequestVersion.current) pushToast(getApiErrorMessage(error, t("Couldn't load endpoint request")), "error"); } finally { if (version === endpointRequestVersion.current) setState({ epLoading: false }); } })`, `setState`, `urlHostname`.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -2927,12 +2884,13 @@ openEndpoint(ep: { method: Method; path: string; host: string; hostId: number; e
 
 - `(async () => { try { const list = await apiGetEndpoints(pid, ep.hostId); const stored = list.find((entry) => entry.id === ep.endpointId); const request = stored ? formatEndpointRequest(stored, ep.host) : raw; if (version === endpointRequestVersion.current) setState({ epRequest: request, epRequestOriginal: request }); } catch (error) { if (version === endpointRequestVersion.current) pushToast(getApiErrorMessage(error, t("Couldn't load endpoint request")), "error"); } finally { if (version === endpointRequestVersion.current) setState({ epLoading: false }); } })`
 - `setState`
+- `urlHostname`
 
 </details>
 
 ## StormApp.closeEndpoint
 
-[frontend/src/storm/StormApp.tsx:2700](../../../../../frontend/src/storm/StormApp.tsx#L2700)
+[frontend/src/storm/StormApp.tsx:2686](../../../../../frontend/src/storm/StormApp.tsx#L2686)
 
 ```typescript
 closeEndpoint() => void
@@ -2951,7 +2909,7 @@ closeEndpoint() => void
 
 ## StormApp.saveEndpointRequest
 
-[frontend/src/storm/StormApp.tsx:2705](../../../../../frontend/src/storm/StormApp.tsx#L2705)
+[frontend/src/storm/StormApp.tsx:2691](../../../../../frontend/src/storm/StormApp.tsx#L2691)
 
 ```typescript
 async saveEndpointRequest() => Promise<void>
@@ -2980,7 +2938,7 @@ async saveEndpointRequest() => Promise<void>
 
 ## StormApp.copyText
 
-[frontend/src/storm/StormApp.tsx:2724](../../../../../frontend/src/storm/StormApp.tsx#L2724)
+[frontend/src/storm/StormApp.tsx:2710](../../../../../frontend/src/storm/StormApp.tsx#L2710)
 
 ```typescript
 async copyText(text: string, what: string) => Promise<void>
@@ -3012,7 +2970,7 @@ new Error("Clipboard unavailable")
 
 ## StormApp.copyEndpointCurl
 
-[frontend/src/storm/StormApp.tsx:2731](../../../../../frontend/src/storm/StormApp.tsx#L2731)
+[frontend/src/storm/StormApp.tsx:2717](../../../../../frontend/src/storm/StormApp.tsx#L2717)
 
 ```typescript
 copyEndpointCurl() => void
@@ -3046,7 +3004,7 @@ copyEndpointCurl() => void
 
 ## StormApp.copyEndpointCurl.quote
 
-[frontend/src/storm/StormApp.tsx:2737](../../../../../frontend/src/storm/StormApp.tsx#L2737)
+[frontend/src/storm/StormApp.tsx:2723](../../../../../frontend/src/storm/StormApp.tsx#L2723)
 
 ```typescript
 quote(value: string) => string
@@ -3069,7 +3027,7 @@ quote(value: string) => string
 
 ## StormApp.toggleCredReveal
 
-[frontend/src/storm/StormApp.tsx:2747](../../../../../frontend/src/storm/StormApp.tsx#L2747)
+[frontend/src/storm/StormApp.tsx:2733](../../../../../frontend/src/storm/StormApp.tsx#L2733)
 
 ```typescript
 toggleCredReveal(id: number) => void
@@ -3092,13 +3050,13 @@ Toggle whether one credential's secret is shown in clear text.
 
 ## StormApp.copyCurl
 
-[frontend/src/storm/StormApp.tsx:2751](../../../../../frontend/src/storm/StormApp.tsx#L2751)
+[frontend/src/storm/StormApp.tsx:2737](../../../../../frontend/src/storm/StormApp.tsx#L2737)
 
 ```typescript
 copyCurl(ep: { method: Method; path: string; host: string }) => void
 ```
 
-В теле вызывает `navigator.clipboard?.writeText`, `pushToast`, `t`.
+В теле вызывает `navigator.clipboard?.writeText`, `pushToast`, `t`, `urlHostname`.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -3112,12 +3070,13 @@ copyCurl(ep: { method: Method; path: string; host: string }) => void
 - `navigator.clipboard?.writeText`
 - `pushToast`
 - `t`
+- `urlHostname`
 
 </details>
 
 ## StormApp.deleteEndpoint
 
-[frontend/src/storm/StormApp.tsx:2759](../../../../../frontend/src/storm/StormApp.tsx#L2759)
+[frontend/src/storm/StormApp.tsx:2745](../../../../../frontend/src/storm/StormApp.tsx#L2745)
 
 ```typescript
 async deleteEndpoint(hostId: number, endpointId: number) => Promise<void>
@@ -3145,7 +3104,7 @@ async deleteEndpoint(hostId: number, endpointId: number) => Promise<void>
 
 ## StormApp.updateForm
 
-[frontend/src/storm/StormApp.tsx:2772](../../../../../frontend/src/storm/StormApp.tsx#L2772)
+[frontend/src/storm/StormApp.tsx:2758](../../../../../frontend/src/storm/StormApp.tsx#L2758)
 
 ```typescript
 updateForm(k: string, v: string) => void
@@ -3169,7 +3128,7 @@ updateForm(k: string, v: string) => void
 
 ## StormApp.setTagDraft
 
-[frontend/src/storm/StormApp.tsx:2773](../../../../../frontend/src/storm/StormApp.tsx#L2773)
+[frontend/src/storm/StormApp.tsx:2759](../../../../../frontend/src/storm/StormApp.tsx#L2759)
 
 ```typescript
 setTagDraft(k: string, v: string) => void
@@ -3193,7 +3152,7 @@ setTagDraft(k: string, v: string) => void
 
 ## StormApp.addEditorTag
 
-[frontend/src/storm/StormApp.tsx:2774](../../../../../frontend/src/storm/StormApp.tsx#L2774)
+[frontend/src/storm/StormApp.tsx:2760](../../../../../frontend/src/storm/StormApp.tsx#L2760)
 
 ```typescript
 addEditorTag(k: string, val: string) => void
@@ -3218,7 +3177,7 @@ addEditorTag(k: string, val: string) => void
 
 ## StormApp.removeEditorTag
 
-[frontend/src/storm/StormApp.tsx:2783](../../../../../frontend/src/storm/StormApp.tsx#L2783)
+[frontend/src/storm/StormApp.tsx:2769](../../../../../frontend/src/storm/StormApp.tsx#L2769)
 
 ```typescript
 removeEditorTag(k: string, idx: number) => void
@@ -3242,32 +3201,34 @@ removeEditorTag(k: string, idx: number) => void
 
 ## StormApp.openEditor
 
-[frontend/src/storm/StormApp.tsx:2789](../../../../../frontend/src/storm/StormApp.tsx#L2789)
+[frontend/src/storm/StormApp.tsx:2775](../../../../../frontend/src/storm/StormApp.tsx#L2775)
 
 ```typescript
-openEditor(type: EditorType, mode: "add" | "edit", index: number) => void
+openEditor(type: EditorType, mode: "add" | "edit", index: number, endpointGroup = false) => void
 ```
 
-В теле вызывает `setState`.
+В теле вызывает `String`, `setState`.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
 | `type` | `EditorType` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
 | `mode` | `"add" \| "edit"` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
 | `index` | `number` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
+| `endpointGroup` | `boolean` | `false` | Определяется именем/типом и контрактом вызывающего кода. |
 
 Возвращает: `void`.
 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
+- `String`
 - `setState`
 
 </details>
 
 ## StormApp.closeEditor
 
-[frontend/src/storm/StormApp.tsx:2823](../../../../../frontend/src/storm/StormApp.tsx#L2823)
+[frontend/src/storm/StormApp.tsx:2809](../../../../../frontend/src/storm/StormApp.tsx#L2809)
 
 ```typescript
 closeEditor() => void
@@ -3286,13 +3247,13 @@ closeEditor() => void
 
 ## StormApp.normalizeHostToken
 
-[frontend/src/storm/StormApp.tsx:2831](../../../../../frontend/src/storm/StormApp.tsx#L2831)
+[frontend/src/storm/StormApp.tsx:2817](../../../../../frontend/src/storm/StormApp.tsx#L2817)
 
 ```typescript
 normalizeHostToken(token: string) => string | null
 ```
 
-В теле вызывает `/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test`, `/^https:/i.test`, `/^https?:\/\//i.test`, `u.hostname.toLowerCase`, `u.hostname.toLowerCase().replace`.
+В теле вызывает `/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test`, `/^https:/i.test`, `/^https?:\/\//i.test`, `Number`, `String`, `authority.match`, `parseAssetAddress`, `token.replace`; полный список ниже.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -3306,14 +3267,18 @@ normalizeHostToken(token: string) => string | null
 - `/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test`
 - `/^https:/i.test`
 - `/^https?:\/\//i.test`
-- `u.hostname.toLowerCase`
-- `u.hostname.toLowerCase().replace`
+- `Number`
+- `String`
+- `authority.match`
+- `parseAssetAddress`
+- `token.replace`
+- `token.replace(/^https?:\/\//i, "").split`
 
 </details>
 
 ## StormApp.normalizeHostList
 
-[frontend/src/storm/StormApp.tsx:2847](../../../../../frontend/src/storm/StormApp.tsx#L2847)
+[frontend/src/storm/StormApp.tsx:2830](../../../../../frontend/src/storm/StormApp.tsx#L2830)
 
 ```typescript
 normalizeHostList(raw: string) => string
@@ -3343,64 +3308,9 @@ Raw paste → deduped, normalized host list (the "will be imported" preview).
 
 </details>
 
-## StormApp.isIpLiteral
-
-[frontend/src/storm/StormApp.tsx:2866](../../../../../frontend/src/storm/StormApp.tsx#L2866)
-
-```typescript
-isIpLiteral(host: string) => boolean
-```
-
-Raw paste → deduped IP list. Same normalization, minus anything that is not
-an address literal — the IP farm rejects hostnames server-side anyway, so
-filtering here keeps the preview honest about what will actually be sent.
-
-| Параметр | Тип | По умолчанию | Назначение |
-| --- | --- | --- | --- |
-| `host` | `string` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
-
-Возвращает: `boolean`.
-
-<details>
-<summary>Прямые вызовы в теле</summary>
-
-- `/^\d{1,3}(\.\d{1,3}){3}$/.test`
-- `bare.includes`
-- `bare.split`
-- `bare.split(".").every`
-- `host.replace`
-
-</details>
-
-## StormApp.normalizeIpList
-
-[frontend/src/storm/StormApp.tsx:2871](../../../../../frontend/src/storm/StormApp.tsx#L2871)
-
-```typescript
-normalizeIpList(raw: string) => string
-```
-
-В теле вызывает `normalizeHostList`, `normalizeHostList(raw) .split`, `normalizeHostList(raw) .split("\n") .filter`, `normalizeHostList(raw) .split("\n") .filter((line) => { // Strip a trailing :port, but only when it is not part of an IPv6 literal. const m = /^(\[[^\]]+\]|[^:]+)(?::(\d+))?$/.exec(line); return isIpLiteral(m ? m[1] : line); }) .join`.
-
-| Параметр | Тип | По умолчанию | Назначение |
-| --- | --- | --- | --- |
-| `raw` | `string` | `обязательный` | Исходное значение до нормализации/разбора. |
-
-Возвращает: `string`.
-
-<details>
-<summary>Прямые вызовы в теле</summary>
-
-- `normalizeHostList`
-- `normalizeHostList(raw) .split`
-- `normalizeHostList(raw) .split("\n") .filter`
-- `normalizeHostList(raw) .split("\n") .filter((line) => { // Strip a trailing :port, but only when it is not part of an IPv6 literal. const m = /^(\[[^\]]+\]|[^:]+)(?::(\d+))?$/.exec(line); return isIpLiteral(m ? m[1] : line); }) .join`
-
-</details>
-
 ## StormApp.openHostImport
 
-[frontend/src/storm/StormApp.tsx:2883](../../../../../frontend/src/storm/StormApp.tsx#L2883)
+[frontend/src/storm/StormApp.tsx:2848](../../../../../frontend/src/storm/StormApp.tsx#L2848)
 
 ```typescript
 openHostImport() => void
@@ -3419,7 +3329,7 @@ openHostImport() => void
 
 ## StormApp.closeHostImport
 
-[frontend/src/storm/StormApp.tsx:2884](../../../../../frontend/src/storm/StormApp.tsx#L2884)
+[frontend/src/storm/StormApp.tsx:2849](../../../../../frontend/src/storm/StormApp.tsx#L2849)
 
 ```typescript
 closeHostImport() => void
@@ -3438,7 +3348,7 @@ closeHostImport() => void
 
 ## StormApp.openIpImport
 
-[frontend/src/storm/StormApp.tsx:2885](../../../../../frontend/src/storm/StormApp.tsx#L2885)
+[frontend/src/storm/StormApp.tsx:2850](../../../../../frontend/src/storm/StormApp.tsx#L2850)
 
 ```typescript
 openIpImport() => void
@@ -3457,7 +3367,7 @@ openIpImport() => void
 
 ## StormApp.closeIpImport
 
-[frontend/src/storm/StormApp.tsx:2886](../../../../../frontend/src/storm/StormApp.tsx#L2886)
+[frontend/src/storm/StormApp.tsx:2851](../../../../../frontend/src/storm/StormApp.tsx#L2851)
 
 ```typescript
 closeIpImport() => void
@@ -3474,65 +3384,55 @@ closeIpImport() => void
 
 </details>
 
-## StormApp.submitIpImport
+## StormApp.submitAssetImport
 
-[frontend/src/storm/StormApp.tsx:2887](../../../../../frontend/src/storm/StormApp.tsx#L2887)
+[frontend/src/storm/StormApp.tsx:2852](../../../../../frontend/src/storm/StormApp.tsx#L2852)
 
 ```typescript
-async submitIpImport() => Promise<void>
+async submitAssetImport(page: "hosts" | "ips") => Promise<void>
 ```
 
-В теле вызывает ``${t("Probing")} ${job.targets_total ?? ""} ${t("IPs")}…`.replace`, `apiStartIpFarm`, `getApiErrorMessage`, `ipFarmDoneToast`, `isFarmJobInFlight`, `pushToast`, `reloadHosts`, `setState`; полный список ниже.
+В теле вызывает `(isIpHostname(url.hostname) ? addresses : domains).push`, `addresses.join`, `apiStartHostFarm`, `apiStartIpFarm`, `closeHostImport`, `closeIpImport`, `domains.join`, `failed.join`; полный список ниже.
+
+| Параметр | Тип | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `page` | `"hosts" \| "ips"` | `обязательный` | Номер страницы, начиная с 1. |
 
 Возвращает: `Promise<void>`.
 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- ``${t("Probing")} ${job.targets_total ?? ""} ${t("IPs")}…`.replace`
-- `apiStartIpFarm`
-- `getApiErrorMessage`
-- `ipFarmDoneToast`
-- `isFarmJobInFlight`
-- `pushToast`
-- `reloadHosts`
-- `setState`
-- `state.ipImportPreview.trim`
-- `t`
-
-</details>
-
-## StormApp.submitHostImport
-
-[frontend/src/storm/StormApp.tsx:2916](../../../../../frontend/src/storm/StormApp.tsx#L2916)
-
-```typescript
-async submitHostImport() => Promise<void>
-```
-
-В теле вызывает ``${t("Probing")} ${job.targets_total ?? ""} ${t("hosts")}…`.replace`, `apiStartHostFarm`, `getApiErrorMessage`, `hostFarmDoneToast`, `isFarmJobInFlight`, `pushToast`, `reloadHosts`, `setState`; полный список ниже.
-
-Возвращает: `Promise<void>`.
-
-<details>
-<summary>Прямые вызовы в теле</summary>
-
-- ``${t("Probing")} ${job.targets_total ?? ""} ${t("hosts")}…`.replace`
+- `(isIpHostname(url.hostname) ? addresses : domains).push`
+- `addresses.join`
 - `apiStartHostFarm`
+- `apiStartIpFarm`
+- `closeHostImport`
+- `closeIpImport`
+- `domains.join`
+- `failed.join`
+- `failed.push`
 - `getApiErrorMessage`
 - `hostFarmDoneToast`
+- `invalid.push`
+- `ipFarmDoneToast`
 - `isFarmJobInFlight`
+- `isIpHostname`
+- `parseAssetAddress`
+- `preview.split`
+- `preview.split(/\r?\n/).map`
+- `preview.split(/\r?\n/).map((v) => v.trim()).filter`
+- `preview.trim`
 - `pushToast`
 - `reloadHosts`
 - `setState`
-- `state.hostImportPreview.trim`
 - `t`
 
 </details>
 
 ## StormApp.parseEpLine
 
-[frontend/src/storm/StormApp.tsx:2949](../../../../../frontend/src/storm/StormApp.tsx#L2949)
+[frontend/src/storm/StormApp.tsx:2898](../../../../../frontend/src/storm/StormApp.tsx#L2898)
 
 ```typescript
 parseEpLine(line: string) => { host: string; method: string; path: string; url: string } | null
@@ -3562,12 +3462,13 @@ parseEpLine(line: string) => { host: string; method: string; path: string; url: 
 - `target.startsWith`
 - `u.hostname.toLowerCase`
 - `u.hostname.toLowerCase().replace`
+- `u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace`
 
 </details>
 
 ## StormApp.normalizeEpList
 
-[frontend/src/storm/StormApp.tsx:2975](../../../../../frontend/src/storm/StormApp.tsx#L2975)
+[frontend/src/storm/StormApp.tsx:2924](../../../../../frontend/src/storm/StormApp.tsx#L2924)
 
 ```typescript
 normalizeEpList(raw: string) => string
@@ -3595,7 +3496,7 @@ normalizeEpList(raw: string) => string
 
 ## StormApp.openEpImport
 
-[frontend/src/storm/StormApp.tsx:2989](../../../../../frontend/src/storm/StormApp.tsx#L2989)
+[frontend/src/storm/StormApp.tsx:2938](../../../../../frontend/src/storm/StormApp.tsx#L2938)
 
 ```typescript
 openEpImport() => void
@@ -3614,7 +3515,7 @@ openEpImport() => void
 
 ## StormApp.closeEpImport
 
-[frontend/src/storm/StormApp.tsx:2990](../../../../../frontend/src/storm/StormApp.tsx#L2990)
+[frontend/src/storm/StormApp.tsx:2939](../../../../../frontend/src/storm/StormApp.tsx#L2939)
 
 ```typescript
 closeEpImport() => void
@@ -3633,7 +3534,7 @@ closeEpImport() => void
 
 ## StormApp.importSwaggerEndpoints
 
-[frontend/src/storm/StormApp.tsx:2994](../../../../../frontend/src/storm/StormApp.tsx#L2994)
+[frontend/src/storm/StormApp.tsx:2943](../../../../../frontend/src/storm/StormApp.tsx#L2943)
 
 ```typescript
 importSwaggerEndpoints(lines: string[]) => void
@@ -3657,7 +3558,7 @@ importSwaggerEndpoints(lines: string[]) => void
 
 ## StormApp.submitEpImport
 
-[frontend/src/storm/StormApp.tsx:3003](../../../../../frontend/src/storm/StormApp.tsx#L3003)
+[frontend/src/storm/StormApp.tsx:2952](../../../../../frontend/src/storm/StormApp.tsx#L2952)
 
 ```typescript
 async submitEpImport() => Promise<void>
@@ -3674,9 +3575,11 @@ async submitEpImport() => Promise<void>
 - `apiCreateEndpoint`
 - `apiCreateHost`
 - `getApiErrorMessage`
-- `hosts.map`
+- `hosts.filter`
+- `hosts.filter((h) => !state.hiddenIps.includes(h.host)).map`
 - `importHosts.get`
 - `importHosts.set`
+- `isIpHostname`
 - `pushToast`
 - `reloadHosts`
 - `setState`
@@ -3690,13 +3593,13 @@ async submitEpImport() => Promise<void>
 
 ## StormApp.saveHostEditor
 
-[frontend/src/storm/StormApp.tsx:3043](../../../../../frontend/src/storm/StormApp.tsx#L3043)
+[frontend/src/storm/StormApp.tsx:2992](../../../../../frontend/src/storm/StormApp.tsx#L2992)
 
 ```typescript
 async saveHostEditor() => Promise<void>
 ```
 
-В теле вызывает `apiUpdateHost`, `fstr`, `fstr(f.host).trim`, `getApiErrorMessage`, `pushToast`, `reloadHosts`, `setState`.
+В теле вызывает `apiUpdateHost`, `fstr`, `getApiErrorMessage`, `hosts.find`, `input.hostname.replace`, `parseHostOrigin`, `pushToast`, `reloadHosts`; полный список ниже.
 
 Возвращает: `Promise<void>`.
 
@@ -3705,17 +3608,21 @@ async saveHostEditor() => Promise<void>
 
 - `apiUpdateHost`
 - `fstr`
-- `fstr(f.host).trim`
 - `getApiErrorMessage`
+- `hosts.find`
+- `input.hostname.replace`
+- `parseHostOrigin`
 - `pushToast`
 - `reloadHosts`
+- `setEndpointGroupHost`
 - `setState`
+- `t`
 
 </details>
 
 ## StormApp.resolveProjectHost
 
-[frontend/src/storm/StormApp.tsx:3071](../../../../../frontend/src/storm/StormApp.tsx#L3071)
+[frontend/src/storm/StormApp.tsx:3019](../../../../../frontend/src/storm/StormApp.tsx#L3019)
 
 ```typescript
 resolveProjectHost(typed: string) => Host | undefined
@@ -3740,7 +3647,7 @@ resolveProjectHost(typed: string) => Host | undefined
 
 ## StormApp.saveVulnEditor
 
-[frontend/src/storm/StormApp.tsx:3076](../../../../../frontend/src/storm/StormApp.tsx#L3076)
+[frontend/src/storm/StormApp.tsx:3024](../../../../../frontend/src/storm/StormApp.tsx#L3024)
 
 ```typescript
 async saveVulnEditor() => Promise<void>
@@ -3775,7 +3682,7 @@ async saveVulnEditor() => Promise<void>
 
 ## StormApp.relinkVulnHost
 
-[frontend/src/storm/StormApp.tsx:3119](../../../../../frontend/src/storm/StormApp.tsx#L3119)
+[frontend/src/storm/StormApp.tsx:3067](../../../../../frontend/src/storm/StormApp.tsx#L3067)
 
 ```typescript
 async relinkVulnHost(pid: number, vulnId: number, hostName: string) => Promise<void>
@@ -3804,7 +3711,7 @@ async relinkVulnHost(pid: number, vulnId: number, hostName: string) => Promise<v
 
 ## StormApp.saveNoteEditorEntity
 
-[frontend/src/storm/StormApp.tsx:3129](../../../../../frontend/src/storm/StormApp.tsx#L3129)
+[frontend/src/storm/StormApp.tsx:3077](../../../../../frontend/src/storm/StormApp.tsx#L3077)
 
 ```typescript
 async saveNoteEditorEntity() => Promise<void>
@@ -3831,7 +3738,7 @@ async saveNoteEditorEntity() => Promise<void>
 
 ## StormApp.saveMemberEditor
 
-[frontend/src/storm/StormApp.tsx:3150](../../../../../frontend/src/storm/StormApp.tsx#L3150)
+[frontend/src/storm/StormApp.tsx:3098](../../../../../frontend/src/storm/StormApp.tsx#L3098)
 
 ```typescript
 async saveMemberEditor() => Promise<void>
@@ -3857,7 +3764,7 @@ async saveMemberEditor() => Promise<void>
 
 ## StormApp.saveIpEditor
 
-[frontend/src/storm/StormApp.tsx:3177](../../../../../frontend/src/storm/StormApp.tsx#L3177)
+[frontend/src/storm/StormApp.tsx:3125](../../../../../frontend/src/storm/StormApp.tsx#L3125)
 
 ```typescript
 async saveIpEditor() => Promise<void>
@@ -3890,7 +3797,7 @@ async saveIpEditor() => Promise<void>
 
 ## StormApp.saveEndpointEditor
 
-[frontend/src/storm/StormApp.tsx:3235](../../../../../frontend/src/storm/StormApp.tsx#L3235)
+[frontend/src/storm/StormApp.tsx:3183](../../../../../frontend/src/storm/StormApp.tsx#L3183)
 
 ```typescript
 async saveEndpointEditor() => Promise<void>
@@ -3916,7 +3823,7 @@ async saveEndpointEditor() => Promise<void>
 
 ## StormApp.saveCredEditor
 
-[frontend/src/storm/StormApp.tsx:3257](../../../../../frontend/src/storm/StormApp.tsx#L3257)
+[frontend/src/storm/StormApp.tsx:3205](../../../../../frontend/src/storm/StormApp.tsx#L3205)
 
 ```typescript
 async saveCredEditor() => Promise<void>
@@ -3946,7 +3853,7 @@ async saveCredEditor() => Promise<void>
 
 ## StormApp.saveEditor
 
-[frontend/src/storm/StormApp.tsx:3300](../../../../../frontend/src/storm/StormApp.tsx#L3300)
+[frontend/src/storm/StormApp.tsx:3248](../../../../../frontend/src/storm/StormApp.tsx#L3248)
 
 ```typescript
 async saveEditor() => Promise<void>
@@ -3971,7 +3878,7 @@ async saveEditor() => Promise<void>
 
 ## StormApp.askDelete
 
-[frontend/src/storm/StormApp.tsx:3311](../../../../../frontend/src/storm/StormApp.tsx#L3311)
+[frontend/src/storm/StormApp.tsx:3259](../../../../../frontend/src/storm/StormApp.tsx#L3259)
 
 ```typescript
 askDelete(type: EditorType, index: number, label: string) => void
@@ -3996,7 +3903,7 @@ askDelete(type: EditorType, index: number, label: string) => void
 
 ## StormApp.closeConfirm
 
-[frontend/src/storm/StormApp.tsx:3313](../../../../../frontend/src/storm/StormApp.tsx#L3313)
+[frontend/src/storm/StormApp.tsx:3261](../../../../../frontend/src/storm/StormApp.tsx#L3261)
 
 ```typescript
 closeConfirm() => void
@@ -4017,7 +3924,7 @@ closeConfirm() => void
 
 ## StormApp.confirmDelete
 
-[frontend/src/storm/StormApp.tsx:3318](../../../../../frontend/src/storm/StormApp.tsx#L3318)
+[frontend/src/storm/StormApp.tsx:3266](../../../../../frontend/src/storm/StormApp.tsx#L3266)
 
 ```typescript
 async confirmDelete() => Promise<void>
@@ -4046,7 +3953,7 @@ async confirmDelete() => Promise<void>
 
 ## StormApp.confirmDelete.call
 
-[frontend/src/storm/StormApp.tsx:3355](../../../../../frontend/src/storm/StormApp.tsx#L3355)
+[frontend/src/storm/StormApp.tsx:3303](../../../../../frontend/src/storm/StormApp.tsx#L3303)
 
 ```typescript
 call(id) => Promise<void>
@@ -4069,7 +3976,7 @@ call(id) => Promise<void>
 
 ## StormApp.confirmDelete.call
 
-[frontend/src/storm/StormApp.tsx:3359](../../../../../frontend/src/storm/StormApp.tsx#L3359)
+[frontend/src/storm/StormApp.tsx:3307](../../../../../frontend/src/storm/StormApp.tsx#L3307)
 
 ```typescript
 call() => Promise<void>
@@ -4088,7 +3995,7 @@ call() => Promise<void>
 
 ## StormApp.confirmDelete.call
 
-[frontend/src/storm/StormApp.tsx:3360](../../../../../frontend/src/storm/StormApp.tsx#L3360)
+[frontend/src/storm/StormApp.tsx:3308](../../../../../frontend/src/storm/StormApp.tsx#L3308)
 
 ```typescript
 call(id) => Promise<void>
@@ -4111,7 +4018,7 @@ call(id) => Promise<void>
 
 ## StormApp.confirmDelete.call
 
-[frontend/src/storm/StormApp.tsx:3361](../../../../../frontend/src/storm/StormApp.tsx#L3361)
+[frontend/src/storm/StormApp.tsx:3309](../../../../../frontend/src/storm/StormApp.tsx#L3309)
 
 ```typescript
 call(id) => Promise<void>
@@ -4134,7 +4041,7 @@ call(id) => Promise<void>
 
 ## StormApp.confirmDelete.call
 
-[frontend/src/storm/StormApp.tsx:3362](../../../../../frontend/src/storm/StormApp.tsx#L3362)
+[frontend/src/storm/StormApp.tsx:3310](../../../../../frontend/src/storm/StormApp.tsx#L3310)
 
 ```typescript
 call(id) => Promise<void>
@@ -4157,7 +4064,7 @@ call(id) => Promise<void>
 
 ## StormApp.confirmDelete.call
 
-[frontend/src/storm/StormApp.tsx:3363](../../../../../frontend/src/storm/StormApp.tsx#L3363)
+[frontend/src/storm/StormApp.tsx:3311](../../../../../frontend/src/storm/StormApp.tsx#L3311)
 
 ```typescript
 call(id) => Promise<void>
@@ -4180,7 +4087,7 @@ call(id) => Promise<void>
 
 ## StormApp.confirmDelete.call
 
-[frontend/src/storm/StormApp.tsx:3366](../../../../../frontend/src/storm/StormApp.tsx#L3366)
+[frontend/src/storm/StormApp.tsx:3314](../../../../../frontend/src/storm/StormApp.tsx#L3314)
 
 ```typescript
 call(id) => Promise<void>
@@ -4203,7 +4110,7 @@ call(id) => Promise<void>
 
 ## StormApp.confirmDelete.reload
 
-[frontend/src/storm/StormApp.tsx:3371](../../../../../frontend/src/storm/StormApp.tsx#L3371)
+[frontend/src/storm/StormApp.tsx:3319](../../../../../frontend/src/storm/StormApp.tsx#L3319)
 
 ```typescript
 reload() => void
@@ -4226,7 +4133,7 @@ reload() => void
 
 ## StormApp.openNoteEditor
 
-[frontend/src/storm/StormApp.tsx:3395](../../../../../frontend/src/storm/StormApp.tsx#L3395)
+[frontend/src/storm/StormApp.tsx:3343](../../../../../frontend/src/storm/StormApp.tsx#L3343)
 
 ```typescript
 openNoteEditor(mode: "add" | "edit", index: number) => void
@@ -4250,7 +4157,7 @@ openNoteEditor(mode: "add" | "edit", index: number) => void
 
 ## StormApp.backToNotesList
 
-[frontend/src/storm/StormApp.tsx:3410](../../../../../frontend/src/storm/StormApp.tsx#L3410)
+[frontend/src/storm/StormApp.tsx:3358](../../../../../frontend/src/storm/StormApp.tsx#L3358)
 
 ```typescript
 backToNotesList() => void
@@ -4269,7 +4176,7 @@ backToNotesList() => void
 
 ## StormApp.openNoteViewer
 
-[frontend/src/storm/StormApp.tsx:3414](../../../../../frontend/src/storm/StormApp.tsx#L3414)
+[frontend/src/storm/StormApp.tsx:3362](../../../../../frontend/src/storm/StormApp.tsx#L3362)
 
 ```typescript
 openNoteViewer(id: number) => void
@@ -4292,7 +4199,7 @@ openNoteViewer(id: number) => void
 
 ## StormApp.updateNoteForm
 
-[frontend/src/storm/StormApp.tsx:3415](../../../../../frontend/src/storm/StormApp.tsx#L3415)
+[frontend/src/storm/StormApp.tsx:3363](../../../../../frontend/src/storm/StormApp.tsx#L3363)
 
 ```typescript
 updateNoteForm(k: keyof NoteForm, v: string) => void
@@ -4316,7 +4223,7 @@ updateNoteForm(k: keyof NoteForm, v: string) => void
 
 ## StormApp.attachNoteImages
 
-[frontend/src/storm/StormApp.tsx:3419](../../../../../frontend/src/storm/StormApp.tsx#L3419)
+[frontend/src/storm/StormApp.tsx:3367](../../../../../frontend/src/storm/StormApp.tsx#L3367)
 
 ```typescript
 async attachNoteImages(files: File[]) => Promise<void>
@@ -4346,7 +4253,7 @@ note stays plain Markdown (`![name](/api/v1/projects/…/images/…/download)`).
 
 ## StormApp.saveNote
 
-[frontend/src/storm/StormApp.tsx:3438](../../../../../frontend/src/storm/StormApp.tsx#L3438)
+[frontend/src/storm/StormApp.tsx:3386](../../../../../frontend/src/storm/StormApp.tsx#L3386)
 
 ```typescript
 async saveNote() => Promise<void>
@@ -4374,7 +4281,7 @@ async saveNote() => Promise<void>
 
 ## StormApp.goToOpenVulns
 
-[frontend/src/storm/StormApp.tsx:3469](../../../../../frontend/src/storm/StormApp.tsx#L3469)
+[frontend/src/storm/StormApp.tsx:3417](../../../../../frontend/src/storm/StormApp.tsx#L3417)
 
 ```typescript
 goToOpenVulns() => void
@@ -4393,7 +4300,7 @@ The overview's "open findings" tile — everything still needing work.
 
 ## StormApp.goToMyFindings
 
-[frontend/src/storm/StormApp.tsx:3470](../../../../../frontend/src/storm/StormApp.tsx#L3470)
+[frontend/src/storm/StormApp.tsx:3418](../../../../../frontend/src/storm/StormApp.tsx#L3418)
 
 ```typescript
 goToMyFindings() => void
@@ -4412,7 +4319,7 @@ goToMyFindings() => void
 
 ## StormApp.vulnFormFrom
 
-[frontend/src/storm/StormApp.tsx:3471](../../../../../frontend/src/storm/StormApp.tsx#L3471)
+[frontend/src/storm/StormApp.tsx:3419](../../../../../frontend/src/storm/StormApp.tsx#L3419)
 
 ```typescript
 vulnFormFrom(v: Vuln) => VulnDetailForm
@@ -4436,7 +4343,7 @@ vulnFormFrom(v: Vuln) => VulnDetailForm
 
 ## StormApp.openVulnDetail
 
-[frontend/src/storm/StormApp.tsx:3488](../../../../../frontend/src/storm/StormApp.tsx#L3488)
+[frontend/src/storm/StormApp.tsx:3436](../../../../../frontend/src/storm/StormApp.tsx#L3436)
 
 ```typescript
 openVulnDetail(id: number) => void
@@ -4461,7 +4368,7 @@ openVulnDetail(id: number) => void
 
 ## StormApp.closeVulnDetail
 
-[frontend/src/storm/StormApp.tsx:3492](../../../../../frontend/src/storm/StormApp.tsx#L3492)
+[frontend/src/storm/StormApp.tsx:3440](../../../../../frontend/src/storm/StormApp.tsx#L3440)
 
 ```typescript
 closeVulnDetail() => void
@@ -4480,7 +4387,7 @@ closeVulnDetail() => void
 
 ## StormApp.uploadVulnFilesFor
 
-[frontend/src/storm/StormApp.tsx:3495](../../../../../frontend/src/storm/StormApp.tsx#L3495)
+[frontend/src/storm/StormApp.tsx:3443](../../../../../frontend/src/storm/StormApp.tsx#L3443)
 
 ```typescript
 async uploadVulnFilesFor(files: File[]) => Promise<void>
@@ -4508,7 +4415,7 @@ async uploadVulnFilesFor(files: File[]) => Promise<void>
 
 ## StormApp.removeVulnFile
 
-[frontend/src/storm/StormApp.tsx:3512](../../../../../frontend/src/storm/StormApp.tsx#L3512)
+[frontend/src/storm/StormApp.tsx:3460](../../../../../frontend/src/storm/StormApp.tsx#L3460)
 
 ```typescript
 async removeVulnFile(fileId: number) => Promise<void>
@@ -4535,7 +4442,7 @@ async removeVulnFile(fileId: number) => Promise<void>
 
 ## StormApp.updateVulnDetailForm
 
-[frontend/src/storm/StormApp.tsx:3523](../../../../../frontend/src/storm/StormApp.tsx#L3523)
+[frontend/src/storm/StormApp.tsx:3471](../../../../../frontend/src/storm/StormApp.tsx#L3471)
 
 ```typescript
 updateVulnDetailForm<K extends keyof VulnDetailForm>(k: K, v: VulnDetailForm[K]) => void
@@ -4559,7 +4466,7 @@ updateVulnDetailForm<K extends keyof VulnDetailForm>(k: K, v: VulnDetailForm[K])
 
 ## StormApp.addVdStep
 
-[frontend/src/storm/StormApp.tsx:3525](../../../../../frontend/src/storm/StormApp.tsx#L3525)
+[frontend/src/storm/StormApp.tsx:3473](../../../../../frontend/src/storm/StormApp.tsx#L3473)
 
 ```typescript
 addVdStep() => void
@@ -4578,7 +4485,7 @@ addVdStep() => void
 
 ## StormApp.removeVdStep
 
-[frontend/src/storm/StormApp.tsx:3526](../../../../../frontend/src/storm/StormApp.tsx#L3526)
+[frontend/src/storm/StormApp.tsx:3474](../../../../../frontend/src/storm/StormApp.tsx#L3474)
 
 ```typescript
 removeVdStep(i: number) => void
@@ -4601,7 +4508,7 @@ removeVdStep(i: number) => void
 
 ## StormApp.updateVdStep
 
-[frontend/src/storm/StormApp.tsx:3537](../../../../../frontend/src/storm/StormApp.tsx#L3537)
+[frontend/src/storm/StormApp.tsx:3485](../../../../../frontend/src/storm/StormApp.tsx#L3485)
 
 ```typescript
 updateVdStep(i: number, val: string) => void
@@ -4625,7 +4532,7 @@ updateVdStep(i: number, val: string) => void
 
 ## StormApp.attachVdStepImages
 
-[frontend/src/storm/StormApp.tsx:3547](../../../../../frontend/src/storm/StormApp.tsx#L3547)
+[frontend/src/storm/StormApp.tsx:3495](../../../../../frontend/src/storm/StormApp.tsx#L3495)
 
 ```typescript
 async attachVdStepImages(i: number, files: File[]) => Promise<void>
@@ -4658,7 +4565,7 @@ were client-only and never reached the report).
 
 ## StormApp.removeVdStepImage
 
-[frontend/src/storm/StormApp.tsx:3571](../../../../../frontend/src/storm/StormApp.tsx#L3571)
+[frontend/src/storm/StormApp.tsx:3519](../../../../../frontend/src/storm/StormApp.tsx#L3519)
 
 ```typescript
 removeVdStepImage(i: number, imgIdx: number) => void
@@ -4682,7 +4589,7 @@ removeVdStepImage(i: number, imgIdx: number) => void
 
 ## StormApp.saveVulnDetail
 
-[frontend/src/storm/StormApp.tsx:3577](../../../../../frontend/src/storm/StormApp.tsx#L3577)
+[frontend/src/storm/StormApp.tsx:3525](../../../../../frontend/src/storm/StormApp.tsx#L3525)
 
 ```typescript
 async saveVulnDetail() => Promise<void>
@@ -4713,7 +4620,7 @@ async saveVulnDetail() => Promise<void>
 
 ## StormApp.reloadApiKeys
 
-[frontend/src/storm/StormApp.tsx:3618](../../../../../frontend/src/storm/StormApp.tsx#L3618)
+[frontend/src/storm/StormApp.tsx:3566](../../../../../frontend/src/storm/StormApp.tsx#L3566)
 
 ```typescript
 reloadApiKeys() => void
@@ -4732,7 +4639,7 @@ reloadApiKeys() => void
 
 ## StormApp.openApiKeyModal
 
-[frontend/src/storm/StormApp.tsx:3648](../../../../../frontend/src/storm/StormApp.tsx#L3648)
+[frontend/src/storm/StormApp.tsx:3596](../../../../../frontend/src/storm/StormApp.tsx#L3596)
 
 ```typescript
 openApiKeyModal() => void
@@ -4752,7 +4659,7 @@ openApiKeyModal() => void
 
 ## StormApp.closeApiKeyModal
 
-[frontend/src/storm/StormApp.tsx:3652](../../../../../frontend/src/storm/StormApp.tsx#L3652)
+[frontend/src/storm/StormApp.tsx:3600](../../../../../frontend/src/storm/StormApp.tsx#L3600)
 
 ```typescript
 closeApiKeyModal() => void
@@ -4771,7 +4678,7 @@ closeApiKeyModal() => void
 
 ## StormApp.toggleApiScope
 
-[frontend/src/storm/StormApp.tsx:3653](../../../../../frontend/src/storm/StormApp.tsx#L3653)
+[frontend/src/storm/StormApp.tsx:3601](../../../../../frontend/src/storm/StormApp.tsx#L3601)
 
 ```typescript
 toggleApiScope(s: string) => void
@@ -4794,7 +4701,7 @@ toggleApiScope(s: string) => void
 
 ## StormApp.toggleApiProject
 
-[frontend/src/storm/StormApp.tsx:3654](../../../../../frontend/src/storm/StormApp.tsx#L3654)
+[frontend/src/storm/StormApp.tsx:3602](../../../../../frontend/src/storm/StormApp.tsx#L3602)
 
 ```typescript
 toggleApiProject(id: number) => void
@@ -4817,7 +4724,7 @@ toggleApiProject(id: number) => void
 
 ## StormApp.createApiKey
 
-[frontend/src/storm/StormApp.tsx:3660](../../../../../frontend/src/storm/StormApp.tsx#L3660)
+[frontend/src/storm/StormApp.tsx:3608](../../../../../frontend/src/storm/StormApp.tsx#L3608)
 
 ```typescript
 async createApiKey() => Promise<void>
@@ -4844,7 +4751,7 @@ async createApiKey() => Promise<void>
 
 ## StormApp.revokeApiKey
 
-[frontend/src/storm/StormApp.tsx:3691](../../../../../frontend/src/storm/StormApp.tsx#L3691)
+[frontend/src/storm/StormApp.tsx:3639](../../../../../frontend/src/storm/StormApp.tsx#L3639)
 
 ```typescript
 async revokeApiKey(id: number) => Promise<void>
@@ -4870,7 +4777,7 @@ async revokeApiKey(id: number) => Promise<void>
 
 ## StormApp.openWSUserEditor
 
-[frontend/src/storm/StormApp.tsx:3700](../../../../../frontend/src/storm/StormApp.tsx#L3700)
+[frontend/src/storm/StormApp.tsx:3648](../../../../../frontend/src/storm/StormApp.tsx#L3648)
 
 ```typescript
 openWSUserEditor(mode: "add" | "edit", index: number) => void
@@ -4894,7 +4801,7 @@ openWSUserEditor(mode: "add" | "edit", index: number) => void
 
 ## StormApp.closeWSUserEditor
 
-[frontend/src/storm/StormApp.tsx:3712](../../../../../frontend/src/storm/StormApp.tsx#L3712)
+[frontend/src/storm/StormApp.tsx:3660](../../../../../frontend/src/storm/StormApp.tsx#L3660)
 
 ```typescript
 closeWSUserEditor() => void
@@ -4913,7 +4820,7 @@ closeWSUserEditor() => void
 
 ## StormApp.saveWSUser
 
-[frontend/src/storm/StormApp.tsx:3715](../../../../../frontend/src/storm/StormApp.tsx#L3715)
+[frontend/src/storm/StormApp.tsx:3663](../../../../../frontend/src/storm/StormApp.tsx#L3663)
 
 ```typescript
 async saveWSUser() => Promise<void>
@@ -4941,7 +4848,7 @@ async saveWSUser() => Promise<void>
 
 ## StormApp.askDeleteWSUser
 
-[frontend/src/storm/StormApp.tsx:3748](../../../../../frontend/src/storm/StormApp.tsx#L3748)
+[frontend/src/storm/StormApp.tsx:3696](../../../../../frontend/src/storm/StormApp.tsx#L3696)
 
 ```typescript
 askDeleteWSUser(index: number) => void
@@ -4964,7 +4871,7 @@ askDeleteWSUser(index: number) => void
 
 ## StormApp.reactivateUser
 
-[frontend/src/storm/StormApp.tsx:3754](../../../../../frontend/src/storm/StormApp.tsx#L3754)
+[frontend/src/storm/StormApp.tsx:3702](../../../../../frontend/src/storm/StormApp.tsx#L3702)
 
 ```typescript
 async reactivateUser(index: number) => Promise<void>
@@ -4991,7 +4898,7 @@ async reactivateUser(index: number) => Promise<void>
 
 ## StormApp.resendInvite
 
-[frontend/src/storm/StormApp.tsx:3765](../../../../../frontend/src/storm/StormApp.tsx#L3765)
+[frontend/src/storm/StormApp.tsx:3713](../../../../../frontend/src/storm/StormApp.tsx#L3713)
 
 ```typescript
 async resendInvite(id: number) => Promise<void>
@@ -5019,7 +4926,7 @@ async resendInvite(id: number) => Promise<void>
 
 ## StormApp.askRevokeInvite
 
-[frontend/src/storm/StormApp.tsx:3780](../../../../../frontend/src/storm/StormApp.tsx#L3780)
+[frontend/src/storm/StormApp.tsx:3728](../../../../../frontend/src/storm/StormApp.tsx#L3728)
 
 ```typescript
 askRevokeInvite(id: number, email: string) => void
@@ -5046,7 +4953,7 @@ askRevokeInvite(id: number, email: string) => void
 
 ## StormApp.revokeInvite
 
-[frontend/src/storm/StormApp.tsx:3785](../../../../../frontend/src/storm/StormApp.tsx#L3785)
+[frontend/src/storm/StormApp.tsx:3733](../../../../../frontend/src/storm/StormApp.tsx#L3733)
 
 ```typescript
 async revokeInvite(id: number) => Promise<void>
@@ -5073,7 +4980,7 @@ async revokeInvite(id: number) => Promise<void>
 
 ## StormApp.startTwoFA
 
-[frontend/src/storm/StormApp.tsx:3795](../../../../../frontend/src/storm/StormApp.tsx#L3795)
+[frontend/src/storm/StormApp.tsx:3743](../../../../../frontend/src/storm/StormApp.tsx#L3743)
 
 ```typescript
 async startTwoFA() => Promise<void>
@@ -5095,7 +5002,7 @@ async startTwoFA() => Promise<void>
 
 ## StormApp.cancelTwoFA
 
-[frontend/src/storm/StormApp.tsx:3805](../../../../../frontend/src/storm/StormApp.tsx#L3805)
+[frontend/src/storm/StormApp.tsx:3753](../../../../../frontend/src/storm/StormApp.tsx#L3753)
 
 ```typescript
 cancelTwoFA() => void
@@ -5114,7 +5021,7 @@ cancelTwoFA() => void
 
 ## StormApp.confirmTwoFA
 
-[frontend/src/storm/StormApp.tsx:3806](../../../../../frontend/src/storm/StormApp.tsx#L3806)
+[frontend/src/storm/StormApp.tsx:3754](../../../../../frontend/src/storm/StormApp.tsx#L3754)
 
 ```typescript
 async confirmTwoFA() => Promise<void>
@@ -5139,7 +5046,7 @@ async confirmTwoFA() => Promise<void>
 
 ## StormApp.openDisableTwoFA
 
-[frontend/src/storm/StormApp.tsx:3819](../../../../../frontend/src/storm/StormApp.tsx#L3819)
+[frontend/src/storm/StormApp.tsx:3767](../../../../../frontend/src/storm/StormApp.tsx#L3767)
 
 ```typescript
 openDisableTwoFA() => void
@@ -5158,7 +5065,7 @@ openDisableTwoFA() => void
 
 ## StormApp.cancelDisableTwoFA
 
-[frontend/src/storm/StormApp.tsx:3820](../../../../../frontend/src/storm/StormApp.tsx#L3820)
+[frontend/src/storm/StormApp.tsx:3768](../../../../../frontend/src/storm/StormApp.tsx#L3768)
 
 ```typescript
 cancelDisableTwoFA() => void
@@ -5177,7 +5084,7 @@ cancelDisableTwoFA() => void
 
 ## StormApp.disableTwoFA
 
-[frontend/src/storm/StormApp.tsx:3821](../../../../../frontend/src/storm/StormApp.tsx#L3821)
+[frontend/src/storm/StormApp.tsx:3769](../../../../../frontend/src/storm/StormApp.tsx#L3769)
 
 ```typescript
 async disableTwoFA() => Promise<void>
@@ -5201,7 +5108,7 @@ async disableTwoFA() => Promise<void>
 
 ## StormApp.submitPasswordChange
 
-[frontend/src/storm/StormApp.tsx:3837](../../../../../frontend/src/storm/StormApp.tsx#L3837)
+[frontend/src/storm/StormApp.tsx:3785](../../../../../frontend/src/storm/StormApp.tsx#L3785)
 
 ```typescript
 async submitPasswordChange() => Promise<void>
@@ -5225,7 +5132,7 @@ async submitPasswordChange() => Promise<void>
 
 ## StormApp.goToNotif
 
-[frontend/src/storm/StormApp.tsx:3863](../../../../../frontend/src/storm/StormApp.tsx#L3863)
+[frontend/src/storm/StormApp.tsx:3811](../../../../../frontend/src/storm/StormApp.tsx#L3811)
 
 ```typescript
 goToNotif(n: ApiNotification) => void
@@ -5253,7 +5160,7 @@ goToNotif(n: ApiNotification) => void
 
 ## StormApp.markAllNotifsRead
 
-[frontend/src/storm/StormApp.tsx:3899](../../../../../frontend/src/storm/StormApp.tsx#L3899)
+[frontend/src/storm/StormApp.tsx:3847](../../../../../frontend/src/storm/StormApp.tsx#L3847)
 
 ```typescript
 markAllNotifsRead() => void
@@ -5274,7 +5181,7 @@ markAllNotifsRead() => void
 
 ## StormApp.isArchivedStatus
 
-[frontend/src/storm/StormApp.tsx:3909](../../../../../frontend/src/storm/StormApp.tsx#L3909)
+[frontend/src/storm/StormApp.tsx:3857](../../../../../frontend/src/storm/StormApp.tsx#L3857)
 
 ```typescript
 isArchivedStatus(s: ProjectStatus) => boolean
@@ -5290,7 +5197,7 @@ isArchivedStatus(s: ProjectStatus) => boolean
 
 ## StormApp.parseAll
 
-[frontend/src/storm/StormApp.tsx:3929](../../../../../frontend/src/storm/StormApp.tsx#L3929)
+[frontend/src/storm/StormApp.tsx:3877](../../../../../frontend/src/storm/StormApp.tsx#L3877)
 
 ```typescript
 parseAll(arr: (string | undefined)[]) => number[]
@@ -5314,7 +5221,7 @@ parseAll(arr: (string | undefined)[]) => number[]
 
 ## StormApp.projWindow
 
-[frontend/src/storm/StormApp.tsx:3931](../../../../../frontend/src/storm/StormApp.tsx#L3931)
+[frontend/src/storm/StormApp.tsx:3879](../../../../../frontend/src/storm/StormApp.tsx#L3879)
 
 ```typescript
 projWindow(rows: ApiProjectRow[]) => [number, number]
@@ -5340,7 +5247,7 @@ Combined [start, end] window across a set of projects — the sparkline's X axis
 
 ## StormApp.projCreatedTimes
 
-[frontend/src/storm/StormApp.tsx:3936](../../../../../frontend/src/storm/StormApp.tsx#L3936)
+[frontend/src/storm/StormApp.tsx:3884](../../../../../frontend/src/storm/StormApp.tsx#L3884)
 
 ```typescript
 projCreatedTimes(rows: ApiProjectRow[]) => string[]
@@ -5363,7 +5270,7 @@ projCreatedTimes(rows: ApiProjectRow[]) => string[]
 
 ## StormApp.aggHostTimes
 
-[frontend/src/storm/StormApp.tsx:3937](../../../../../frontend/src/storm/StormApp.tsx#L3937)
+[frontend/src/storm/StormApp.tsx:3885](../../../../../frontend/src/storm/StormApp.tsx#L3885)
 
 ```typescript
 aggHostTimes(rows: ApiProjectRow[]) => string[]
@@ -5386,7 +5293,7 @@ aggHostTimes(rows: ApiProjectRow[]) => string[]
 
 ## StormApp.aggOpenVulnTimes
 
-[frontend/src/storm/StormApp.tsx:3938](../../../../../frontend/src/storm/StormApp.tsx#L3938)
+[frontend/src/storm/StormApp.tsx:3886](../../../../../frontend/src/storm/StormApp.tsx#L3886)
 
 ```typescript
 aggOpenVulnTimes(rows: ApiProjectRow[]) => string[]
@@ -5409,7 +5316,7 @@ aggOpenVulnTimes(rows: ApiProjectRow[]) => string[]
 
 ## StormApp.navBg
 
-[frontend/src/storm/StormApp.tsx:3942](../../../../../frontend/src/storm/StormApp.tsx#L3942)
+[frontend/src/storm/StormApp.tsx:3890](../../../../../frontend/src/storm/StormApp.tsx#L3890)
 
 ```typescript
 navBg(id: NavId) => "var(--st-accent-soft)" | undefined
@@ -5425,7 +5332,7 @@ navBg(id: NavId) => "var(--st-accent-soft)" | undefined
 
 ## StormApp.navColor
 
-[frontend/src/storm/StormApp.tsx:3943](../../../../../frontend/src/storm/StormApp.tsx#L3943)
+[frontend/src/storm/StormApp.tsx:3891](../../../../../frontend/src/storm/StormApp.tsx#L3891)
 
 ```typescript
 navColor(id: NavId) => "var(--st-accent)" | "var(--st-text-2)"
@@ -5441,7 +5348,7 @@ navColor(id: NavId) => "var(--st-accent)" | "var(--st-text-2)"
 
 ## StormApp.onClick
 
-[frontend/src/storm/StormApp.tsx:3997](../../../../../frontend/src/storm/StormApp.tsx#L3997)
+[frontend/src/storm/StormApp.tsx:3945](../../../../../frontend/src/storm/StormApp.tsx#L3945)
 
 ```typescript
 onClick() => void
@@ -5460,7 +5367,7 @@ onClick() => void
 
 ## StormApp.secStyle
 
-[frontend/src/storm/StormApp.tsx:4007](../../../../../frontend/src/storm/StormApp.tsx#L4007)
+[frontend/src/storm/StormApp.tsx:3955](../../../../../frontend/src/storm/StormApp.tsx#L3955)
 
 ```typescript
 secStyle(k: SectionId) => { active: boolean; color: string; badgeColor: string; badgeBg: string; }
@@ -5476,7 +5383,7 @@ secStyle(k: SectionId) => { active: boolean; color: string; badgeColor: string; 
 
 ## StormApp.portPillsOf
 
-[frontend/src/storm/StormApp.tsx:4018](../../../../../frontend/src/storm/StormApp.tsx#L4018)
+[frontend/src/storm/StormApp.tsx:3966](../../../../../frontend/src/storm/StormApp.tsx#L3966)
 
 ```typescript
 portPillsOf(ports: Host["ports"]) => { bg: string; color: string; label: string; http: number | null; }[]
@@ -5499,7 +5406,7 @@ portPillsOf(ports: Host["ports"]) => { bg: string; color: string; label: string;
 
 ## StormApp.httpStatusColor
 
-[frontend/src/storm/StormApp.tsx:4020](../../../../../frontend/src/storm/StormApp.tsx#L4020)
+[frontend/src/storm/StormApp.tsx:3968](../../../../../frontend/src/storm/StormApp.tsx#L3968)
 
 ```typescript
 httpStatusColor(code: number) => string
@@ -5515,7 +5422,7 @@ Colour for an HTTP status code next to a port: 2xx green, 3xx amber, else red.
 
 ## StormApp.isNestedSubdomain
 
-[frontend/src/storm/StormApp.tsx:4025](../../../../../frontend/src/storm/StormApp.tsx#L4025)
+[frontend/src/storm/StormApp.tsx:3973](../../../../../frontend/src/storm/StormApp.tsx#L3973)
 
 ```typescript
 isNestedSubdomain(h: Host) => boolean
@@ -5538,7 +5445,7 @@ A host that is a subdomain of another host in the project (shown nested, not top
 
 ## StormApp.isIpFarmRow
 
-[frontend/src/storm/StormApp.tsx:4031](../../../../../frontend/src/storm/StormApp.tsx#L4031)
+[frontend/src/storm/StormApp.tsx:3979](../../../../../frontend/src/storm/StormApp.tsx#L3979)
 
 ```typescript
 isIpFarmRow(h: Host) => boolean
@@ -5554,7 +5461,7 @@ isIpFarmRow(h: Host) => boolean
 
 ## StormApp.matchesStatusFilters
 
-[frontend/src/storm/StormApp.tsx:4035](../../../../../frontend/src/storm/StormApp.tsx#L4035)
+[frontend/src/storm/StormApp.tsx:3983](../../../../../frontend/src/storm/StormApp.tsx#L3983)
 
 ```typescript
 matchesStatusFilters(ports: Host["ports"], status: Host["status"], filters: string[]) => boolean
@@ -5581,7 +5488,7 @@ matchesStatusFilters(ports: Host["ports"], status: Host["status"], filters: stri
 
 ## StormApp.hostMatchesFilters
 
-[frontend/src/storm/StormApp.tsx:4047](../../../../../frontend/src/storm/StormApp.tsx#L4047)
+[frontend/src/storm/StormApp.tsx:3995](../../../../../frontend/src/storm/StormApp.tsx#L3995)
 
 ```typescript
 hostMatchesFilters(h: Host) => boolean
@@ -5604,7 +5511,7 @@ hostMatchesFilters(h: Host) => boolean
 
 ## StormApp.visibleSubdomainsOf
 
-[frontend/src/storm/StormApp.tsx:4052](../../../../../frontend/src/storm/StormApp.tsx#L4052)
+[frontend/src/storm/StormApp.tsx:4000](../../../../../frontend/src/storm/StormApp.tsx#L4000)
 
 ```typescript
 visibleSubdomainsOf(h: Host) => Host[]
@@ -5628,7 +5535,7 @@ Subdomains of a host, filtered by the active pills (empty = all).
 
 ## StormApp.onClick
 
-[frontend/src/storm/StormApp.tsx:4075](../../../../../frontend/src/storm/StormApp.tsx#L4075)
+[frontend/src/storm/StormApp.tsx:4023](../../../../../frontend/src/storm/StormApp.tsx#L4023)
 
 ```typescript
 onClick() => void
@@ -5647,7 +5554,7 @@ onClick() => void
 
 ## StormApp.onOpen
 
-[frontend/src/storm/StormApp.tsx:4114](../../../../../frontend/src/storm/StormApp.tsx#L4114)
+[frontend/src/storm/StormApp.tsx:4062](../../../../../frontend/src/storm/StormApp.tsx#L4062)
 
 ```typescript
 onOpen() => void
@@ -5666,7 +5573,7 @@ onOpen() => void
 
 ## StormApp.onEdit
 
-[frontend/src/storm/StormApp.tsx:4115](../../../../../frontend/src/storm/StormApp.tsx#L4115)
+[frontend/src/storm/StormApp.tsx:4063](../../../../../frontend/src/storm/StormApp.tsx#L4063)
 
 ```typescript
 onEdit(e: ReactMouseEvent) => void
@@ -5690,7 +5597,7 @@ onEdit(e: ReactMouseEvent) => void
 
 ## StormApp.onDelete
 
-[frontend/src/storm/StormApp.tsx:4119](../../../../../frontend/src/storm/StormApp.tsx#L4119)
+[frontend/src/storm/StormApp.tsx:4067](../../../../../frontend/src/storm/StormApp.tsx#L4067)
 
 ```typescript
 onDelete(e: ReactMouseEvent) => void
@@ -5714,7 +5621,7 @@ onDelete(e: ReactMouseEvent) => void
 
 ## StormApp.vfPill
 
-[frontend/src/storm/StormApp.tsx:4126](../../../../../frontend/src/storm/StormApp.tsx#L4126)
+[frontend/src/storm/StormApp.tsx:4074](../../../../../frontend/src/storm/StormApp.tsx#L4074)
 
 ```typescript
 vfPill(on: boolean) => CSSProperties
@@ -5730,7 +5637,7 @@ Pill styling for a multi-select filter; `on` also covers the "All" pill (empty s
 
 ## StormApp.mergeBucket
 
-[frontend/src/storm/StormApp.tsx:4146](../../../../../frontend/src/storm/StormApp.tsx#L4146)
+[frontend/src/storm/StormApp.tsx:4094](../../../../../frontend/src/storm/StormApp.tsx#L4094)
 
 ```typescript
 mergeBucket(into: IpBucket | null, h: IpBucket) => IpBucket
@@ -5755,7 +5662,7 @@ mergeBucket(into: IpBucket | null, h: IpBucket) => IpBucket
 
 ## StormApp.onEdit
 
-[frontend/src/storm/StormApp.tsx:4214](../../../../../frontend/src/storm/StormApp.tsx#L4214)
+[frontend/src/storm/StormApp.tsx:4162](../../../../../frontend/src/storm/StormApp.tsx#L4162)
 
 ```typescript
 onEdit(e: ReactMouseEvent) => void
@@ -5779,7 +5686,7 @@ onEdit(e: ReactMouseEvent) => void
 
 ## StormApp.onDelete
 
-[frontend/src/storm/StormApp.tsx:4218](../../../../../frontend/src/storm/StormApp.tsx#L4218)
+[frontend/src/storm/StormApp.tsx:4166](../../../../../frontend/src/storm/StormApp.tsx#L4166)
 
 ```typescript
 onDelete(e: ReactMouseEvent) => void
@@ -5803,7 +5710,7 @@ onDelete(e: ReactMouseEvent) => void
 
 ## StormApp.askDeleteEndpoints
 
-[frontend/src/storm/StormApp.tsx:4246](../../../../../frontend/src/storm/StormApp.tsx#L4246)
+[frontend/src/storm/StormApp.tsx:4194](../../../../../frontend/src/storm/StormApp.tsx#L4194)
 
 ```typescript
 askDeleteEndpoints(group: typeof endpointGroups[number]) => void
@@ -5830,7 +5737,7 @@ askDeleteEndpoints(group: typeof endpointGroups[number]) => void
 
 ## StormApp.fileBase
 
-[frontend/src/storm/StormApp.tsx:4295](../../../../../frontend/src/storm/StormApp.tsx#L4295)
+[frontend/src/storm/StormApp.tsx:4243](../../../../../frontend/src/storm/StormApp.tsx#L4243)
 
 ```typescript
 fileBase(url: string) => string
@@ -5854,7 +5761,7 @@ File-name tail of a JS URL, and a compact byte size — shared by the JS views.
 
 ## StormApp.kb
 
-[frontend/src/storm/StormApp.tsx:4296](../../../../../frontend/src/storm/StormApp.tsx#L4296)
+[frontend/src/storm/StormApp.tsx:4244](../../../../../frontend/src/storm/StormApp.tsx#L4244)
 
 ```typescript
 kb(n: number | null) => string
@@ -5877,7 +5784,7 @@ kb(n: number | null) => string
 
 ## StormApp.openJsFile
 
-[frontend/src/storm/StormApp.tsx:4299](../../../../../frontend/src/storm/StormApp.tsx#L4299)
+[frontend/src/storm/StormApp.tsx:4247](../../../../../frontend/src/storm/StormApp.tsx#L4247)
 
 ```typescript
 openJsFile(id: number) => void
@@ -5900,7 +5807,7 @@ openJsFile(id: number) => void
 
 ## StormApp.closeJsFile
 
-[frontend/src/storm/StormApp.tsx:4300](../../../../../frontend/src/storm/StormApp.tsx#L4300)
+[frontend/src/storm/StormApp.tsx:4248](../../../../../frontend/src/storm/StormApp.tsx#L4248)
 
 ```typescript
 closeJsFile() => void
@@ -5919,7 +5826,7 @@ closeJsFile() => void
 
 ## StormApp.openJsHostDetail
 
-[frontend/src/storm/StormApp.tsx:4303](../../../../../frontend/src/storm/StormApp.tsx#L4303)
+[frontend/src/storm/StormApp.tsx:4251](../../../../../frontend/src/storm/StormApp.tsx#L4251)
 
 ```typescript
 openJsHostDetail(host: string) => void
@@ -5942,7 +5849,7 @@ openJsHostDetail(host: string) => void
 
 ## StormApp.closeJsHostDetail
 
-[frontend/src/storm/StormApp.tsx:4304](../../../../../frontend/src/storm/StormApp.tsx#L4304)
+[frontend/src/storm/StormApp.tsx:4252](../../../../../frontend/src/storm/StormApp.tsx#L4252)
 
 ```typescript
 closeJsHostDetail() => void
@@ -5961,13 +5868,13 @@ closeJsHostDetail() => void
 
 ## StormApp.jsScanDomains
 
-[frontend/src/storm/StormApp.tsx:4310](../../../../../frontend/src/storm/StormApp.tsx#L4310)
+[frontend/src/storm/StormApp.tsx:4258](../../../../../frontend/src/storm/StormApp.tsx#L4258)
 
 ```typescript
 jsScanDomains() => string[]
 ```
 
-В теле вызывает `h.host.trim`, `h.host.trim().toLowerCase`, `hostsList.forEach`, `isIpLiteral`, `out.push`, `uniq.add`, `uniq.has`.
+В теле вызывает `h.host.trim`, `h.host.trim().toLowerCase`, `hostsList.forEach`, `isIpHostname`, `out.push`, `uniq.add`, `uniq.has`.
 
 Возвращает: `string[]`.
 
@@ -5977,7 +5884,7 @@ jsScanDomains() => string[]
 - `h.host.trim`
 - `h.host.trim().toLowerCase`
 - `hostsList.forEach`
-- `isIpLiteral`
+- `isIpHostname`
 - `out.push`
 - `uniq.add`
 - `uniq.has`
@@ -5986,7 +5893,7 @@ jsScanDomains() => string[]
 
 ## StormApp.jsScanDomains.add
 
-[frontend/src/storm/StormApp.tsx:4313](../../../../../frontend/src/storm/StormApp.tsx#L4313)
+[frontend/src/storm/StormApp.tsx:4261](../../../../../frontend/src/storm/StormApp.tsx#L4261)
 
 ```typescript
 add(x: Host) => void
@@ -6011,7 +5918,7 @@ add(x: Host) => void
 
 ## StormApp.openJsScanSetup
 
-[frontend/src/storm/StormApp.tsx:4332](../../../../../frontend/src/storm/StormApp.tsx#L4332)
+[frontend/src/storm/StormApp.tsx:4280](../../../../../frontend/src/storm/StormApp.tsx#L4280)
 
 ```typescript
 openJsScanSetup() => void
@@ -6032,7 +5939,7 @@ openJsScanSetup() => void
 
 ## StormApp.closeJsScanSetup
 
-[frontend/src/storm/StormApp.tsx:4333](../../../../../frontend/src/storm/StormApp.tsx#L4333)
+[frontend/src/storm/StormApp.tsx:4281](../../../../../frontend/src/storm/StormApp.tsx#L4281)
 
 ```typescript
 closeJsScanSetup() => void
@@ -6051,7 +5958,7 @@ closeJsScanSetup() => void
 
 ## StormApp.pick
 
-[frontend/src/storm/StormApp.tsx:4465](../../../../../frontend/src/storm/StormApp.tsx#L4465)
+[frontend/src/storm/StormApp.tsx:4413](../../../../../frontend/src/storm/StormApp.tsx#L4413)
 
 ```typescript
 pick(v: string) => void
@@ -6074,7 +5981,7 @@ pick(v: string) => void
 
 ## StormApp.onInput
 
-[frontend/src/storm/StormApp.tsx:4476](../../../../../frontend/src/storm/StormApp.tsx#L4476)
+[frontend/src/storm/StormApp.tsx:4424](../../../../../frontend/src/storm/StormApp.tsx#L4424)
 
 ```typescript
 onInput(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void
@@ -6097,7 +6004,7 @@ onInput(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElemen
 
 ## StormApp.onTagDraft
 
-[frontend/src/storm/StormApp.tsx:4478](../../../../../frontend/src/storm/StormApp.tsx#L4478)
+[frontend/src/storm/StormApp.tsx:4426](../../../../../frontend/src/storm/StormApp.tsx#L4426)
 
 ```typescript
 onTagDraft(e: ChangeEvent<HTMLInputElement>) => void
@@ -6120,7 +6027,7 @@ onTagDraft(e: ChangeEvent<HTMLInputElement>) => void
 
 ## StormApp.onTagKeyDown
 
-[frontend/src/storm/StormApp.tsx:4479](../../../../../frontend/src/storm/StormApp.tsx#L4479)
+[frontend/src/storm/StormApp.tsx:4427](../../../../../frontend/src/storm/StormApp.tsx#L4427)
 
 ```typescript
 onTagKeyDown(e: ReactKeyboardEvent<HTMLInputElement>) => void
@@ -6144,7 +6051,7 @@ onTagKeyDown(e: ReactKeyboardEvent<HTMLInputElement>) => void
 
 ## StormApp.onRemove
 
-[frontend/src/storm/StormApp.tsx:4485](../../../../../frontend/src/storm/StormApp.tsx#L4485)
+[frontend/src/storm/StormApp.tsx:4433](../../../../../frontend/src/storm/StormApp.tsx#L4433)
 
 ```typescript
 onRemove() => void
@@ -6163,7 +6070,7 @@ onRemove() => void
 
 ## StormApp.onPick
 
-[frontend/src/storm/StormApp.tsx:4488](../../../../../frontend/src/storm/StormApp.tsx#L4488)
+[frontend/src/storm/StormApp.tsx:4436](../../../../../frontend/src/storm/StormApp.tsx#L4436)
 
 ```typescript
 onPick() => void
@@ -6182,7 +6089,7 @@ onPick() => void
 
 ## StormApp.onComboInput
 
-[frontend/src/storm/StormApp.tsx:4490](../../../../../frontend/src/storm/StormApp.tsx#L4490)
+[frontend/src/storm/StormApp.tsx:4438](../../../../../frontend/src/storm/StormApp.tsx#L4438)
 
 ```typescript
 onComboInput(e: ChangeEvent<HTMLInputElement>) => void
@@ -6206,7 +6113,7 @@ onComboInput(e: ChangeEvent<HTMLInputElement>) => void
 
 ## StormApp.onComboFocus
 
-[frontend/src/storm/StormApp.tsx:4494](../../../../../frontend/src/storm/StormApp.tsx#L4494)
+[frontend/src/storm/StormApp.tsx:4442](../../../../../frontend/src/storm/StormApp.tsx#L4442)
 
 ```typescript
 onComboFocus() => void
@@ -6225,7 +6132,7 @@ onComboFocus() => void
 
 ## StormApp.onComboBlur
 
-[frontend/src/storm/StormApp.tsx:4495](../../../../../frontend/src/storm/StormApp.tsx#L4495)
+[frontend/src/storm/StormApp.tsx:4443](../../../../../frontend/src/storm/StormApp.tsx#L4443)
 
 ```typescript
 onComboBlur() => void
@@ -6244,7 +6151,7 @@ onComboBlur() => void
 
 ## StormApp.onComboKeyDown
 
-[frontend/src/storm/StormApp.tsx:4496](../../../../../frontend/src/storm/StormApp.tsx#L4496)
+[frontend/src/storm/StormApp.tsx:4444](../../../../../frontend/src/storm/StormApp.tsx#L4444)
 
 ```typescript
 onComboKeyDown(e: ReactKeyboardEvent<HTMLInputElement>) => void
@@ -6269,7 +6176,7 @@ onComboKeyDown(e: ReactKeyboardEvent<HTMLInputElement>) => void
 
 ## StormApp.pfNav
 
-[frontend/src/storm/StormApp.tsx:4531](../../../../../frontend/src/storm/StormApp.tsx#L4531)
+[frontend/src/storm/StormApp.tsx:4479](../../../../../frontend/src/storm/StormApp.tsx#L4479)
 
 ```typescript
 pfNav(tab: ProfileTab) => CSSProperties
@@ -6285,7 +6192,7 @@ pfNav(tab: ProfileTab) => CSSProperties
 
 ## StormApp.capNote
 
-[frontend/src/storm/StormApp.tsx:4537](../../../../../frontend/src/storm/StormApp.tsx#L4537)
+[frontend/src/storm/StormApp.tsx:4485](../../../../../frontend/src/storm/StormApp.tsx#L4485)
 
 ```typescript
 capNote(total: number, shown: number) => ReactNode
@@ -6309,7 +6216,7 @@ capNote(total: number, shown: number) => ReactNode
 
 ## StormApp.eyebrow
 
-[frontend/src/storm/StormApp.tsx:4544](../../../../../frontend/src/storm/StormApp.tsx#L4544)
+[frontend/src/storm/StormApp.tsx:4492](../../../../../frontend/src/storm/StormApp.tsx#L4492)
 
 ```typescript
 eyebrow(crumbs: { label: string; onClick?: () => void; muted?: boolean }[]) => ReactNode
@@ -6332,7 +6239,7 @@ eyebrow(crumbs: { label: string; onClick?: () => void; muted?: boolean }[]) => R
 
 ## StormApp.renderProjects
 
-[frontend/src/storm/StormApp.tsx:4563](../../../../../frontend/src/storm/StormApp.tsx#L4563)
+[frontend/src/storm/StormApp.tsx:4511](../../../../../frontend/src/storm/StormApp.tsx#L4511)
 
 ```typescript
 renderProjects() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6360,7 +6267,7 @@ renderProjects() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/n
 
 ## StormApp.taskStatusVs
 
-[frontend/src/storm/StormApp.tsx:4689](../../../../../frontend/src/storm/StormApp.tsx#L4689)
+[frontend/src/storm/StormApp.tsx:4637](../../../../../frontend/src/storm/StormApp.tsx#L4637)
 
 ```typescript
 taskStatusVs(raw: string) => VStatus | null
@@ -6386,7 +6293,7 @@ taskStatusVs(raw: string) => VStatus | null
 
 ## StormApp.createProjectFromTask
 
-[frontend/src/storm/StormApp.tsx:4699](../../../../../frontend/src/storm/StormApp.tsx#L4699)
+[frontend/src/storm/StormApp.tsx:4647](../../../../../frontend/src/storm/StormApp.tsx#L4647)
 
 ```typescript
 async createProjectFromTask(task: TaskTrackerTask) => Promise<void>
@@ -6414,6 +6321,7 @@ new Error(t("Couldn't load this task"))
 - `apiGetTask`
 - `appsecMetadataFromTask`
 - `detail.summary.slice`
+- `emptyAppsecFields`
 - `emptyProjectDraft`
 - `getApiErrorMessage`
 - `pushToast`
@@ -6425,7 +6333,7 @@ new Error(t("Couldn't load this task"))
 
 ## StormApp.renderTasks
 
-[frontend/src/storm/StormApp.tsx:4728](../../../../../frontend/src/storm/StormApp.tsx#L4728)
+[frontend/src/storm/StormApp.tsx:4676](../../../../../frontend/src/storm/StormApp.tsx#L4676)
 
 ```typescript
 renderTasks() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6452,7 +6360,7 @@ renderTasks() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node
 
 ## StormApp.renderTasks.isDone
 
-[frontend/src/storm/StormApp.tsx:4731](../../../../../frontend/src/storm/StormApp.tsx#L4731)
+[frontend/src/storm/StormApp.tsx:4679](../../../../../frontend/src/storm/StormApp.tsx#L4679)
 
 ```typescript
 isDone(task: TaskTrackerTask) => boolean
@@ -6477,7 +6385,7 @@ isDone(task: TaskTrackerTask) => boolean
 
 ## StormApp.renderTaskDetail
 
-[frontend/src/storm/StormApp.tsx:4824](../../../../../frontend/src/storm/StormApp.tsx#L4824)
+[frontend/src/storm/StormApp.tsx:4772](../../../../../frontend/src/storm/StormApp.tsx#L4772)
 
 ```typescript
 renderTaskDetail() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6502,7 +6410,7 @@ renderTaskDetail() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend
 
 ## StormApp.renderTaskDetail.sideRow
 
-[frontend/src/storm/StormApp.tsx:4831](../../../../../frontend/src/storm/StormApp.tsx#L4831)
+[frontend/src/storm/StormApp.tsx:4779](../../../../../frontend/src/storm/StormApp.tsx#L4779)
 
 ```typescript
 sideRow(label: string, value: ReactNode) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6519,7 +6427,7 @@ sideRow(label: string, value: ReactNode) => import("/Users/nkolomiika/Cursor Pro
 
 ## StormApp.renderTaskDetail.backToTasks
 
-[frontend/src/storm/StormApp.tsx:4837](../../../../../frontend/src/storm/StormApp.tsx#L4837)
+[frontend/src/storm/StormApp.tsx:4785](../../../../../frontend/src/storm/StormApp.tsx#L4785)
 
 ```typescript
 backToTasks() => void
@@ -6538,7 +6446,7 @@ backToTasks() => void
 
 ## StormApp.renderWorkspaceMembers
 
-[frontend/src/storm/StormApp.tsx:4889](../../../../../frontend/src/storm/StormApp.tsx#L4889)
+[frontend/src/storm/StormApp.tsx:4837](../../../../../frontend/src/storm/StormApp.tsx#L4837)
 
 ```typescript
 renderWorkspaceMembers() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6564,7 +6472,7 @@ renderWorkspaceMembers() => import("/Users/nkolomiika/Cursor Projects/SberPCF/fr
 
 ## StormApp.tabItem
 
-[frontend/src/storm/StormApp.tsx:5020](../../../../../frontend/src/storm/StormApp.tsx#L5020)
+[frontend/src/storm/StormApp.tsx:4968](../../../../../frontend/src/storm/StormApp.tsx#L4968)
 
 ```typescript
 tabItem(label: string, icon: Parameters<typeof Icon>[0]["name"], st: { active: boolean }, onClick: () => void, badge?: { text: string; color: string; bg: string }, extra?: ReactNode) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6585,7 +6493,7 @@ tabItem(label: string, icon: Parameters<typeof Icon>[0]["name"], st: { active: b
 
 ## StormApp.renderDetail
 
-[frontend/src/storm/StormApp.tsx:5029](../../../../../frontend/src/storm/StormApp.tsx#L5029)
+[frontend/src/storm/StormApp.tsx:4977](../../../../../frontend/src/storm/StormApp.tsx#L4977)
 
 ```typescript
 renderDetail() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6623,7 +6531,7 @@ renderDetail() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/nod
 
 ## StormApp.renderNoAccess
 
-[frontend/src/storm/StormApp.tsx:5238](../../../../../frontend/src/storm/StormApp.tsx#L5238)
+[frontend/src/storm/StormApp.tsx:5186](../../../../../frontend/src/storm/StormApp.tsx#L5186)
 
 ```typescript
 renderNoAccess(message: string) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6646,7 +6554,7 @@ renderNoAccess(message: string) => import("/Users/nkolomiika/Cursor Projects/Sbe
 
 ## StormApp.renderNoAccessPage
 
-[frontend/src/storm/StormApp.tsx:5253](../../../../../frontend/src/storm/StormApp.tsx#L5253)
+[frontend/src/storm/StormApp.tsx:5201](../../../../../frontend/src/storm/StormApp.tsx#L5201)
 
 ```typescript
 renderNoAccessPage(message: string = NO_ACCESS_PROJECT) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6669,7 +6577,7 @@ renderNoAccessPage(message: string = NO_ACCESS_PROJECT) => import("/Users/nkolom
 
 ## StormApp.renderOverview
 
-[frontend/src/storm/StormApp.tsx:5272](../../../../../frontend/src/storm/StormApp.tsx#L5272)
+[frontend/src/storm/StormApp.tsx:5220](../../../../../frontend/src/storm/StormApp.tsx#L5220)
 
 ```typescript
 renderOverview() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6692,7 +6600,7 @@ renderOverview() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/n
 
 ## StormApp.renderOverview.onClick
 
-[frontend/src/storm/StormApp.tsx:5299](../../../../../frontend/src/storm/StormApp.tsx#L5299)
+[frontend/src/storm/StormApp.tsx:5247](../../../../../frontend/src/storm/StormApp.tsx#L5247)
 
 ```typescript
 onClick() => void
@@ -6711,7 +6619,7 @@ onClick() => void
 
 ## StormApp.portPills
 
-[frontend/src/storm/StormApp.tsx:5359](../../../../../frontend/src/storm/StormApp.tsx#L5359)
+[frontend/src/storm/StormApp.tsx:5307](../../../../../frontend/src/storm/StormApp.tsx#L5307)
 
 ```typescript
 portPills(ports: Host["ports"], hostDown = false) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6737,7 +6645,7 @@ portPills(ports: Host["ports"], hostDown = false) => import("/Users/nkolomiika/C
 
 ## StormApp.hostnamePills
 
-[frontend/src/storm/StormApp.tsx:5387](../../../../../frontend/src/storm/StormApp.tsx#L5387)
+[frontend/src/storm/StormApp.tsx:5335](../../../../../frontend/src/storm/StormApp.tsx#L5335)
 
 ```typescript
 hostnamePills(names: { hostname: string; source: string; confirmed: boolean }[]) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6760,7 +6668,7 @@ hostnamePills(names: { hostname: string; source: string; confirmed: boolean }[])
 
 ## StormApp.renderImportPage
 
-[frontend/src/storm/StormApp.tsx:5420](../../../../../frontend/src/storm/StormApp.tsx#L5420)
+[frontend/src/storm/StormApp.tsx:5368](../../../../../frontend/src/storm/StormApp.tsx#L5368)
 
 ```typescript
 renderImportPage(cfg: { title: string; backLabel: string; pasteLabel: string; placeholder: string; previewPlaceholder: string; raw: string; preview: string; busy: boolean; submitLabel?: string; busyLabel?: string; onRaw: (v: string) => void; onPreview: (v: string) => void; onCancel: () => void; onSubmit: () => void; }) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6785,7 +6693,7 @@ renderImportPage(cfg: { title: string; backLabel: string; pasteLabel: string; pl
 
 ## StormApp.renderHostImport
 
-[frontend/src/storm/StormApp.tsx:5466](../../../../../frontend/src/storm/StormApp.tsx#L5466)
+[frontend/src/storm/StormApp.tsx:5414](../../../../../frontend/src/storm/StormApp.tsx#L5414)
 
 ```typescript
 renderHostImport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6805,7 +6713,7 @@ renderHostImport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend
 
 ## StormApp.renderHostImport.onRaw
 
-[frontend/src/storm/StormApp.tsx:5476](../../../../../frontend/src/storm/StormApp.tsx#L5476)
+[frontend/src/storm/StormApp.tsx:5424](../../../../../frontend/src/storm/StormApp.tsx#L5424)
 
 ```typescript
 onRaw(v) => void
@@ -6829,7 +6737,7 @@ onRaw(v) => void
 
 ## StormApp.renderHostImport.onPreview
 
-[frontend/src/storm/StormApp.tsx:5477](../../../../../frontend/src/storm/StormApp.tsx#L5477)
+[frontend/src/storm/StormApp.tsx:5425](../../../../../frontend/src/storm/StormApp.tsx#L5425)
 
 ```typescript
 onPreview(v) => void
@@ -6850,9 +6758,28 @@ onPreview(v) => void
 
 </details>
 
+## StormApp.renderHostImport.onSubmit
+
+[frontend/src/storm/StormApp.tsx:5427](../../../../../frontend/src/storm/StormApp.tsx#L5427)
+
+```typescript
+onSubmit() => Promise<void>
+```
+
+В теле вызывает `submitAssetImport`.
+
+Возвращает: `Promise<void>`.
+
+<details>
+<summary>Прямые вызовы в теле</summary>
+
+- `submitAssetImport`
+
+</details>
+
 ## StormApp.renderIpImport
 
-[frontend/src/storm/StormApp.tsx:5482](../../../../../frontend/src/storm/StormApp.tsx#L5482)
+[frontend/src/storm/StormApp.tsx:5430](../../../../../frontend/src/storm/StormApp.tsx#L5430)
 
 ```typescript
 renderIpImport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6872,13 +6799,13 @@ renderIpImport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/n
 
 ## StormApp.renderIpImport.onRaw
 
-[frontend/src/storm/StormApp.tsx:5492](../../../../../frontend/src/storm/StormApp.tsx#L5492)
+[frontend/src/storm/StormApp.tsx:5440](../../../../../frontend/src/storm/StormApp.tsx#L5440)
 
 ```typescript
 onRaw(v) => void
 ```
 
-В теле вызывает `normalizeIpList`, `setState`.
+В теле вызывает `normalizeHostList`, `setState`.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -6889,14 +6816,14 @@ onRaw(v) => void
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- `normalizeIpList`
+- `normalizeHostList`
 - `setState`
 
 </details>
 
 ## StormApp.renderIpImport.onPreview
 
-[frontend/src/storm/StormApp.tsx:5493](../../../../../frontend/src/storm/StormApp.tsx#L5493)
+[frontend/src/storm/StormApp.tsx:5441](../../../../../frontend/src/storm/StormApp.tsx#L5441)
 
 ```typescript
 onPreview(v) => void
@@ -6917,9 +6844,28 @@ onPreview(v) => void
 
 </details>
 
+## StormApp.renderIpImport.onSubmit
+
+[frontend/src/storm/StormApp.tsx:5443](../../../../../frontend/src/storm/StormApp.tsx#L5443)
+
+```typescript
+onSubmit() => Promise<void>
+```
+
+В теле вызывает `submitAssetImport`.
+
+Возвращает: `Promise<void>`.
+
+<details>
+<summary>Прямые вызовы в теле</summary>
+
+- `submitAssetImport`
+
+</details>
+
 ## StormApp.renderEpImport
 
-[frontend/src/storm/StormApp.tsx:5498](../../../../../frontend/src/storm/StormApp.tsx#L5498)
+[frontend/src/storm/StormApp.tsx:5446](../../../../../frontend/src/storm/StormApp.tsx#L5446)
 
 ```typescript
 renderEpImport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -6939,7 +6885,7 @@ renderEpImport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/n
 
 ## StormApp.renderEpImport.onRaw
 
-[frontend/src/storm/StormApp.tsx:5510](../../../../../frontend/src/storm/StormApp.tsx#L5510)
+[frontend/src/storm/StormApp.tsx:5458](../../../../../frontend/src/storm/StormApp.tsx#L5458)
 
 ```typescript
 onRaw(v) => void
@@ -6963,7 +6909,7 @@ onRaw(v) => void
 
 ## StormApp.renderEpImport.onPreview
 
-[frontend/src/storm/StormApp.tsx:5511](../../../../../frontend/src/storm/StormApp.tsx#L5511)
+[frontend/src/storm/StormApp.tsx:5459](../../../../../frontend/src/storm/StormApp.tsx#L5459)
 
 ```typescript
 onPreview(v) => void
@@ -6986,7 +6932,7 @@ onPreview(v) => void
 
 ## StormApp.searchBox
 
-[frontend/src/storm/StormApp.tsx:5516](../../../../../frontend/src/storm/StormApp.tsx#L5516)
+[frontend/src/storm/StormApp.tsx:5464](../../../../../frontend/src/storm/StormApp.tsx#L5464)
 
 ```typescript
 searchBox(placeholder: string, value: string, onChange: (v: string) => void, width: number | string = 280) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7005,7 +6951,7 @@ searchBox(placeholder: string, value: string, onChange: (v: string) => void, wid
 
 ## StormApp.filterPill
 
-[frontend/src/storm/StormApp.tsx:5523](../../../../../frontend/src/storm/StormApp.tsx#L5523)
+[frontend/src/storm/StormApp.tsx:5471](../../../../../frontend/src/storm/StormApp.tsx#L5471)
 
 ```typescript
 filterPill(label: string, on: boolean, onClick: () => void) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7030,7 +6976,7 @@ filterPill(label: string, on: boolean, onClick: () => void) => import("/Users/nk
 
 ## StormApp.reconFilterRow
 
-[frontend/src/storm/StormApp.tsx:5530](../../../../../frontend/src/storm/StormApp.tsx#L5530)
+[frontend/src/storm/StormApp.tsx:5478](../../../../../frontend/src/storm/StormApp.tsx#L5478)
 
 ```typescript
 reconFilterRow(view: ReconView) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7057,7 +7003,7 @@ reconFilterRow(view: ReconView) => import("/Users/nkolomiika/Cursor Projects/Sbe
 
 ## StormApp.renderExport
 
-[frontend/src/storm/StormApp.tsx:5596](../../../../../frontend/src/storm/StormApp.tsx#L5596)
+[frontend/src/storm/StormApp.tsx:5544](../../../../../frontend/src/storm/StormApp.tsx#L5544)
 
 ```typescript
 renderExport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7083,7 +7029,7 @@ renderExport() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/nod
 
 ## StormApp.renderJsScanSetup
 
-[frontend/src/storm/StormApp.tsx:5658](../../../../../frontend/src/storm/StormApp.tsx#L5658)
+[frontend/src/storm/StormApp.tsx:5606](../../../../../frontend/src/storm/StormApp.tsx#L5606)
 
 ```typescript
 renderJsScanSetup() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7107,7 +7053,7 @@ renderJsScanSetup() => import("/Users/nkolomiika/Cursor Projects/SberPCF/fronten
 
 ## StormApp.renderJsHostDetail
 
-[frontend/src/storm/StormApp.tsx:5703](../../../../../frontend/src/storm/StormApp.tsx#L5703)
+[frontend/src/storm/StormApp.tsx:5651](../../../../../frontend/src/storm/StormApp.tsx#L5651)
 
 ```typescript
 renderJsHostDetail(host: string) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7138,7 +7084,7 @@ renderJsHostDetail(host: string) => import("/Users/nkolomiika/Cursor Projects/Sb
 
 ## StormApp.renderJsFileDetail
 
-[frontend/src/storm/StormApp.tsx:5792](../../../../../frontend/src/storm/StormApp.tsx#L5792)
+[frontend/src/storm/StormApp.tsx:5740](../../../../../frontend/src/storm/StormApp.tsx#L5740)
 
 ```typescript
 renderJsFileDetail(f: JsFileEntry) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7165,7 +7111,7 @@ One JS file's card — its secrets table and paths list, with Export.
 
 ## StormApp.renderRecon
 
-[frontend/src/storm/StormApp.tsx:5856](../../../../../frontend/src/storm/StormApp.tsx#L5856)
+[frontend/src/storm/StormApp.tsx:5804](../../../../../frontend/src/storm/StormApp.tsx#L5804)
 
 ```typescript
 renderRecon() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7204,7 +7150,7 @@ renderRecon() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node
 
 ## StormApp.renderHostDetail
 
-[frontend/src/storm/StormApp.tsx:6088](../../../../../frontend/src/storm/StormApp.tsx#L6088)
+[frontend/src/storm/StormApp.tsx:6036](../../../../../frontend/src/storm/StormApp.tsx#L6036)
 
 ```typescript
 renderHostDetail(h: Host) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7231,7 +7177,7 @@ renderHostDetail(h: Host) => import("/Users/nkolomiika/Cursor Projects/SberPCF/f
 
 ## StormApp.renderIpDetail
 
-[frontend/src/storm/StormApp.tsx:6168](../../../../../frontend/src/storm/StormApp.tsx#L6168)
+[frontend/src/storm/StormApp.tsx:6116](../../../../../frontend/src/storm/StormApp.tsx#L6116)
 
 ```typescript
 renderIpDetail(row: (typeof ipsRows)[number]) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7258,7 +7204,7 @@ renderIpDetail(row: (typeof ipsRows)[number]) => import("/Users/nkolomiika/Curso
 
 ## StormApp.renderVulns
 
-[frontend/src/storm/StormApp.tsx:6223](../../../../../frontend/src/storm/StormApp.tsx#L6223)
+[frontend/src/storm/StormApp.tsx:6171](../../../../../frontend/src/storm/StormApp.tsx#L6171)
 
 ```typescript
 renderVulns() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7286,7 +7232,7 @@ renderVulns() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node
 
 ## StormApp.renderVulnDetail
 
-[frontend/src/storm/StormApp.tsx:6285](../../../../../frontend/src/storm/StormApp.tsx#L6285)
+[frontend/src/storm/StormApp.tsx:6233](../../../../../frontend/src/storm/StormApp.tsx#L6233)
 
 ```typescript
 renderVulnDetail() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7320,7 +7266,7 @@ renderVulnDetail() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend
 
 ## StormApp.renderVulnDetail.vdHostPick
 
-[frontend/src/storm/StormApp.tsx:6303](../../../../../frontend/src/storm/StormApp.tsx#L6303)
+[frontend/src/storm/StormApp.tsx:6251](../../../../../frontend/src/storm/StormApp.tsx#L6251)
 
 ```typescript
 vdHostPick(v: string) => void
@@ -7343,7 +7289,7 @@ vdHostPick(v: string) => void
 
 ## StormApp.notePreview
 
-[frontend/src/storm/StormApp.tsx:6485](../../../../../frontend/src/storm/StormApp.tsx#L6485)
+[frontend/src/storm/StormApp.tsx:6433](../../../../../frontend/src/storm/StormApp.tsx#L6433)
 
 ```typescript
 notePreview(md: string) => string
@@ -7375,7 +7321,7 @@ First non-empty line of the body, with Markdown syntax stripped — the card pre
 
 ## StormApp.renderCreds
 
-[frontend/src/storm/StormApp.tsx:6507](../../../../../frontend/src/storm/StormApp.tsx#L6507)
+[frontend/src/storm/StormApp.tsx:6455](../../../../../frontend/src/storm/StormApp.tsx#L6455)
 
 ```typescript
 renderCreds() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7395,7 +7341,7 @@ renderCreds() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node
 
 ## StormApp.renderNotes
 
-[frontend/src/storm/StormApp.tsx:6567](../../../../../frontend/src/storm/StormApp.tsx#L6567)
+[frontend/src/storm/StormApp.tsx:6515](../../../../../frontend/src/storm/StormApp.tsx#L6515)
 
 ```typescript
 renderNotes() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7415,7 +7361,7 @@ renderNotes() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node
 
 ## StormApp.renderNoteViewer
 
-[frontend/src/storm/StormApp.tsx:6595](../../../../../frontend/src/storm/StormApp.tsx#L6595)
+[frontend/src/storm/StormApp.tsx:6543](../../../../../frontend/src/storm/StormApp.tsx#L6543)
 
 ```typescript
 renderNoteViewer() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7437,7 +7383,7 @@ renderNoteViewer() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend
 
 ## StormApp.renderNoteEditor
 
-[frontend/src/storm/StormApp.tsx:6641](../../../../../frontend/src/storm/StormApp.tsx#L6641)
+[frontend/src/storm/StormApp.tsx:6589](../../../../../frontend/src/storm/StormApp.tsx#L6589)
 
 ```typescript
 renderNoteEditor() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7457,7 +7403,7 @@ renderNoteEditor() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend
 
 ## StormApp.renderMembers
 
-[frontend/src/storm/StormApp.tsx:6683](../../../../../frontend/src/storm/StormApp.tsx#L6683)
+[frontend/src/storm/StormApp.tsx:6631](../../../../../frontend/src/storm/StormApp.tsx#L6631)
 
 ```typescript
 renderMembers() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7483,7 +7429,7 @@ renderMembers() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/no
 
 ## StormApp.resolveActivityName
 
-[frontend/src/storm/StormApp.tsx:6730](../../../../../frontend/src/storm/StormApp.tsx#L6730)
+[frontend/src/storm/StormApp.tsx:6678](../../../../../frontend/src/storm/StormApp.tsx#L6678)
 
 ```typescript
 resolveActivityName(type, id) => string | null
@@ -7510,7 +7456,7 @@ resolveActivityName(type, id) => string | null
 
 ## StormApp.activityLineRow
 
-[frontend/src/storm/StormApp.tsx:6751](../../../../../frontend/src/storm/StormApp.tsx#L6751)
+[frontend/src/storm/StormApp.tsx:6699](../../../../../frontend/src/storm/StormApp.tsx#L6699)
 
 ```typescript
 activityLineRow(l: ActivityLine, tone: ActTone) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7527,7 +7473,7 @@ One line of the dark event panel: + text [SEVERITY].
 
 ## StormApp.renderActivity
 
-[frontend/src/storm/StormApp.tsx:6773](../../../../../frontend/src/storm/StormApp.tsx#L6773)
+[frontend/src/storm/StormApp.tsx:6721](../../../../../frontend/src/storm/StormApp.tsx#L6721)
 
 ```typescript
 renderActivity() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7548,7 +7494,7 @@ renderActivity() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/n
 
 ## StormApp.renderProfile
 
-[frontend/src/storm/StormApp.tsx:6834](../../../../../frontend/src/storm/StormApp.tsx#L6834)
+[frontend/src/storm/StormApp.tsx:6782](../../../../../frontend/src/storm/StormApp.tsx#L6782)
 
 ```typescript
 renderProfile() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7574,7 +7520,7 @@ renderProfile() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/no
 
 ## StormApp.cardHeader
 
-[frontend/src/storm/StormApp.tsx:6870](../../../../../frontend/src/storm/StormApp.tsx#L6870)
+[frontend/src/storm/StormApp.tsx:6818](../../../../../frontend/src/storm/StormApp.tsx#L6818)
 
 ```typescript
 cardHeader(icon: Parameters<typeof Icon>[0]["name"], title: string, sub: string, right?: ReactNode) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7600,7 +7546,7 @@ cardHeader(icon: Parameters<typeof Icon>[0]["name"], title: string, sub: string,
 
 ## StormApp.renderProfileAccount
 
-[frontend/src/storm/StormApp.tsx:6880](../../../../../frontend/src/storm/StormApp.tsx#L6880)
+[frontend/src/storm/StormApp.tsx:6828](../../../../../frontend/src/storm/StormApp.tsx#L6828)
 
 ```typescript
 renderProfileAccount() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7623,7 +7569,7 @@ renderProfileAccount() => import("/Users/nkolomiika/Cursor Projects/SberPCF/fron
 
 ## StormApp.renderProfileCustomizing
 
-[frontend/src/storm/StormApp.tsx:6928](../../../../../frontend/src/storm/StormApp.tsx#L6928)
+[frontend/src/storm/StormApp.tsx:6876](../../../../../frontend/src/storm/StormApp.tsx#L6876)
 
 ```typescript
 renderProfileCustomizing() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7644,7 +7590,7 @@ renderProfileCustomizing() => import("/Users/nkolomiika/Cursor Projects/SberPCF/
 
 ## StormApp.renderProfileCustomizing.tile
 
-[frontend/src/storm/StormApp.tsx:6930](../../../../../frontend/src/storm/StormApp.tsx#L6930)
+[frontend/src/storm/StormApp.tsx:6878](../../../../../frontend/src/storm/StormApp.tsx#L6878)
 
 ```typescript
 tile(key: string, active: boolean, onClick: () => void, icon: Parameters<typeof Icon>[0]["name"], title: string, desc: string) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7665,7 +7611,7 @@ tile(key: string, active: boolean, onClick: () => void, icon: Parameters<typeof 
 
 ## StormApp.renderProfileSecurity
 
-[frontend/src/storm/StormApp.tsx:6982](../../../../../frontend/src/storm/StormApp.tsx#L6982)
+[frontend/src/storm/StormApp.tsx:6930](../../../../../frontend/src/storm/StormApp.tsx#L6930)
 
 ```typescript
 renderProfileSecurity() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7686,7 +7632,7 @@ renderProfileSecurity() => import("/Users/nkolomiika/Cursor Projects/SberPCF/fro
 
 ## StormApp.renderProfileApi
 
-[frontend/src/storm/StormApp.tsx:7055](../../../../../frontend/src/storm/StormApp.tsx#L7055)
+[frontend/src/storm/StormApp.tsx:7003](../../../../../frontend/src/storm/StormApp.tsx#L7003)
 
 ```typescript
 renderProfileApi() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7706,7 +7652,7 @@ renderProfileApi() => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend
 
 ## StormApp.modalShell
 
-[frontend/src/storm/StormApp.tsx:7086](../../../../../frontend/src/storm/StormApp.tsx#L7086)
+[frontend/src/storm/StormApp.tsx:7034](../../../../../frontend/src/storm/StormApp.tsx#L7034)
 
 ```typescript
 modalShell(open: boolean, onClose: () => void, zIndex: number, width: number, children: ReactNode, layoutClass = "") => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7727,7 +7673,7 @@ modalShell(open: boolean, onClose: () => void, zIndex: number, width: number, ch
 
 ## StormApp.modalFooter
 
-[frontend/src/storm/StormApp.tsx:7094](../../../../../frontend/src/storm/StormApp.tsx#L7094)
+[frontend/src/storm/StormApp.tsx:7042](../../../../../frontend/src/storm/StormApp.tsx#L7042)
 
 ```typescript
 modalFooter(onCancel: () => void, onSave: () => void, saveLabel: string, saveBg = "var(--st-accent-2)", disabled = false) => import("/Users/nkolomiika/Cursor Projects/SberPCF/frontend/node_modules/@types/react/index").JSX.Element
@@ -7754,7 +7700,7 @@ modalFooter(onCancel: () => void, onSave: () => void, saveLabel: string, saveBg 
 
 ## StormApp.onClick
 
-[frontend/src/storm/StormApp.tsx:7154](../../../../../frontend/src/storm/StormApp.tsx#L7154)
+[frontend/src/storm/StormApp.tsx:7102](../../../../../frontend/src/storm/StormApp.tsx#L7102)
 
 ```typescript
 onClick() => void
@@ -7773,7 +7719,7 @@ onClick() => void
 
 ## StormApp.onClick
 
-[frontend/src/storm/StormApp.tsx:7155](../../../../../frontend/src/storm/StormApp.tsx#L7155)
+[frontend/src/storm/StormApp.tsx:7103](../../../../../frontend/src/storm/StormApp.tsx#L7103)
 
 ```typescript
 onClick() => void
@@ -7792,7 +7738,7 @@ onClick() => void
 
 ## StormApp.close
 
-[frontend/src/storm/StormApp.tsx:7370](../../../../../frontend/src/storm/StormApp.tsx#L7370)
+[frontend/src/storm/StormApp.tsx:7323](../../../../../frontend/src/storm/StormApp.tsx#L7323)
 
 ```typescript
 close() => void

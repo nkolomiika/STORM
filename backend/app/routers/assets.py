@@ -13,6 +13,7 @@ from app.http_headers import content_disposition
 from app.pagination import PageParams, PaginatedResponse, to_paginated_response
 from app.schemas import (
     EndpointCreate,
+    EndpointGroupHostUpdate,
     EndpointOut,
     EndpointUpdate,
     HiddenIpCreate,
@@ -390,6 +391,19 @@ async def list_endpoints(
     """Возвращает endpoints хоста."""
     endpoints = await AssetService(db).list_endpoints(project_id, host_id)
     return [EndpointOut.model_validate(endpoint) for endpoint in endpoints]
+
+
+@router.put("/projects/{project_id}/hosts/{host_id}/endpoint-group")
+async def set_endpoint_group_host(
+    project_id: int, host_id: int, payload: EndpointGroupHostUpdate,
+    _: None = Depends(enforce_csrf),
+    current_user: User = Depends(get_current_user),
+    _project=Depends(require_project_access),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, int]:
+    """Меняет адрес группы эндпоинтов в пределах доступного проекта."""
+    destination = await AssetService(db).set_endpoint_group_host(project_id, host_id, payload.hostname, current_user.id)
+    return {"host_id": destination}
 
 
 @router.post("/projects/{project_id}/hosts/{host_id}/endpoints", response_model=EndpointOut, status_code=status.HTTP_201_CREATED)

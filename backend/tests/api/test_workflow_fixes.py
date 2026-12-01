@@ -85,8 +85,12 @@ async def test_member_can_edit_but_not_delete_or_manage_project(api):
         await db.commit()
     client.cookies.set('access_token', create_access_token(ids['outsider']))
     root = f"projects/{ids['project']}"
-    assert checked(await client.put(root, json={"name": "Member edit"}))["name"] == "Member edit"
-    assert checked(await client.get(root))["name"] == "Member edit"
+    checked(await client.put(root, json={"end_date": "2026-12-01", "status": "freeze"}))
+    renamed = checked(await client.put(root, json={"name": "Member edit"}))
+    assert renamed["name"] == "Member edit" and renamed["end_date"] == "2026-12-01" and renamed["status"] == "freeze"
+    checked(await client.put(root, json={"end_date": None}))
+    project = checked(await client.get(root))
+    assert project["end_date"] is None and project["status"] == "freeze"
     assert (await client.delete(root)).status_code == 403
     assert (await client.post(root + '/members', json={"user_id": ids['admin']})).status_code == 403
     assert (await client.put(f"projects/{ids['foreign_project']}", json={"name": "IDOR"})).status_code == 403

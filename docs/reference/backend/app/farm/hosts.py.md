@@ -6,7 +6,7 @@
 
 ## HostFarmService.__init__
 
-[backend/app/farm/hosts.py:42](../../../../../backend/app/farm/hosts.py#L42)
+[backend/app/farm/hosts.py:43](../../../../../backend/app/farm/hosts.py#L43)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -29,7 +29,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## HostFarmService._candidates_for
 
-[backend/app/farm/hosts.py:51](../../../../../backend/app/farm/hosts.py#L51)
+[backend/app/farm/hosts.py:52](../../../../../backend/app/farm/hosts.py#L52)
 
 ```python
 def _candidates_for(self, tgt: ParsedTarget) -> list[ProbeCandidate]
@@ -52,7 +52,7 @@ def _candidates_for(self, tgt: ParsedTarget) -> list[ProbeCandidate]
 
 ## HostFarmService._resolve_dns
 
-[backend/app/farm/hosts.py:56](../../../../../backend/app/farm/hosts.py#L56)
+[backend/app/farm/hosts.py:57](../../../../../backend/app/farm/hosts.py#L57)
 
 ```python
 async def _resolve_dns(self, hostnames: list[str]) -> dict[str, ResolvedHost]
@@ -75,7 +75,7 @@ async def _resolve_dns(self, hostnames: list[str]) -> dict[str, ResolvedHost]
 
 ## HostFarmService._probe_all
 
-[backend/app/farm/hosts.py:61](../../../../../backend/app/farm/hosts.py#L61)
+[backend/app/farm/hosts.py:62](../../../../../backend/app/farm/hosts.py#L62)
 
 ```python
 async def _probe_all(self, targets: dict[str, ParsedTarget], resolved: dict[str, ResolvedHost], *, transport=None) -> list[ProbeResult]
@@ -104,13 +104,13 @@ async def _probe_all(self, targets: dict[str, ParsedTarget], resolved: dict[str,
 
 ## HostFarmService._find_or_create_host
 
-[backend/app/farm/hosts.py:78](../../../../../backend/app/farm/hosts.py#L78)
+[backend/app/farm/hosts.py:79](../../../../../backend/app/farm/hosts.py#L79)
 
 ```python
 async def _find_or_create_host(self, project_id: int, tgt: ParsedTarget, r: ResolvedHost | None, status: HostStatus) -> tuple[Host, bool]
 ```
 
-В теле вызывает `Host`, `and_`, `select`, `select(Host).options`, `select(Host).options(selectinload(Host.ip_addresses)).where`, `selectinload`, `self.db.add`, `self.db.flush`; полный список ниже.
+В теле вызывает `Host`, `Host.hostname.is_`, `and_`, `func.lower`, `func.rtrim`, `lock_asset_addresses`, `select`, `select(Host).options`; полный список ниже.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -127,7 +127,11 @@ async def _find_or_create_host(self, project_id: int, tgt: ParsedTarget, r: Reso
 <summary>Прямые вызовы в теле</summary>
 
 - `Host`
+- `Host.hostname.is_`
 - `and_`
+- `func.lower`
+- `func.rtrim`
+- `lock_asset_addresses`
 - `select`
 - `select(Host).options`
 - `select(Host).options(selectinload(Host.ip_addresses)).where`
@@ -141,7 +145,7 @@ async def _find_or_create_host(self, project_id: int, tgt: ParsedTarget, r: Reso
 
 ## HostFarmService._ensure_ips
 
-[backend/app/farm/hosts.py:106](../../../../../backend/app/farm/hosts.py#L106)
+[backend/app/farm/hosts.py:108](../../../../../backend/app/farm/hosts.py#L108)
 
 ```python
 async def _ensure_ips(self, host: Host, ips: list[str]) -> HostIpAddress | None
@@ -174,7 +178,7 @@ async def _ensure_ips(self, host: Host, ips: list[str]) -> HostIpAddress | None
 
 ## HostFarmService._upsert_port
 
-[backend/app/farm/hosts.py:128](../../../../../backend/app/farm/hosts.py#L128)
+[backend/app/farm/hosts.py:130](../../../../../backend/app/farm/hosts.py#L130)
 
 ```python
 async def _upsert_port(self, host: Host, ip_row: HostIpAddress, p: ProbeResult, state: PortState, techs: list[Tech] | None=None) -> bool
@@ -210,7 +214,7 @@ async def _upsert_port(self, host: Host, ip_row: HostIpAddress, p: ProbeResult, 
 
 ## HostFarmService._replace_services
 
-[backend/app/farm/hosts.py:163](../../../../../backend/app/farm/hosts.py#L163)
+[backend/app/farm/hosts.py:165](../../../../../backend/app/farm/hosts.py#L165)
 
 ```python
 async def _replace_services(self, port: Port, techs: list[Tech] | None) -> None
@@ -246,7 +250,7 @@ techs=None — детект не запускался (whatweb выключен/
 
 ## HostFarmService._write_ports
 
-[backend/app/farm/hosts.py:178](../../../../../backend/app/farm/hosts.py#L178)
+[backend/app/farm/hosts.py:180](../../../../../backend/app/farm/hosts.py#L180)
 
 ```python
 async def _write_ports(self, host: Host, ip_row: HostIpAddress, probes: list[ProbeResult], techs_by_port: dict[tuple[str, int], list[Tech]]) -> tuple[list[HostFarmPortResult], int, int]
@@ -280,7 +284,7 @@ techs=None у портов, для которых детект не запуск
 
 ## HostFarmService._persist
 
-[backend/app/farm/hosts.py:214](../../../../../backend/app/farm/hosts.py#L214)
+[backend/app/farm/hosts.py:216](../../../../../backend/app/farm/hosts.py#L216)
 
 ```python
 async def _persist(self, project_id: int, targets: dict[str, ParsedTarget], resolved: dict[str, ResolvedHost], probes: list[ProbeResult], actor_id: int, techs_by_port: dict[tuple[str, int], list[Tech]] | None=None) -> HostFarmResult
@@ -330,7 +334,7 @@ async def _persist(self, project_id: int, targets: dict[str, ParsedTarget], reso
 
 ## HostFarmService.probe_and_import
 
-[backend/app/farm/hosts.py:291](../../../../../backend/app/farm/hosts.py#L291)
+[backend/app/farm/hosts.py:293](../../../../../backend/app/farm/hosts.py#L293)
 
 ```python
 async def probe_and_import(self, project_id: int, raw: str, actor_id: int, *, transport=None, detector=None, skip_targets: list[str] | None=None, resolve_ips: bool=True) -> HostFarmResult
@@ -385,7 +389,7 @@ ValidationError(f'Слишком много хостов: {len(targets)} (мак
 
 ## HostFarmService._existing_target_keys
 
-[backend/app/farm/hosts.py:353](../../../../../backend/app/farm/hosts.py#L353)
+[backend/app/farm/hosts.py:355](../../../../../backend/app/farm/hosts.py#L355)
 
 ```python
 async def _existing_target_keys(self, project_id: int, targets: dict[str, ParsedTarget]) -> set[str]
@@ -409,14 +413,17 @@ _find_or_create_host): домен — по hostname, IP-литерал — по 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- `Host.hostname.in_`
+- `Host.hostname.is_`
 - `Host.ip_address.in_`
 - `and_`
 - `existing.update`
+- `func.lower`
+- `func.rtrim`
+- `name.in_`
 - `rows.all`
 - `select`
-- `select(Host.hostname).where`
 - `select(Host.ip_address).where`
+- `select(name).where`
 - `self.db.scalars`
 - `set`
 - `targets.items`
@@ -425,10 +432,10 @@ _find_or_create_host): домен — по hostname, IP-литерал — по 
 
 ## HostFarmService._ensure_skeletons
 
-[backend/app/farm/hosts.py:379](../../../../../backend/app/farm/hosts.py#L379)
+[backend/app/farm/hosts.py:382](../../../../../backend/app/farm/hosts.py#L382)
 
 ```python
-async def _ensure_skeletons(self, project_id: int, targets: dict[str, ParsedTarget], existing: set[str], *, commit: bool=True) -> None
+def _ensure_skeletons(self, project_id: int, targets: dict[str, ParsedTarget], existing: set[str]) -> None
 ```
 
 Заводит хосты-заготовки (status unknown) сразу, чтобы список показался
@@ -440,26 +447,23 @@ async def _ensure_skeletons(self, project_id: int, targets: dict[str, ParsedTarg
 | `project_id` | `int` | `обязательный` | ID проекта; доступ проверяет dependency маршрута, принадлежность ресурса — сервис. |
 | `targets` | `dict[str, ParsedTarget]` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
 | `existing` | `set[str]` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
-| `commit` | `bool` | `True` | Определяется именем/типом и контрактом вызывающего кода. |
 
 Возвращает: `None`.
 
-Прямые операции с БД: `self.db.add`, `self.db.commit`, `self.db.flush`.
+Прямые операции с БД: `self.db.add`.
 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
 - `Host`
 - `self.db.add`
-- `self.db.commit`
-- `self.db.flush`
 - `targets.items`
 
 </details>
 
 ## HostFarmService.create_job
 
-[backend/app/farm/hosts.py:402](../../../../../backend/app/farm/hosts.py#L402)
+[backend/app/farm/hosts.py:401](../../../../../backend/app/farm/hosts.py#L401)
 
 ```python
 async def create_job(self, project_id: int, raw: str, actor_id: int, *, probe_existing: bool=False, commit: bool=True) -> HostFarmJob
@@ -498,6 +502,7 @@ ValidationError(f'Слишком много хостов: {len(targets)} (мак
 - `ValidationError`
 - `datetime.now`
 - `len`
+- `lock_asset_addresses`
 - `self._ensure_skeletons`
 - `self._existing_target_keys`
 - `self.db.add`

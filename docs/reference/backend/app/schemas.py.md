@@ -245,7 +245,7 @@ ValueError('Нужно указать хотя бы один ip_address или h
 
 ## EndpointCreate.validate_endpoint_target_defined
 
-[backend/app/schemas.py:772](../../../../backend/app/schemas.py#L772)
+[backend/app/schemas.py:776](../../../../backend/app/schemas.py#L776)
 
 ```python
 def validate_endpoint_target_defined(self) -> 'EndpointCreate'
@@ -270,7 +270,7 @@ ValueError('Нужно указать path или request_raw')
 
 ## EndpointOut._coerce_optional_list
 
-[backend/app/schemas.py:804](../../../../backend/app/schemas.py#L804)
+[backend/app/schemas.py:808](../../../../backend/app/schemas.py#L808)
 
 ```python
 def _coerce_optional_list(cls, value: object) -> object
@@ -286,7 +286,7 @@ def _coerce_optional_list(cls, value: object) -> object
 
 ## VulnerabilityCreate.validate_cvss_version
 
-[backend/app/schemas.py:838](../../../../backend/app/schemas.py#L838)
+[backend/app/schemas.py:842](../../../../backend/app/schemas.py#L842)
 
 ```python
 def validate_cvss_version(cls, value: CvssVersion | None) -> CvssVersion | None
@@ -315,7 +315,7 @@ ValueError('Поддерживается только CVSS 4.0')
 
 ## VulnerabilityUpdate.validate_cvss_version
 
-[backend/app/schemas.py:860](../../../../backend/app/schemas.py#L860)
+[backend/app/schemas.py:864](../../../../backend/app/schemas.py#L864)
 
 ```python
 def validate_cvss_version(cls, value: CvssVersion | None) -> CvssVersion | None
@@ -344,7 +344,7 @@ ValueError('Поддерживается только CVSS 4.0')
 
 ## JsFileOut._empty_endpoints
 
-[backend/app/schemas.py:1184](../../../../backend/app/schemas.py#L1184)
+[backend/app/schemas.py:1188](../../../../backend/app/schemas.py#L1188)
 
 ```python
 def _empty_endpoints(cls, value: object) -> object
@@ -360,7 +360,7 @@ def _empty_endpoints(cls, value: object) -> object
 
 ## StormImportEndpoint.validate_target_defined
 
-[backend/app/schemas.py:1343](../../../../backend/app/schemas.py#L1343)
+[backend/app/schemas.py:1347](../../../../backend/app/schemas.py#L1347)
 
 ```python
 def validate_target_defined(self) -> 'StormImportEndpoint'
@@ -385,7 +385,7 @@ ValueError('Каждый endpoint должен содержать path или re
 
 ## StormImportHost.validate_target_defined
 
-[backend/app/schemas.py:1358](../../../../backend/app/schemas.py#L1358)
+[backend/app/schemas.py:1362](../../../../backend/app/schemas.py#L1362)
 
 ```python
 def validate_target_defined(self) -> 'StormImportHost'

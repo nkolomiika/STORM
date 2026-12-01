@@ -29,10 +29,10 @@ object(value: unknown) => JsonObject
 
 ## parseSwaggerDocuments
 
-[frontend/src/storm/swaggerEndpoints.ts:9](../../../../../frontend/src/storm/swaggerEndpoints.ts#L9)
+[frontend/src/storm/swaggerEndpoints.ts:11](../../../../../frontend/src/storm/swaggerEndpoints.ts#L11)
 
 ```typescript
-parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost = "unknown") => { lines: string[]; warnings: string[]; versions: string[]; }
+parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost = "") => { lines: string[]; warnings: string[]; versions: string[]; }
 ```
 
 В теле вызывает `/^(1\.[012]|2\.0|3\.[012](?:\.\d+)?)$/.test`, `/^https?:\/\//i.test`, `Array.isArray`, `Object.entries`, `Object.entries(item).filter`, `String`, `[...warnings].join`, `add`; полный список ниже.
@@ -40,7 +40,7 @@ parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost = "unknown") =>
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
 | `documents` | `SwaggerDocument[]` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
-| `fallbackHost` | `string` | `"unknown"` | Определяется именем/типом и контрактом вызывающего кода. |
+| `fallbackHost` | `string` | `""` | Определяется именем/типом и контрактом вызывающего кода. |
 
 Возвращает: `{ lines: string[]; warnings: string[]; versions: string[]; }`.
 
@@ -73,6 +73,7 @@ new UserInputError([...warnings].join("; ") || "No endpoints found in JSON")
 - `resolve`
 - `schemes.map`
 - `serverUrls`
+- `spec.host.trim`
 - `version.startsWith`
 - `versions.add`
 - `warnings.add`
@@ -81,7 +82,7 @@ new UserInputError([...warnings].join("; ") || "No endpoints found in JSON")
 
 ## parseSwaggerDocuments.resolve
 
-[frontend/src/storm/swaggerEndpoints.ts:17](../../../../../frontend/src/storm/swaggerEndpoints.ts#L17)
+[frontend/src/storm/swaggerEndpoints.ts:19](../../../../../frontend/src/storm/swaggerEndpoints.ts#L19)
 
 ```typescript
 resolve(value: unknown, file: string, chain = new Set<string>()) => { value: JsonObject; file: string }
@@ -131,7 +132,7 @@ new UserInputError(`Endpoint reference not found: ${item.$ref}`)
 
 ## parseSwaggerDocuments.serverUrls
 
-[frontend/src/storm/swaggerEndpoints.ts:35](../../../../../frontend/src/storm/swaggerEndpoints.ts#L35)
+[frontend/src/storm/swaggerEndpoints.ts:37](../../../../../frontend/src/storm/swaggerEndpoints.ts#L37)
 
 ```typescript
 serverUrls(raw: unknown) => string[]
@@ -155,13 +156,13 @@ serverUrls(raw: unknown) => string[]
 
 ## parseSwaggerDocuments.add
 
-[frontend/src/storm/swaggerEndpoints.ts:44](../../../../../frontend/src/storm/swaggerEndpoints.ts#L44)
+[frontend/src/storm/swaggerEndpoints.ts:46](../../../../../frontend/src/storm/swaggerEndpoints.ts#L46)
 
 ```typescript
 add(method: string, base: string, path: string) => void
 ```
 
-В теле вызывает `/^https?:\/\//i.test`, `["https:", "http:"].includes`, `base.startsWith`, `lines.add`, `method.toUpperCase`, `methods.has`, `path.replace`, `url.pathname.replace`; полный список ниже.
+В теле вызывает `/^[a-z][a-z\d+.-]*:/i.test`, `["https:", "http:"].includes`, `base.startsWith`, `lines.add`, `method.toUpperCase`, `methods.has`, `path.replace`, `url.pathname.replace`; полный список ниже.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -174,7 +175,7 @@ add(method: string, base: string, path: string) => void
 Явные throw в теле:
 
 ```typescript
-new UserInputError("Select a project host for relative URLs")
+new MissingSwaggerHost("Select a project host for relative URLs")
 new UserInputError("Invalid server URL")
 new UserInputError("Only HTTP and HTTPS server URLs are supported")
 new UserInputError("Too many endpoints in JSON (maximum 10000)")
@@ -183,7 +184,7 @@ new UserInputError("Too many endpoints in JSON (maximum 10000)")
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- `/^https?:\/\//i.test`
+- `/^[a-z][a-z\d+.-]*:/i.test`
 - `["https:", "http:"].includes`
 - `base.startsWith`
 - `lines.add`

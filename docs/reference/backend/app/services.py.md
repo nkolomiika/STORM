@@ -2,11 +2,11 @@
 
 Сгенерировано из объявлений кода. [Правила чтения](../../../METHODS.md).
 
-Методов и именованных функций: **254**.
+Методов и именованных функций: **256**.
 
 ## _sanitize_filename
 
-[backend/app/services.py:160](../../../../backend/app/services.py#L160)
+[backend/app/services.py:161](../../../../backend/app/services.py#L161)
 
 ```python
 def _sanitize_filename(raw: str | None, fallback: str='file.bin') -> str
@@ -36,7 +36,7 @@ def _sanitize_filename(raw: str | None, fallback: str='file.bin') -> str
 
 ## AuditService.__init__
 
-[backend/app/services.py:175](../../../../backend/app/services.py#L175)
+[backend/app/services.py:176](../../../../backend/app/services.py#L176)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -52,7 +52,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## AuditService.log
 
-[backend/app/services.py:178](../../../../backend/app/services.py#L178)
+[backend/app/services.py:179](../../../../backend/app/services.py#L179)
 
 ```python
 async def log(self, action: str, *, user_id: int | None=None, entity_type: str | None=None, entity_id: int | None=None, details: dict | None=None, ip_address: str | None=None, commit: bool=True) -> None
@@ -89,7 +89,7 @@ async def log(self, action: str, *, user_id: int | None=None, entity_type: str |
 
 ## AgentTokenService.__init__
 
-[backend/app/services.py:219](../../../../backend/app/services.py#L219)
+[backend/app/services.py:220](../../../../backend/app/services.py#L220)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -112,7 +112,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## AgentTokenService._member_project_ids
 
-[backend/app/services.py:223](../../../../backend/app/services.py#L223)
+[backend/app/services.py:224](../../../../backend/app/services.py#L224)
 
 ```python
 async def _member_project_ids(self, user_id: int) -> set[int]
@@ -141,7 +141,7 @@ async def _member_project_ids(self, user_id: int) -> set[int]
 
 ## AgentTokenService._project_ids_for_token
 
-[backend/app/services.py:228](../../../../backend/app/services.py#L228)
+[backend/app/services.py:229](../../../../backend/app/services.py#L229)
 
 ```python
 async def _project_ids_for_token(self, token_id: int) -> list[int]
@@ -170,7 +170,7 @@ async def _project_ids_for_token(self, token_id: int) -> list[int]
 
 ## AgentTokenService._serialize_token
 
-[backend/app/services.py:235](../../../../backend/app/services.py#L235)
+[backend/app/services.py:236](../../../../backend/app/services.py#L236)
 
 ```python
 def _serialize_token(token: AgentApiToken, project_ids: list[int]) -> dict
@@ -187,7 +187,7 @@ def _serialize_token(token: AgentApiToken, project_ids: list[int]) -> dict
 
 ## AgentTokenService.list_tokens
 
-[backend/app/services.py:252](../../../../backend/app/services.py#L252)
+[backend/app/services.py:253](../../../../backend/app/services.py#L253)
 
 ```python
 async def list_tokens(self, actor_id: int) -> list[dict]
@@ -220,7 +220,7 @@ async def list_tokens(self, actor_id: int) -> list[dict]
 
 ## AgentTokenService.create_token
 
-[backend/app/services.py:266](../../../../backend/app/services.py#L266)
+[backend/app/services.py:267](../../../../backend/app/services.py#L267)
 
 ```python
 async def create_token(self, payload: dict, actor: User) -> tuple[dict, str]
@@ -281,7 +281,7 @@ ValidationError(f"Неизвестные scope: {', '.join(unknown)}")
 
 ## AgentTokenService.revoke_token
 
-[backend/app/services.py:320](../../../../backend/app/services.py#L320)
+[backend/app/services.py:321](../../../../backend/app/services.py#L321)
 
 ```python
 async def revoke_token(self, token_id: int, actor: User) -> None
@@ -321,7 +321,7 @@ NotFoundError('Agent API token не найден')
 
 ## WorksService.__init__
 
-[backend/app/services.py:341](../../../../backend/app/services.py#L341)
+[backend/app/services.py:342](../../../../backend/app/services.py#L342)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -344,7 +344,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## WorksService.find_components
 
-[backend/app/services.py:345](../../../../backend/app/services.py#L345)
+[backend/app/services.py:346](../../../../backend/app/services.py#L346)
 
 ```python
 async def find_components(self, q: str='') -> list[dict[str, str]]
@@ -367,7 +367,7 @@ async def find_components(self, q: str='') -> list[dict[str, str]]
 
 ## WorksService.find_product_codes
 
-[backend/app/services.py:349](../../../../backend/app/services.py#L349)
+[backend/app/services.py:350](../../../../backend/app/services.py#L350)
 
 ```python
 async def find_product_codes(self, q: str='') -> list[dict[str, str]]
@@ -390,7 +390,7 @@ async def find_product_codes(self, q: str='') -> list[dict[str, str]]
 
 ## WorksService._find_reference
 
-[backend/app/services.py:353](../../../../backend/app/services.py#L353)
+[backend/app/services.py:354](../../../../backend/app/services.py#L354)
 
 ```python
 async def _find_reference(self, kind: Literal['components', 'versions', 'product_codes'], q: str) -> list[dict[str, str]]
@@ -440,7 +440,7 @@ tracker_service_error(exc)
 
 ## WorksService.find_versions
 
-[backend/app/services.py:383](../../../../backend/app/services.py#L383)
+[backend/app/services.py:384](../../../../backend/app/services.py#L384)
 
 ```python
 async def find_versions(self, q: str='') -> list[dict[str, str]]
@@ -463,7 +463,7 @@ async def find_versions(self, q: str='') -> list[dict[str, str]]
 
 ## WorksService.get_link
 
-[backend/app/services.py:387](../../../../backend/app/services.py#L387)
+[backend/app/services.py:388](../../../../backend/app/services.py#L388)
 
 ```python
 async def get_link(self, project_id: int, vulnerability_id: int) -> WorksIssueLink | None
@@ -499,7 +499,7 @@ async def get_link(self, project_id: int, vulnerability_id: int) -> WorksIssueLi
 
 ## WorksService._extract_key
 
-[backend/app/services.py:411](../../../../backend/app/services.py#L411)
+[backend/app/services.py:412](../../../../backend/app/services.py#L412)
 
 ```python
 def _extract_key(response: Any) -> str
@@ -526,7 +526,7 @@ def _extract_key(response: Any) -> str
 
 ## WorksService.export_vulnerability
 
-[backend/app/services.py:426](../../../../backend/app/services.py#L426)
+[backend/app/services.py:427](../../../../backend/app/services.py#L427)
 
 ```python
 async def export_vulnerability(self, project_id: int, vuln_id: int, user: User, assignee: str | None) -> WorksIssueLink
@@ -614,7 +614,7 @@ WorksError('Task Tracker не вернул корректный ключ соз�
 
 ## AuthService.__init__
 
-[backend/app/services.py:574](../../../../backend/app/services.py#L574)
+[backend/app/services.py:575](../../../../backend/app/services.py#L575)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -637,7 +637,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## AuthService._issue_session
 
-[backend/app/services.py:578](../../../../backend/app/services.py#L578)
+[backend/app/services.py:579](../../../../backend/app/services.py#L579)
 
 ```python
 async def _issue_session(self, user_id: int) -> tuple[str, str]
@@ -669,7 +669,7 @@ async def _issue_session(self, user_id: int) -> tuple[str, str]
 
 ## AuthService.issue_session_for_user
 
-[backend/app/services.py:588](../../../../backend/app/services.py#L588)
+[backend/app/services.py:589](../../../../backend/app/services.py#L589)
 
 ```python
 async def issue_session_for_user(self, user_id: int) -> tuple[str, str]
@@ -695,7 +695,7 @@ async def issue_session_for_user(self, user_id: int) -> tuple[str, str]
 
 ## AuthService.login_via_sso
 
-[backend/app/services.py:594](../../../../backend/app/services.py#L594)
+[backend/app/services.py:595](../../../../backend/app/services.py#L595)
 
 ```python
 async def login_via_sso(self, identity: 'OidcIdentity', ip_address: str | None=None) -> tuple[str, str, User]
@@ -749,7 +749,7 @@ UnauthorizedError('Пользователь не найден. Обратите�
 
 ## AuthService._provision_sso_user
 
-[backend/app/services.py:630](../../../../backend/app/services.py#L630)
+[backend/app/services.py:631](../../../../backend/app/services.py#L631)
 
 ```python
 async def _provision_sso_user(self, *, email: str, username: str | None, full_name: str | None) -> User
@@ -788,7 +788,7 @@ async def _provision_sso_user(self, *, email: str, username: str | None, full_na
 
 ## AuthService._unique_username
 
-[backend/app/services.py:653](../../../../backend/app/services.py#L653)
+[backend/app/services.py:654](../../../../backend/app/services.py#L654)
 
 ```python
 async def _unique_username(self, base: str) -> str
@@ -817,7 +817,7 @@ async def _unique_username(self, base: str) -> str
 
 ## AuthService.login
 
-[backend/app/services.py:664](../../../../backend/app/services.py#L664)
+[backend/app/services.py:665](../../../../backend/app/services.py#L665)
 
 ```python
 async def login(self, username: str, password: str, ip_address: str | None=None) -> LoginOutcome
@@ -859,7 +859,7 @@ UnauthorizedError('Пользователь деактивирован')
 
 ## AuthService.verify_2fa
 
-[backend/app/services.py:681](../../../../backend/app/services.py#L681)
+[backend/app/services.py:682](../../../../backend/app/services.py#L682)
 
 ```python
 async def verify_2fa(self, pending_token: str | None, code: str, ip_address: str | None=None) -> tuple[str, str, User]
@@ -905,7 +905,7 @@ UnauthorizedError('Сессия подтверждения истекла — в
 
 ## AuthService.refresh
 
-[backend/app/services.py:702](../../../../backend/app/services.py#L702)
+[backend/app/services.py:703](../../../../backend/app/services.py#L703)
 
 ```python
 async def refresh(self, refresh_token: str | None, ip_address: str | None=None) -> tuple[str, str]
@@ -965,7 +965,7 @@ UnauthorizedError('Пользователь деактивирован')
 
 ## AuthService.logout
 
-[backend/app/services.py:745](../../../../backend/app/services.py#L745)
+[backend/app/services.py:746](../../../../backend/app/services.py#L746)
 
 ```python
 async def logout(self, user_id: int, ip_address: str | None=None) -> None
@@ -999,7 +999,7 @@ async def logout(self, user_id: int, ip_address: str | None=None) -> None
 
 ## UserService.__init__
 
-[backend/app/services.py:759](../../../../backend/app/services.py#L759)
+[backend/app/services.py:760](../../../../backend/app/services.py#L760)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -1023,7 +1023,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## UserService._normalized_admin_email
 
-[backend/app/services.py:765](../../../../backend/app/services.py#L765)
+[backend/app/services.py:766](../../../../backend/app/services.py#L766)
 
 ```python
 def _normalized_admin_email() -> str
@@ -1042,7 +1042,7 @@ def _normalized_admin_email() -> str
 
 ## UserService._generate_temporary_password
 
-[backend/app/services.py:772](../../../../backend/app/services.py#L772)
+[backend/app/services.py:773](../../../../backend/app/services.py#L773)
 
 ```python
 def _generate_temporary_password() -> str
@@ -1061,7 +1061,7 @@ def _generate_temporary_password() -> str
 
 ## UserService._ensure_mail_delivery_enabled
 
-[backend/app/services.py:776](../../../../backend/app/services.py#L776)
+[backend/app/services.py:777](../../../../backend/app/services.py#L777)
 
 ```python
 def _ensure_mail_delivery_enabled() -> None
@@ -1090,7 +1090,7 @@ ServiceUnavailableError('Отправка писем пока не настро�
 
 ## UserService._ensure_unique_identity
 
-[backend/app/services.py:782](../../../../backend/app/services.py#L782)
+[backend/app/services.py:783](../../../../backend/app/services.py#L783)
 
 ```python
 async def _ensure_unique_identity(self, *, username: str | None=None, email: str | None=None, exclude_user_id: int | None=None) -> None
@@ -1129,7 +1129,7 @@ ConflictError('Username or email is already taken')
 
 ## UserService._enqueue_temporary_password_mail
 
-[backend/app/services.py:803](../../../../backend/app/services.py#L803)
+[backend/app/services.py:804](../../../../backend/app/services.py#L804)
 
 ```python
 async def _enqueue_temporary_password_mail(self, *, user: User, temporary_password: str, actor_id: int | None) -> MailJob
@@ -1159,7 +1159,7 @@ async def _enqueue_temporary_password_mail(self, *, user: User, temporary_passwo
 
 ## UserService._publish_mail_job
 
-[backend/app/services.py:826](../../../../backend/app/services.py#L826)
+[backend/app/services.py:827](../../../../backend/app/services.py#L827)
 
 ```python
 async def _publish_mail_job(self, job: MailJob) -> None
@@ -1191,7 +1191,7 @@ async def _publish_mail_job(self, job: MailJob) -> None
 
 ## UserService.bootstrap_admin
 
-[backend/app/services.py:843](../../../../backend/app/services.py#L843)
+[backend/app/services.py:844](../../../../backend/app/services.py#L844)
 
 ```python
 async def bootstrap_admin(self) -> None
@@ -1224,7 +1224,7 @@ async def bootstrap_admin(self) -> None
 
 ## UserService.list_users
 
-[backend/app/services.py:873](../../../../backend/app/services.py#L873)
+[backend/app/services.py:874](../../../../backend/app/services.py#L874)
 
 ```python
 async def list_users(self, page: int, size: int) -> tuple[list[User], int]
@@ -1261,7 +1261,7 @@ async def list_users(self, page: int, size: int) -> tuple[list[User], int]
 
 ## UserService.search_users
 
-[backend/app/services.py:881](../../../../backend/app/services.py#L881)
+[backend/app/services.py:882](../../../../backend/app/services.py#L882)
 
 ```python
 async def search_users(self, q: str, limit: int=10) -> list[User]
@@ -1305,7 +1305,7 @@ async def search_users(self, q: str, limit: int=10) -> list[User]
 
 ## UserService.get_user
 
-[backend/app/services.py:894](../../../../backend/app/services.py#L894)
+[backend/app/services.py:895](../../../../backend/app/services.py#L895)
 
 ```python
 async def get_user(self, user_id: int) -> User
@@ -1339,7 +1339,7 @@ NotFoundError('User not found')
 
 ## UserService._enqueue_invitation_mail
 
-[backend/app/services.py:907](../../../../backend/app/services.py#L907)
+[backend/app/services.py:908](../../../../backend/app/services.py#L908)
 
 ```python
 async def _enqueue_invitation_mail(self, *, invitation: Invitation, raw_token: str, actor_id: int | None) -> MailJob
@@ -1370,7 +1370,7 @@ async def _enqueue_invitation_mail(self, *, invitation: Invitation, raw_token: s
 
 ## UserService.create_invitation
 
-[backend/app/services.py:927](../../../../backend/app/services.py#L927)
+[backend/app/services.py:928](../../../../backend/app/services.py#L928)
 
 ```python
 async def create_invitation(self, payload: dict, actor_id: int, ip_address: str | None=None) -> tuple[Invitation, MailJob]
@@ -1422,7 +1422,7 @@ ConflictError('Приглашение для этого email уже отпра�
 
 ## UserService.list_invitations
 
-[backend/app/services.py:969](../../../../backend/app/services.py#L969)
+[backend/app/services.py:970](../../../../backend/app/services.py#L970)
 
 ```python
 async def list_invitations(self) -> list[Invitation]
@@ -1449,7 +1449,7 @@ async def list_invitations(self) -> list[Invitation]
 
 ## UserService._get_invitation
 
-[backend/app/services.py:978](../../../../backend/app/services.py#L978)
+[backend/app/services.py:979](../../../../backend/app/services.py#L979)
 
 ```python
 async def _get_invitation(self, invitation_id: int) -> Invitation
@@ -1483,7 +1483,7 @@ NotFoundError('Приглашение не найдено')
 
 ## UserService.resend_invitation
 
-[backend/app/services.py:984](../../../../backend/app/services.py#L984)
+[backend/app/services.py:985](../../../../backend/app/services.py#L985)
 
 ```python
 async def resend_invitation(self, invitation_id: int, actor_id: int, ip_address: str | None=None) -> tuple[Invitation, MailJob]
@@ -1527,7 +1527,7 @@ ConflictError('Приглашение уже принято')
 
 ## UserService.revoke_invitation
 
-[backend/app/services.py:1008](../../../../backend/app/services.py#L1008)
+[backend/app/services.py:1009](../../../../backend/app/services.py#L1009)
 
 ```python
 async def revoke_invitation(self, invitation_id: int, actor_id: int, ip_address: str | None=None) -> None
@@ -1563,7 +1563,7 @@ ConflictError('Приглашение уже принято — отозвать
 
 ## UserService._load_invitation_by_token
 
-[backend/app/services.py:1024](../../../../backend/app/services.py#L1024)
+[backend/app/services.py:1025](../../../../backend/app/services.py#L1025)
 
 ```python
 async def _load_invitation_by_token(self, raw_token: str, *, for_update: bool=False) -> Invitation | None
@@ -1593,7 +1593,7 @@ async def _load_invitation_by_token(self, raw_token: str, *, for_update: bool=Fa
 
 ## UserService.get_invitation_info
 
-[backend/app/services.py:1028](../../../../backend/app/services.py#L1028)
+[backend/app/services.py:1029](../../../../backend/app/services.py#L1029)
 
 ```python
 async def get_invitation_info(self, raw_token: str) -> dict
@@ -1616,7 +1616,7 @@ async def get_invitation_info(self, raw_token: str) -> dict
 
 ## UserService.check_invitation_username_available
 
-[backend/app/services.py:1040](../../../../backend/app/services.py#L1040)
+[backend/app/services.py:1041](../../../../backend/app/services.py#L1041)
 
 ```python
 async def check_invitation_username_available(self, raw_token: str, username: str) -> bool
@@ -1652,7 +1652,7 @@ UnauthorizedError('Приглашение недействительно или 
 
 ## UserService.accept_invitation
 
-[backend/app/services.py:1048](../../../../backend/app/services.py#L1048)
+[backend/app/services.py:1049](../../../../backend/app/services.py#L1049)
 
 ```python
 async def accept_invitation(self, raw_token: str, username: str, password: str, ip_address: str | None=None) -> User
@@ -1695,7 +1695,7 @@ UnauthorizedError('Приглашение недействительно или 
 
 ## UserService._enqueue_password_reset_mail
 
-[backend/app/services.py:1087](../../../../backend/app/services.py#L1087)
+[backend/app/services.py:1088](../../../../backend/app/services.py#L1088)
 
 ```python
 async def _enqueue_password_reset_mail(self, *, user: User, raw_token: str) -> MailJob
@@ -1725,7 +1725,7 @@ async def _enqueue_password_reset_mail(self, *, user: User, raw_token: str) -> M
 
 ## UserService.request_password_reset
 
-[backend/app/services.py:1107](../../../../backend/app/services.py#L1107)
+[backend/app/services.py:1108](../../../../backend/app/services.py#L1108)
 
 ```python
 async def request_password_reset(self, email: str, ip_address: str | None=None) -> None
@@ -1773,7 +1773,7 @@ async def request_password_reset(self, email: str, ip_address: str | None=None) 
 
 ## UserService._load_reset_token
 
-[backend/app/services.py:1150](../../../../backend/app/services.py#L1150)
+[backend/app/services.py:1151](../../../../backend/app/services.py#L1151)
 
 ```python
 async def _load_reset_token(self, raw_token: str, *, for_update: bool=False) -> PasswordResetToken | None
@@ -1803,7 +1803,7 @@ async def _load_reset_token(self, raw_token: str, *, for_update: bool=False) -> 
 
 ## UserService.get_password_reset_info
 
-[backend/app/services.py:1154](../../../../backend/app/services.py#L1154)
+[backend/app/services.py:1155](../../../../backend/app/services.py#L1155)
 
 ```python
 async def get_password_reset_info(self, raw_token: str) -> dict
@@ -1831,7 +1831,7 @@ async def get_password_reset_info(self, raw_token: str) -> dict
 
 ## UserService.confirm_password_reset
 
-[backend/app/services.py:1168](../../../../backend/app/services.py#L1168)
+[backend/app/services.py:1169](../../../../backend/app/services.py#L1169)
 
 ```python
 async def confirm_password_reset(self, raw_token: str, new_password: str, ip_address: str | None=None) -> User
@@ -1879,7 +1879,7 @@ UnauthorizedError('Ссылка недействительна или истек
 
 ## UserService.reactivate_user
 
-[backend/app/services.py:1198](../../../../backend/app/services.py#L1198)
+[backend/app/services.py:1199](../../../../backend/app/services.py#L1199)
 
 ```python
 async def reactivate_user(self, user_id: int, actor_id: int, ip_address: str | None=None) -> User
@@ -1923,7 +1923,7 @@ ValidationError('The user is not deactivated')
 
 ## UserService._load_reactivation_token
 
-[backend/app/services.py:1216](../../../../backend/app/services.py#L1216)
+[backend/app/services.py:1217](../../../../backend/app/services.py#L1217)
 
 ```python
 async def _load_reactivation_token(self, raw_token: str, *, for_update: bool=False) -> AccountReactivationToken | None
@@ -1953,7 +1953,7 @@ async def _load_reactivation_token(self, raw_token: str, *, for_update: bool=Fal
 
 ## UserService.get_reactivation_info
 
-[backend/app/services.py:1220](../../../../backend/app/services.py#L1220)
+[backend/app/services.py:1221](../../../../backend/app/services.py#L1221)
 
 ```python
 async def get_reactivation_info(self, raw_token: str) -> dict
@@ -1981,7 +1981,7 @@ async def get_reactivation_info(self, raw_token: str) -> dict
 
 ## UserService.complete_reactivation
 
-[backend/app/services.py:1235](../../../../backend/app/services.py#L1235)
+[backend/app/services.py:1236](../../../../backend/app/services.py#L1236)
 
 ```python
 async def complete_reactivation(self, raw_token: str, ip_address: str | None=None) -> User
@@ -2022,7 +2022,7 @@ UnauthorizedError('Ссылка недействительна или истек
 
 ## UserService.update_user
 
-[backend/app/services.py:1257](../../../../backend/app/services.py#L1257)
+[backend/app/services.py:1258](../../../../backend/app/services.py#L1258)
 
 ```python
 async def update_user(self, user_id: int, payload: dict, actor_id: int, ip_address: str | None=None) -> User
@@ -2065,7 +2065,7 @@ ValidationError("The username can't be changed — it's tied to the user")
 
 ## UserService.update_own_profile
 
-[backend/app/services.py:1277](../../../../backend/app/services.py#L1277)
+[backend/app/services.py:1278](../../../../backend/app/services.py#L1278)
 
 ```python
 async def update_own_profile(self, user_id: int, payload: dict, ip_address: str | None=None) -> User
@@ -2099,7 +2099,7 @@ async def update_own_profile(self, user_id: int, payload: dict, ip_address: str 
 
 ## UserService.delete_user
 
-[backend/app/services.py:1290](../../../../backend/app/services.py#L1290)
+[backend/app/services.py:1291](../../../../backend/app/services.py#L1291)
 
 ```python
 async def delete_user(self, user_id: int, actor_id: int, ip_address: str | None=None) -> None
@@ -2148,7 +2148,7 @@ ValidationError("You can't block yourself")
 
 ## UserService.reset_password
 
-[backend/app/services.py:1311](../../../../backend/app/services.py#L1311)
+[backend/app/services.py:1312](../../../../backend/app/services.py#L1312)
 
 ```python
 async def reset_password(self, user_id: int, actor_id: int, ip_address: str | None=None) -> User
@@ -2189,7 +2189,7 @@ async def reset_password(self, user_id: int, actor_id: int, ip_address: str | No
 
 ## UserService.change_own_password
 
-[backend/app/services.py:1336](../../../../backend/app/services.py#L1336)
+[backend/app/services.py:1337](../../../../backend/app/services.py#L1337)
 
 ```python
 async def change_own_password(self, user_id: int, *, current_password: str, new_password: str, ip_address: str | None=None) -> User
@@ -2236,7 +2236,7 @@ UnauthorizedError('Текущий пароль указан неверно')
 
 ## UserService.setup_2fa
 
-[backend/app/services.py:1359](../../../../backend/app/services.py#L1359)
+[backend/app/services.py:1360](../../../../backend/app/services.py#L1360)
 
 ```python
 async def setup_2fa(self, user_id: int, ip_address: str | None=None) -> tuple[str, str, str]
@@ -2275,7 +2275,7 @@ ValidationError('Двухфакторная аутентификация уже 
 
 ## UserService.confirm_2fa
 
-[backend/app/services.py:1372](../../../../backend/app/services.py#L1372)
+[backend/app/services.py:1373](../../../../backend/app/services.py#L1373)
 
 ```python
 async def confirm_2fa(self, user_id: int, code: str, ip_address: str | None=None) -> User
@@ -2319,7 +2319,7 @@ ValidationError('Сначала запросите настройку 2FA')
 
 ## UserService.disable_2fa
 
-[backend/app/services.py:1392](../../../../backend/app/services.py#L1392)
+[backend/app/services.py:1393](../../../../backend/app/services.py#L1393)
 
 ```python
 async def disable_2fa(self, user_id: int, password: str, ip_address: str | None=None) -> User
@@ -2358,7 +2358,7 @@ UnauthorizedError('Пароль указан неверно')
 
 ## UserService.admin_reset_2fa
 
-[backend/app/services.py:1406](../../../../backend/app/services.py#L1406)
+[backend/app/services.py:1407](../../../../backend/app/services.py#L1407)
 
 ```python
 async def admin_reset_2fa(self, user_id: int, actor_id: int, ip_address: str | None=None) -> User
@@ -2395,7 +2395,7 @@ async def admin_reset_2fa(self, user_id: int, actor_id: int, ip_address: str | N
 
 ## UserService._lock_avatar_owner
 
-[backend/app/services.py:1422](../../../../backend/app/services.py#L1422)
+[backend/app/services.py:1423](../../../../backend/app/services.py#L1423)
 
 ```python
 async def _lock_avatar_owner(self, user_id: int) -> User
@@ -2427,7 +2427,7 @@ NotFoundError('User not found')
 
 ## UserService.upload_avatar
 
-[backend/app/services.py:1429](../../../../backend/app/services.py#L1429)
+[backend/app/services.py:1430](../../../../backend/app/services.py#L1430)
 
 ```python
 async def upload_avatar(self, user_id: int, upload: UploadFile, ip_address: str | None=None) -> User
@@ -2482,7 +2482,7 @@ ValueError('Unsupported avatar')
 
 ## UserService.delete_avatar
 
-[backend/app/services.py:1472](../../../../backend/app/services.py#L1472)
+[backend/app/services.py:1473](../../../../backend/app/services.py#L1473)
 
 ```python
 async def delete_avatar(self, user_id: int, ip_address: str | None=None) -> User
@@ -2523,7 +2523,7 @@ ServiceUnavailableError('Не удалось удалить аватар. Поп
 
 ## UserService.download_avatar
 
-[backend/app/services.py:1494](../../../../backend/app/services.py#L1494)
+[backend/app/services.py:1495](../../../../backend/app/services.py#L1495)
 
 ```python
 async def download_avatar(self, user_id: int) -> tuple[User, bytes]
@@ -2556,7 +2556,7 @@ ServiceUnavailableError('Хранилище аватаров временно н
 
 ## ProjectService.__init__
 
-[backend/app/services.py:1512](../../../../backend/app/services.py#L1512)
+[backend/app/services.py:1513](../../../../backend/app/services.py#L1513)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -2579,7 +2579,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## ProjectService._validate_project_dates
 
-[backend/app/services.py:1517](../../../../backend/app/services.py#L1517)
+[backend/app/services.py:1518](../../../../backend/app/services.py#L1518)
 
 ```python
 def _validate_project_dates(start_date: date | None, end_date: date | None) -> None
@@ -2609,7 +2609,7 @@ ValidationError('Дата окончания проекта не может бы
 
 ## ProjectService._normalize_project_folder
 
-[backend/app/services.py:1522](../../../../backend/app/services.py#L1522)
+[backend/app/services.py:1523](../../../../backend/app/services.py#L1523)
 
 ```python
 def _normalize_project_folder(folder: str | None) -> str
@@ -2632,7 +2632,7 @@ def _normalize_project_folder(folder: str | None) -> str
 
 ## ProjectService._normalize_folder_segment
 
-[backend/app/services.py:1527](../../../../backend/app/services.py#L1527)
+[backend/app/services.py:1528](../../../../backend/app/services.py#L1528)
 
 ```python
 def _normalize_folder_segment(name: str) -> str
@@ -2664,7 +2664,7 @@ ValidationError('Название папки не может быть пусты
 
 ## ProjectService.list_projects
 
-[backend/app/services.py:1535](../../../../backend/app/services.py#L1535)
+[backend/app/services.py:1536](../../../../backend/app/services.py#L1536)
 
 ```python
 async def list_projects(self, current_user: User, page: int, size: int, status: str | None=None) -> tuple[list[Project], int]
@@ -2686,15 +2686,16 @@ async def list_projects(self, current_user: User, page: int, size: int, status: 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- `(await self.db.scalars(query.order_by(Project.created_at.desc()).offset((page - 1) * size).limit(size))).all`
+- `(await self.db.scalars(query.order_by(Project.created_at.desc(), Project.id.desc()).offset((page - 1) * size).limit(size))).all`
 - `Project.created_at.desc`
+- `Project.id.desc`
 - `func.count`
 - `list`
 - `query.join`
 - `query.join(ProjectMember, ProjectMember.project_id == Project.id).where`
 - `query.order_by`
-- `query.order_by(Project.created_at.desc()).offset`
-- `query.order_by(Project.created_at.desc()).offset((page - 1) * size).limit`
+- `query.order_by(Project.created_at.desc(), Project.id.desc()).offset`
+- `query.order_by(Project.created_at.desc(), Project.id.desc()).offset((page - 1) * size).limit`
 - `query.subquery`
 - `query.where`
 - `select`
@@ -2706,7 +2707,7 @@ async def list_projects(self, current_user: User, page: int, size: int, status: 
 
 ## ProjectService.get_project
 
-[backend/app/services.py:1547](../../../../backend/app/services.py#L1547)
+[backend/app/services.py:1548](../../../../backend/app/services.py#L1548)
 
 ```python
 async def get_project(self, project_id: int) -> Project
@@ -2729,7 +2730,7 @@ async def get_project(self, project_id: int) -> Project
 
 ## ProjectService._ensure_ticket_available
 
-[backend/app/services.py:1551](../../../../backend/app/services.py#L1551)
+[backend/app/services.py:1552](../../../../backend/app/services.py#L1552)
 
 ```python
 async def _ensure_ticket_available(self, key: str | None, project_id: int | None=None) -> None
@@ -2769,7 +2770,7 @@ ConflictError('По этому APPSEC-тикету уже создан прое�
 
 ## ProjectService.create_project
 
-[backend/app/services.py:1562](../../../../backend/app/services.py#L1562)
+[backend/app/services.py:1563](../../../../backend/app/services.py#L1563)
 
 ```python
 async def create_project(self, payload: dict, actor_id: int, ip_address: str | None=None) -> Project
@@ -2817,7 +2818,7 @@ ValidationError('Поле description проекта удалено')
 
 ## ProjectService.update_project
 
-[backend/app/services.py:1584](../../../../backend/app/services.py#L1584)
+[backend/app/services.py:1585](../../../../backend/app/services.py#L1585)
 
 ```python
 async def update_project(self, project_id: int, payload: dict, actor_id: int, ip_address: str | None=None) -> Project
@@ -2871,7 +2872,7 @@ ValidationError('Поле description проекта удалено')
 
 ## ProjectService._notify_project_status_changed
 
-[backend/app/services.py:1638](../../../../backend/app/services.py#L1638)
+[backend/app/services.py:1639](../../../../backend/app/services.py#L1639)
 
 ```python
 async def _notify_project_status_changed(self, project: Project, actor_id: int | None) -> None
@@ -2909,7 +2910,7 @@ async def _notify_project_status_changed(self, project: Project, actor_id: int |
 
 ## ProjectService.delete_project
 
-[backend/app/services.py:1677](../../../../backend/app/services.py#L1677)
+[backend/app/services.py:1678](../../../../backend/app/services.py#L1678)
 
 ```python
 async def delete_project(self, project_id: int, actor_id: int, ip_address: str | None=None) -> None
@@ -2942,7 +2943,7 @@ async def delete_project(self, project_id: int, actor_id: int, ip_address: str |
 
 ## ProjectService.list_project_stats
 
-[backend/app/services.py:1688](../../../../backend/app/services.py#L1688)
+[backend/app/services.py:1689](../../../../backend/app/services.py#L1689)
 
 ```python
 async def list_project_stats(self, current_user: User) -> list[dict]
@@ -2991,7 +2992,7 @@ UI мог агрегировать по вкладке (активные/арх�
 
 ## ProjectService.list_members
 
-[backend/app/services.py:1739](../../../../backend/app/services.py#L1739)
+[backend/app/services.py:1740](../../../../backend/app/services.py#L1740)
 
 ```python
 async def list_members(self, project_id: int) -> list[dict]
@@ -3022,7 +3023,7 @@ async def list_members(self, project_id: int) -> list[dict]
 
 ## ProjectService._is_project_manager
 
-[backend/app/services.py:1762](../../../../backend/app/services.py#L1762)
+[backend/app/services.py:1763](../../../../backend/app/services.py#L1763)
 
 ```python
 async def _is_project_manager(self, project: Project, actor: User) -> bool
@@ -3054,7 +3055,7 @@ async def _is_project_manager(self, project: Project, actor: User) -> bool
 
 ## ProjectService.ensure_can_manage_members
 
-[backend/app/services.py:1779](../../../../backend/app/services.py#L1779)
+[backend/app/services.py:1780](../../../../backend/app/services.py#L1780)
 
 ```python
 async def ensure_can_manage_members(self, project_id: int, actor: User) -> Project
@@ -3086,7 +3087,7 @@ ForbiddenError('Управлять участниками может админ,
 
 ## ProjectService.ensure_can_edit_project
 
-[backend/app/services.py:1786](../../../../backend/app/services.py#L1786)
+[backend/app/services.py:1787](../../../../backend/app/services.py#L1787)
 
 ```python
 async def ensure_can_edit_project(self, project_id: int, actor: User) -> Project
@@ -3122,7 +3123,7 @@ ForbiddenError('Изменять проект может только его у�
 
 ## ProjectService.add_member
 
-[backend/app/services.py:1797](../../../../backend/app/services.py#L1797)
+[backend/app/services.py:1798](../../../../backend/app/services.py#L1798)
 
 ```python
 async def add_member(self, project_id: int, user_id: int, actor_id: int, ip_address: str | None=None) -> dict
@@ -3172,7 +3173,7 @@ NotFoundError('User not found')
 
 ## ProjectService.remove_member
 
-[backend/app/services.py:1848](../../../../backend/app/services.py#L1848)
+[backend/app/services.py:1849](../../../../backend/app/services.py#L1849)
 
 ```python
 async def remove_member(self, project_id: int, user_id: int, actor_id: int, ip_address: str | None=None) -> None
@@ -3215,7 +3216,7 @@ NotFoundError('Участник не найден')
 
 ## ProjectService.list_project_activity
 
-[backend/app/services.py:1870](../../../../backend/app/services.py#L1870)
+[backend/app/services.py:1871](../../../../backend/app/services.py#L1871)
 
 ```python
 async def list_project_activity(self, project_id: int, limit: int=50) -> list[dict]
@@ -3278,7 +3279,7 @@ entity_id каждой сущности проекта + fallback на details.p
 
 ## ProjectService.list_folders
 
-[backend/app/services.py:1935](../../../../backend/app/services.py#L1935)
+[backend/app/services.py:1936](../../../../backend/app/services.py#L1936)
 
 ```python
 async def list_folders(self) -> list[ProjectFolder]
@@ -3304,7 +3305,7 @@ async def list_folders(self) -> list[ProjectFolder]
 
 ## ProjectService.create_folder
 
-[backend/app/services.py:1940](../../../../backend/app/services.py#L1940)
+[backend/app/services.py:1941](../../../../backend/app/services.py#L1941)
 
 ```python
 async def create_folder(self, name: str, parent_id: int | None, actor_id: int, ip_address: str | None=None) -> ProjectFolder
@@ -3351,7 +3352,7 @@ NotFoundError('Родительская папка не найдена')
 
 ## ProjectService.move_folder
 
-[backend/app/services.py:1962](../../../../backend/app/services.py#L1962)
+[backend/app/services.py:1963](../../../../backend/app/services.py#L1963)
 
 ```python
 async def move_folder(self, folder_id: int, new_parent_id: int | None, actor_id: int, ip_address: str | None=None) -> ProjectFolder
@@ -3409,7 +3410,7 @@ ValidationError('Нельзя переместить папку в саму се
 
 ## ProjectService.delete_folder
 
-[backend/app/services.py:2035](../../../../backend/app/services.py#L2035)
+[backend/app/services.py:2036](../../../../backend/app/services.py#L2036)
 
 ```python
 async def delete_folder(self, folder_id: int, actor_id: int, ip_address: str | None=None) -> dict
@@ -3467,7 +3468,7 @@ NotFoundError('Папка не найдена')
 
 ## AssetService.__init__
 
-[backend/app/services.py:2091](../../../../backend/app/services.py#L2091)
+[backend/app/services.py:2092](../../../../backend/app/services.py#L2092)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -3490,7 +3491,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## AssetService._normalize_endpoint_query_params
 
-[backend/app/services.py:2096](../../../../backend/app/services.py#L2096)
+[backend/app/services.py:2097](../../../../backend/app/services.py#L2097)
 
 ```python
 def _normalize_endpoint_query_params(raw_params: list[dict] | None) -> list[dict]
@@ -3519,7 +3520,7 @@ def _normalize_endpoint_query_params(raw_params: list[dict] | None) -> list[dict
 
 ## AssetService._normalize_endpoint_path
 
-[backend/app/services.py:2141](../../../../backend/app/services.py#L2141)
+[backend/app/services.py:2142](../../../../backend/app/services.py#L2142)
 
 ```python
 def _normalize_endpoint_path(path_value: str | None) -> str | None
@@ -3550,7 +3551,7 @@ def _normalize_endpoint_path(path_value: str | None) -> str | None
 
 ## AssetService._normalize_endpoint_headers
 
-[backend/app/services.py:2157](../../../../backend/app/services.py#L2157)
+[backend/app/services.py:2158](../../../../backend/app/services.py#L2158)
 
 ```python
 def _normalize_endpoint_headers(raw_headers: list[dict] | None) -> list[dict]
@@ -3577,7 +3578,7 @@ def _normalize_endpoint_headers(raw_headers: list[dict] | None) -> list[dict]
 
 ## AssetService._sanitize_parsed_header_pairs
 
-[backend/app/services.py:2170](../../../../backend/app/services.py#L2170)
+[backend/app/services.py:2171](../../../../backend/app/services.py#L2171)
 
 ```python
 def _sanitize_parsed_header_pairs(pairs: list[tuple[str, str]]) -> list[dict]
@@ -3603,7 +3604,7 @@ Strip noisy/sensitive headers; Cookie/Authorization placeholders.
 
 ## AssetService._sanitize_stored_header_items
 
-[backend/app/services.py:2192](../../../../backend/app/services.py#L2192)
+[backend/app/services.py:2193](../../../../backend/app/services.py#L2193)
 
 ```python
 def _sanitize_stored_header_items(raw: list[dict] | None) -> list[dict]
@@ -3631,7 +3632,7 @@ def _sanitize_stored_header_items(raw: list[dict] | None) -> list[dict]
 
 ## AssetService._parse_request_target_token
 
-[backend/app/services.py:2205](../../../../backend/app/services.py#L2205)
+[backend/app/services.py:2206](../../../../backend/app/services.py#L2206)
 
 ```python
 def _parse_request_target_token(path_token: str) -> tuple[str, list[tuple[str, str]]]
@@ -3658,7 +3659,7 @@ def _parse_request_target_token(path_token: str) -> tuple[str, list[tuple[str, s
 
 ## AssetService._apply_structured_request_payload
 
-[backend/app/services.py:2215](../../../../backend/app/services.py#L2215)
+[backend/app/services.py:2216](../../../../backend/app/services.py#L2216)
 
 ```python
 def _apply_structured_request_payload(payload: dict) -> dict
@@ -3688,7 +3689,7 @@ def _apply_structured_request_payload(payload: dict) -> dict
 
 ## AssetService._apply_raw_request_payload
 
-[backend/app/services.py:2232](../../../../backend/app/services.py#L2232)
+[backend/app/services.py:2233](../../../../backend/app/services.py#L2233)
 
 ```python
 def _apply_raw_request_payload(payload: dict) -> dict
@@ -3742,7 +3743,7 @@ ValidationError('request_raw содержит неподдерживаемый H
 
 ## AssetService._ensure_host
 
-[backend/app/services.py:2285](../../../../backend/app/services.py#L2285)
+[backend/app/services.py:2286](../../../../backend/app/services.py#L2286)
 
 ```python
 async def _ensure_host(self, project_id: int, host_id: int) -> None
@@ -3777,7 +3778,7 @@ NotFoundError('Хост не найден')
 
 ## AssetService._get_host
 
-[backend/app/services.py:2290](../../../../backend/app/services.py#L2290)
+[backend/app/services.py:2291](../../../../backend/app/services.py#L2291)
 
 ```python
 async def _get_host(self, project_id: int, host_id: int) -> Host
@@ -3817,7 +3818,7 @@ NotFoundError('Хост не найден')
 
 ## AssetService._normalize_host_ip_entries
 
-[backend/app/services.py:2304](../../../../backend/app/services.py#L2304)
+[backend/app/services.py:2305](../../../../backend/app/services.py#L2305)
 
 ```python
 def _normalize_host_ip_entries(primary_ip: str | None, raw_entries: list[str | dict] | None) -> list[dict]
@@ -3847,7 +3848,7 @@ def _normalize_host_ip_entries(primary_ip: str | None, raw_entries: list[str | d
 
 ## AssetService._normalize_host_ip_entries.add_entry
 
-[backend/app/services.py:2311](../../../../backend/app/services.py#L2311)
+[backend/app/services.py:2312](../../../../backend/app/services.py#L2312)
 
 ```python
 def add_entry(ip_address: str | None, label: str | None=None, is_primary: bool=False) -> None
@@ -3874,7 +3875,7 @@ def add_entry(ip_address: str | None, label: str | None=None, is_primary: bool=F
 
 ## AssetService._replace_host_ip_addresses
 
-[backend/app/services.py:2346](../../../../backend/app/services.py#L2346)
+[backend/app/services.py:2347](../../../../backend/app/services.py#L2347)
 
 ```python
 async def _replace_host_ip_addresses(self, host: Host, entries: list[dict]) -> None
@@ -3910,7 +3911,7 @@ async def _replace_host_ip_addresses(self, host: Host, entries: list[dict]) -> N
 
 ## AssetService._get_port
 
-[backend/app/services.py:2384](../../../../backend/app/services.py#L2384)
+[backend/app/services.py:2385](../../../../backend/app/services.py#L2385)
 
 ```python
 async def _get_port(self, host_id: int, port_id: int) -> Port
@@ -3948,7 +3949,7 @@ NotFoundError('Порт не найден')
 
 ## AssetService.list_host_creation_times
 
-[backend/app/services.py:2390](../../../../backend/app/services.py#L2390)
+[backend/app/services.py:2391](../../../../backend/app/services.py#L2391)
 
 ```python
 async def list_host_creation_times(self, project_id: int) -> list[datetime]
@@ -3983,7 +3984,7 @@ async def list_host_creation_times(self, project_id: int) -> list[datetime]
 
 ## AssetService.list_hosts
 
-[backend/app/services.py:2401](../../../../backend/app/services.py#L2401)
+[backend/app/services.py:2402](../../../../backend/app/services.py#L2402)
 
 ```python
 async def list_hosts(self, project_id: int, page: int, size: int, status: str | None, origin: str='host') -> tuple[list[Host], int]
@@ -4027,15 +4028,54 @@ async def list_hosts(self, project_id: int, page: int, size: int, status: str | 
 
 </details>
 
+## AssetService._find_host_identity
+
+[backend/app/services.py:2427](../../../../backend/app/services.py#L2427)
+
+```python
+async def _find_host_identity(self, project_id: int, name: str, *, is_ip: bool, exclude_id: int | None=None) -> int | None
+```
+
+Сериализует запись адреса и ищет соответствующий объект внутри проекта.
+
+| Параметр | Тип | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `project_id` | `int` | `обязательный` | ID проекта; доступ проверяет dependency маршрута, принадлежность ресурса — сервис. |
+| `name` | `str` | `обязательный` | Имя/название обрабатываемого объекта. |
+| `is_ip` | `bool` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
+| `exclude_id` | `int \| None` | `None` | Определяется именем/типом и контрактом вызывающего кода. |
+
+Возвращает: `int \| None`.
+
+Прямые операции с БД: `self.db.scalar`.
+
+<details>
+<summary>Прямые вызовы в теле</summary>
+
+- `Host.hostname.is_`
+- `Host.origin.desc`
+- `and_`
+- `func.lower`
+- `func.rtrim`
+- `lock_asset_addresses`
+- `query.order_by`
+- `query.order_by(Host.id).limit`
+- `query.where`
+- `select`
+- `select(Host.id).where`
+- `self.db.scalar`
+
+</details>
+
 ## AssetService.create_host
 
-[backend/app/services.py:2426](../../../../backend/app/services.py#L2426)
+[backend/app/services.py:2439](../../../../backend/app/services.py#L2439)
 
 ```python
 async def create_host(self, project_id: int, payload: dict, actor_id: int, *, background_tasks: BackgroundTasks | None=None) -> Host
 ```
 
-Создаёт хост и, при probe=true, атомарно сохраняет задачу защищённой пробивки.
+Сохраняет домен или отдельную запись IP и при запросе ставит задачу соответствующего типа.
 
 | Параметр | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |
@@ -4046,56 +4086,62 @@ async def create_host(self, project_id: int, payload: dict, actor_id: int, *, ba
 
 Возвращает: `Host`.
 
-Прямые операции с БД: `self.db.add`, `self.db.execute`, `self.db.flush`, `self.db.scalar`.
+Прямые операции с БД: `self.db.add`, `self.db.commit`, `self.db.execute`, `self.db.flush`.
 
 Явные raise в теле (исключения вызываемых методов могут добавляться):
 
 ```python
+ConflictError('Хост или IP-адрес уже есть в проекте')
 ValidationError('Не удалось запустить проверку хоста. Попробуйте ещё раз.')
 ValidationError('Укажите корректное имя хоста или IP-адрес')
+ValidationError('Укажите корректный IPv4 или IPv6 адрес')
 ```
 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
 - `BackgroundTasks`
+- `ConflictError`
 - `Host`
 - `HostFarmService`
 - `HostFarmService(self.db).create_job`
 - `HostFarmService.parse_targets`
+- `HostIpAddress`
+- `IpFarmService`
+- `IpFarmService(self.db).create_job`
 - `ValidationError`
+- `any`
+- `delete`
+- `delete(ProjectHiddenIp).where`
 - `enqueue_job`
-- `func.lower`
+- `host.ip_addresses.append`
 - `iter`
 - `len`
 - `next`
+- `normalize_ip_literal`
 - `notification_events.publish`
 - `notification_events.queue_mentions`
 - `payload.get`
 - `payload.pop`
-- `select`
-- `select(Host.id).where`
-- `select(Host.id).where(Host.project_id == project_id, match).order_by`
-- `select(Host.id).where(Host.project_id == project_id, match).order_by(Host.id).limit`
+- `self._find_host_identity`
 - `self._get_host`
 - `self._normalize_host_ip_entries`
 - `self._replace_host_ip_addresses`
 - `self.audit.log`
 - `self.db.add`
+- `self.db.commit`
 - `self.db.execute`
 - `self.db.flush`
-- `self.db.scalar`
 - `set_committed_value`
 - `str`
 - `targets.values`
-- `text`
 - `ws_manager.broadcast`
 
 </details>
 
 ## AssetService.get_host
 
-[backend/app/services.py:2473](../../../../backend/app/services.py#L2473)
+[backend/app/services.py:2502](../../../../backend/app/services.py#L2502)
 
 ```python
 async def get_host(self, project_id: int, host_id: int) -> dict
@@ -4126,7 +4172,7 @@ async def get_host(self, project_id: int, host_id: int) -> dict
 
 ## AssetService.update_host
 
-[backend/app/services.py:2544](../../../../backend/app/services.py#L2544)
+[backend/app/services.py:2573](../../../../backend/app/services.py#L2573)
 
 ```python
 async def update_host(self, project_id: int, host_id: int, payload: dict, actor_id: int) -> Host
@@ -4148,18 +4194,27 @@ async def update_host(self, project_id: int, host_id: int, payload: dict, actor_
 Явные raise в теле (исключения вызываемых методов могут добавляться):
 
 ```python
+ConflictError('Хост или IP-адрес уже есть в проекте')
 ValidationError('Нужно указать хотя бы один IP-адрес или hostname')
+ValidationError('Укажите доменное имя хоста')
 ```
 
 <details>
 <summary>Прямые вызовы в теле</summary>
 
+- `ConflictError`
 - `ValidationError`
 - `getattr`
 - `notification_events.publish`
 - `notification_events.queue_mentions`
+- `parse_token`
+- `payload.get`
 - `payload.items`
 - `payload.pop`
+- `payload['hostname'].strip`
+- `payload['hostname'].strip().lower`
+- `payload['hostname'].strip().lower().rstrip`
+- `self._find_host_identity`
 - `self._get_host`
 - `self._normalize_host_ip_entries`
 - `self._replace_host_ip_addresses`
@@ -4173,7 +4228,7 @@ ValidationError('Нужно указать хотя бы один IP-адрес 
 
 ## AssetService.change_ip_address
 
-[backend/app/services.py:2565](../../../../backend/app/services.py#L2565)
+[backend/app/services.py:2604](../../../../backend/app/services.py#L2604)
 
 ```python
 async def change_ip_address(self, project_id: int, old_ip: str, new_ip: str, actor_id: int) -> dict
@@ -4266,7 +4321,7 @@ ValidationError(str(exc))
 
 ## AssetService.delete_host
 
-[backend/app/services.py:2646](../../../../backend/app/services.py#L2646)
+[backend/app/services.py:2685](../../../../backend/app/services.py#L2685)
 
 ```python
 async def delete_host(self, project_id: int, host_id: int, actor_id: int) -> None
@@ -4298,7 +4353,7 @@ async def delete_host(self, project_id: int, host_id: int, actor_id: int) -> Non
 
 ## AssetService.list_hidden_ips
 
-[backend/app/services.py:2661](../../../../backend/app/services.py#L2661)
+[backend/app/services.py:2700](../../../../backend/app/services.py#L2700)
 
 ```python
 async def list_hidden_ips(self, project_id: int) -> list[str]
@@ -4327,7 +4382,7 @@ async def list_hidden_ips(self, project_id: int) -> list[str]
 
 ## AssetService.hide_ip
 
-[backend/app/services.py:2667](../../../../backend/app/services.py#L2667)
+[backend/app/services.py:2706](../../../../backend/app/services.py#L2706)
 
 ```python
 async def hide_ip(self, project_id: int, ip_address: str, actor_id: int) -> None
@@ -4379,7 +4434,7 @@ ValidationError('Не указан IP-адрес')
 
 ## AssetService.unhide_ip
 
-[backend/app/services.py:2696](../../../../backend/app/services.py#L2696)
+[backend/app/services.py:2735](../../../../backend/app/services.py#L2735)
 
 ```python
 async def unhide_ip(self, project_id: int, ip_address: str, actor_id: int) -> None
@@ -4415,7 +4470,7 @@ async def unhide_ip(self, project_id: int, ip_address: str, actor_id: int) -> No
 
 ## AssetService.list_ports
 
-[backend/app/services.py:2711](../../../../backend/app/services.py#L2711)
+[backend/app/services.py:2750](../../../../backend/app/services.py#L2750)
 
 ```python
 async def list_ports(self, project_id: int, host_id: int, ip_address_id: int | None=None) -> list[Port]
@@ -4451,7 +4506,7 @@ async def list_ports(self, project_id: int, host_id: int, ip_address_id: int | N
 
 ## AssetService._get_host_ip
 
-[backend/app/services.py:2718](../../../../backend/app/services.py#L2718)
+[backend/app/services.py:2757](../../../../backend/app/services.py#L2757)
 
 ```python
 async def _get_host_ip(self, host_id: int, ip_address_id: int) -> HostIpAddress
@@ -4487,7 +4542,7 @@ ValidationError('IP-адрес не принадлежит указанному 
 
 ## AssetService.create_port
 
-[backend/app/services.py:2728](../../../../backend/app/services.py#L2728)
+[backend/app/services.py:2767](../../../../backend/app/services.py#L2767)
 
 ```python
 async def create_port(self, project_id: int, host_id: int, payload: dict, actor_id: int) -> Port
@@ -4535,7 +4590,7 @@ ConflictError('Порт с таким номером и протоколом у�
 
 ## AssetService.get_port
 
-[backend/app/services.py:2751](../../../../backend/app/services.py#L2751)
+[backend/app/services.py:2790](../../../../backend/app/services.py#L2790)
 
 ```python
 async def get_port(self, project_id: int, host_id: int, port_id: int) -> Port
@@ -4561,7 +4616,7 @@ async def get_port(self, project_id: int, host_id: int, port_id: int) -> Port
 
 ## AssetService.update_port
 
-[backend/app/services.py:2755](../../../../backend/app/services.py#L2755)
+[backend/app/services.py:2794](../../../../backend/app/services.py#L2794)
 
 ```python
 async def update_port(self, project_id: int, host_id: int, port_id: int, payload: dict, actor_id: int) -> Port
@@ -4611,7 +4666,7 @@ ConflictError('Порт с таким номером и протоколом у�
 
 ## AssetService.delete_port
 
-[backend/app/services.py:2784](../../../../backend/app/services.py#L2784)
+[backend/app/services.py:2823](../../../../backend/app/services.py#L2823)
 
 ```python
 async def delete_port(self, project_id: int, host_id: int, port_id: int, actor_id: int) -> None
@@ -4645,7 +4700,7 @@ async def delete_port(self, project_id: int, host_id: int, port_id: int, actor_i
 
 ## AssetService.list_services
 
-[backend/app/services.py:2792](../../../../backend/app/services.py#L2792)
+[backend/app/services.py:2831](../../../../backend/app/services.py#L2831)
 
 ```python
 async def list_services(self, project_id: int, host_id: int, port_id: int) -> list[Service]
@@ -4680,7 +4735,7 @@ async def list_services(self, project_id: int, host_id: int, port_id: int) -> li
 
 ## AssetService.create_service
 
-[backend/app/services.py:2797](../../../../backend/app/services.py#L2797)
+[backend/app/services.py:2836](../../../../backend/app/services.py#L2836)
 
 ```python
 async def create_service(self, project_id: int, host_id: int, port_id: int, payload: dict, actor_id: int) -> Service
@@ -4717,7 +4772,7 @@ async def create_service(self, project_id: int, host_id: int, port_id: int, payl
 
 ## AssetService.update_service
 
-[backend/app/services.py:2808](../../../../backend/app/services.py#L2808)
+[backend/app/services.py:2847](../../../../backend/app/services.py#L2847)
 
 ```python
 async def update_service(self, project_id: int, host_id: int, port_id: int, service_id: int, payload: dict, actor_id: int) -> Service
@@ -4766,7 +4821,7 @@ NotFoundError('Сервис не найден')
 
 ## AssetService.delete_service
 
-[backend/app/services.py:2825](../../../../backend/app/services.py#L2825)
+[backend/app/services.py:2864](../../../../backend/app/services.py#L2864)
 
 ```python
 async def delete_service(self, project_id: int, host_id: int, port_id: int, service_id: int, actor_id: int) -> None
@@ -4812,7 +4867,7 @@ NotFoundError('Сервис не найден')
 
 ## AssetService.list_endpoints
 
-[backend/app/services.py:2836](../../../../backend/app/services.py#L2836)
+[backend/app/services.py:2875](../../../../backend/app/services.py#L2875)
 
 ```python
 async def list_endpoints(self, project_id: int, host_id: int) -> list[Endpoint]
@@ -4845,7 +4900,7 @@ async def list_endpoints(self, project_id: int, host_id: int) -> list[Endpoint]
 
 ## AssetService.get_endpoint
 
-[backend/app/services.py:2840](../../../../backend/app/services.py#L2840)
+[backend/app/services.py:2879](../../../../backend/app/services.py#L2879)
 
 ```python
 async def get_endpoint(self, project_id: int, host_id: int, endpoint_id: int) -> Endpoint
@@ -4882,7 +4937,7 @@ NotFoundError('Эндпоинт не найден')
 
 ## AssetService.list_ip_addresses
 
-[backend/app/services.py:2848](../../../../backend/app/services.py#L2848)
+[backend/app/services.py:2887](../../../../backend/app/services.py#L2887)
 
 ```python
 async def list_ip_addresses(self, project_id: int, page: int, size: int, host_id: int | None=None) -> tuple[list[HostIpAddress], int]
@@ -4928,7 +4983,7 @@ async def list_ip_addresses(self, project_id: int, page: int, size: int, host_id
 
 ## AssetService.get_ip_address
 
-[backend/app/services.py:2865](../../../../backend/app/services.py#L2865)
+[backend/app/services.py:2904](../../../../backend/app/services.py#L2904)
 
 ```python
 async def get_ip_address(self, project_id: int, ip_id: int) -> HostIpAddress
@@ -4967,7 +5022,7 @@ NotFoundError('IP-адрес не найден')
 
 ## AssetService.create_ip_address
 
-[backend/app/services.py:2875](../../../../backend/app/services.py#L2875)
+[backend/app/services.py:2914](../../../../backend/app/services.py#L2914)
 
 ```python
 async def create_ip_address(self, project_id: int, payload: dict, actor_id: int) -> HostIpAddress
@@ -5024,7 +5079,7 @@ NotFoundError('Хост не найден')
 
 ## AssetService.list_js_files
 
-[backend/app/services.py:2913](../../../../backend/app/services.py#L2913)
+[backend/app/services.py:2952](../../../../backend/app/services.py#L2952)
 
 ```python
 async def list_js_files(self, project_id: int, offset: int=0, limit: int=200) -> tuple[list[dict], int]
@@ -5070,7 +5125,7 @@ async def list_js_files(self, project_id: int, offset: int=0, limit: int=200) ->
 
 ## AssetService._delete_js_where
 
-[backend/app/services.py:2970](../../../../backend/app/services.py#L2970)
+[backend/app/services.py:3009](../../../../backend/app/services.py#L3009)
 
 ```python
 async def _delete_js_where(self, project_id: int, extra) -> int
@@ -5109,7 +5164,7 @@ js_secrets по подзапросу, затем сами файлы. Возвр
 
 ## AssetService.delete_js_for_host
 
-[backend/app/services.py:2984](../../../../backend/app/services.py#L2984)
+[backend/app/services.py:3023](../../../../backend/app/services.py#L3023)
 
 ```python
 async def delete_js_for_host(self, project_id: int, host_id: int, actor_id: int) -> int
@@ -5137,7 +5192,7 @@ async def delete_js_for_host(self, project_id: int, host_id: int, actor_id: int)
 
 ## AssetService.bulk_delete_js_files
 
-[backend/app/services.py:3001](../../../../backend/app/services.py#L3001)
+[backend/app/services.py:3040](../../../../backend/app/services.py#L3040)
 
 ```python
 async def bulk_delete_js_files(self, project_id: int, ids: list[int], actor_id: int) -> int
@@ -5171,9 +5226,88 @@ async def bulk_delete_js_files(self, project_id: int, ids: list[int], actor_id: 
 
 </details>
 
+## AssetService.set_endpoint_group_host
+
+[backend/app/services.py:3063](../../../../backend/app/services.py#L3063)
+
+```python
+async def set_endpoint_group_host(self, project_id: int, source: int, hostname: str, actor_id: int) -> int
+```
+
+Переименовывает домен или переносит эндпоинты на другой адрес, сохраняя их ID и обсуждения.
+
+| Параметр | Тип | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `project_id` | `int` | `обязательный` | ID проекта; доступ проверяет dependency маршрута, принадлежность ресурса — сервис. |
+| `source` | `int` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
+| `hostname` | `str` | `обязательный` | Определяется именем/типом и контрактом вызывающего кода. |
+| `actor_id` | `int` | `обязательный` | ID инициатора для аудита и уведомлений. |
+
+Возвращает: `int`.
+
+Прямые операции с БД: `self.db.add`, `self.db.execute`, `self.db.flush`, `self.db.scalar`, `self.db.scalars`.
+
+Явные raise в теле (исключения вызываемых методов могут добавляться):
+
+```python
+ConflictError('На выбранном хосте уже есть эндпоинт с таким же методом и путём')
+NotFoundError('Группа эндпоинтов не найдена')
+NotFoundError('Хост не найден')
+ValidationError('Укажите корректное имя хоста или IP-адрес')
+```
+
+<details>
+<summary>Прямые вызовы в теле</summary>
+
+- `ConflictError`
+- `Endpoint.host_id.in_`
+- `Host`
+- `Host.id.in_`
+- `HostIpAddress`
+- `NotFoundError`
+- `Notification.context_data['endpoint_id'].as_integer`
+- `Notification.context_data['endpoint_id'].as_integer().is_not`
+- `Notification.context_data['host_id'].as_integer`
+- `ValidationError`
+- `any`
+- `hostname.strip`
+- `hostname.strip().lower`
+- `hostname.strip().lower().rstrip`
+- `hosts.keys`
+- `ids.add`
+- `parse_token`
+- `routes[host_id].add`
+- `select`
+- `select(Endpoint.host_id, Endpoint.method, Endpoint.path).where`
+- `select(Endpoint.host_id, Endpoint.method, Endpoint.path).where(Endpoint.host_id.in_(ids)).order_by`
+- `select(Endpoint.host_id, Endpoint.method, Endpoint.path).where(Endpoint.host_id.in_(ids)).order_by(Endpoint.id).with_for_update`
+- `select(Endpoint.id).where`
+- `select(Endpoint.id).where(Endpoint.host_id == source).limit`
+- `select(Host).where`
+- `select(Host).where(Host.project_id == project_id, Host.id.in_(ids)).order_by`
+- `select(Host).where(Host.project_id == project_id, Host.id.in_(ids)).order_by(Host.id).with_for_update`
+- `select(Notification).where`
+- `select(Notification).where(Notification.project_id == project_id, Notification.context_data['host_id'].as_integer() == source, Notification.context_data['endpoint_id'].as_integer().is_not(None)).with_for_update`
+- `self._find_host_identity`
+- `self.audit.log`
+- `self.db.add`
+- `self.db.execute`
+- `self.db.flush`
+- `self.db.scalar`
+- `self.db.scalars`
+- `self.update_host`
+- `set`
+- `str`
+- `update`
+- `update(Endpoint).where`
+- `update(Endpoint).where(Endpoint.host_id == source).values`
+- `ws_manager.broadcast`
+
+</details>
+
 ## AssetService.create_endpoint
 
-[backend/app/services.py:3024](../../../../backend/app/services.py#L3024)
+[backend/app/services.py:3116](../../../../backend/app/services.py#L3116)
 
 ```python
 async def create_endpoint(self, project_id: int, host_id: int, payload: dict, actor_id: int) -> Endpoint
@@ -5219,7 +5353,7 @@ async def create_endpoint(self, project_id: int, host_id: int, payload: dict, ac
 
 ## AssetService.update_endpoint
 
-[backend/app/services.py:3058](../../../../backend/app/services.py#L3058)
+[backend/app/services.py:3150](../../../../backend/app/services.py#L3150)
 
 ```python
 async def update_endpoint(self, project_id: int, host_id: int, endpoint_id: int, payload: dict, actor_id: int) -> Endpoint
@@ -5274,7 +5408,7 @@ NotFoundError('Endpoint не найден')
 
 ## AssetService.delete_endpoint
 
-[backend/app/services.py:3090](../../../../backend/app/services.py#L3090)
+[backend/app/services.py:3182](../../../../backend/app/services.py#L3182)
 
 ```python
 async def delete_endpoint(self, project_id: int, host_id: int, endpoint_id: int, actor_id: int) -> None
@@ -5319,7 +5453,7 @@ NotFoundError('Endpoint не найден')
 
 ## VulnerabilityService.__init__
 
-[backend/app/services.py:3105](../../../../backend/app/services.py#L3105)
+[backend/app/services.py:3197](../../../../backend/app/services.py#L3197)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -5342,7 +5476,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## VulnerabilityService._get_vuln
 
-[backend/app/services.py:3109](../../../../backend/app/services.py#L3109)
+[backend/app/services.py:3201](../../../../backend/app/services.py#L3201)
 
 ```python
 async def _get_vuln(self, project_id: int, vuln_id: int) -> Vulnerability
@@ -5379,7 +5513,7 @@ NotFoundError('Уязвимость не найдена')
 
 ## VulnerabilityService._split_steps_text
 
-[backend/app/services.py:3120](../../../../backend/app/services.py#L3120)
+[backend/app/services.py:3212](../../../../backend/app/services.py#L3212)
 
 ```python
 def _split_steps_text(text: str) -> list[str]
@@ -5411,7 +5545,7 @@ def _split_steps_text(text: str) -> list[str]
 
 ## VulnerabilityService._hydrate_workflow_steps
 
-[backend/app/services.py:3143](../../../../backend/app/services.py#L3143)
+[backend/app/services.py:3235](../../../../backend/app/services.py#L3235)
 
 ```python
 def _hydrate_workflow_steps(vuln: Vulnerability) -> None
@@ -5441,7 +5575,7 @@ def _hydrate_workflow_steps(vuln: Vulnerability) -> None
 
 ## VulnerabilityService._normalize_workflow_steps
 
-[backend/app/services.py:3161](../../../../backend/app/services.py#L3161)
+[backend/app/services.py:3253](../../../../backend/app/services.py#L3253)
 
 ```python
 def _normalize_workflow_steps(steps: list[dict] | None) -> list[dict]
@@ -5470,7 +5604,7 @@ def _normalize_workflow_steps(steps: list[dict] | None) -> list[dict]
 
 ## VulnerabilityService._workflow_steps_to_text
 
-[backend/app/services.py:3183](../../../../backend/app/services.py#L3183)
+[backend/app/services.py:3275](../../../../backend/app/services.py#L3275)
 
 ```python
 def _workflow_steps_to_text(steps: list[dict]) -> str | None
@@ -5499,7 +5633,7 @@ def _workflow_steps_to_text(steps: list[dict]) -> str | None
 
 ## VulnerabilityService._normalize_cvss_vector
 
-[backend/app/services.py:3200](../../../../backend/app/services.py#L3200)
+[backend/app/services.py:3292](../../../../backend/app/services.py#L3292)
 
 ```python
 def _normalize_cvss_vector(version: str | None, vector: str | None) -> str | None
@@ -5527,7 +5661,7 @@ def _normalize_cvss_vector(version: str | None, vector: str | None) -> str | Non
 
 ## VulnerabilityService._calculate_cvss_score
 
-[backend/app/services.py:3213](../../../../backend/app/services.py#L3213)
+[backend/app/services.py:3305](../../../../backend/app/services.py#L3305)
 
 ```python
 def _calculate_cvss_score(version: str | None, vector: str | None) -> tuple[str | None, float | None]
@@ -5563,7 +5697,7 @@ ValidationError(f'Некорректный CVSS вектор: {exc}')
 
 ## VulnerabilityService._apply_calculated_cvss_fields
 
-[backend/app/services.py:3228](../../../../backend/app/services.py#L3228)
+[backend/app/services.py:3320](../../../../backend/app/services.py#L3320)
 
 ```python
 def _apply_calculated_cvss_fields(payload: dict, *, current_version: str | None=None, current_vector: str | None=None) -> None
@@ -5603,7 +5737,7 @@ ValidationError('Для расчёта CVSS укажите корректный 
 
 ## VulnerabilityService._severity_from_cvss_score
 
-[backend/app/services.py:3262](../../../../backend/app/services.py#L3262)
+[backend/app/services.py:3354](../../../../backend/app/services.py#L3354)
 
 ```python
 def _severity_from_cvss_score(score: float | None) -> Severity
@@ -5619,7 +5753,7 @@ def _severity_from_cvss_score(score: float | None) -> Severity
 
 ## VulnerabilityService._resolve_workflow_step_endpoints
 
-[backend/app/services.py:3276](../../../../backend/app/services.py#L3276)
+[backend/app/services.py:3368](../../../../backend/app/services.py#L3368)
 
 ```python
 async def _resolve_workflow_step_endpoints(self, project_id: int, host_id: int, steps: list[dict]) -> list[dict]
@@ -5661,7 +5795,7 @@ async def _resolve_workflow_step_endpoints(self, project_id: int, host_id: int, 
 
 ## VulnerabilityService._get_primary_host_id
 
-[backend/app/services.py:3325](../../../../backend/app/services.py#L3325)
+[backend/app/services.py:3417](../../../../backend/app/services.py#L3417)
 
 ```python
 async def _get_primary_host_id(self, vuln_id: int) -> int
@@ -5697,7 +5831,7 @@ ValidationError('Уязвимость должна быть привязана �
 
 ## VulnerabilityService._validate_workflow_step_images
 
-[backend/app/services.py:3335](../../../../backend/app/services.py#L3335)
+[backend/app/services.py:3427](../../../../backend/app/services.py#L3427)
 
 ```python
 async def _validate_workflow_step_images(self, vulnerability_id: int | None, steps: list[dict] | None) -> None
@@ -5743,7 +5877,7 @@ ValidationError(f"workflow_steps.image_file_ids содержат файлы, н�
 
 ## VulnerabilityService.list
 
-[backend/app/services.py:3359](../../../../backend/app/services.py#L3359)
+[backend/app/services.py:3451](../../../../backend/app/services.py#L3451)
 
 ```python
 async def list(self, project_id: int, page: int, size: int, severity: str | None, status: str | None) -> tuple[list[Vulnerability], int]
@@ -5787,7 +5921,7 @@ async def list(self, project_id: int, page: int, size: int, severity: str | None
 
 ## VulnerabilityService.host_links_for_page
 
-[backend/app/services.py:3371](../../../../backend/app/services.py#L3371)
+[backend/app/services.py:3463](../../../../backend/app/services.py#L3463)
 
 ```python
 async def host_links_for_page(self, items: list[Vulnerability]) -> dict[int, int]
@@ -5818,7 +5952,7 @@ async def host_links_for_page(self, items: list[Vulnerability]) -> dict[int, int
 
 ## VulnerabilityService.linked_issues_for_page
 
-[backend/app/services.py:3386](../../../../backend/app/services.py#L3386)
+[backend/app/services.py:3478](../../../../backend/app/services.py#L3478)
 
 ```python
 async def linked_issues_for_page(self, items: list[Vulnerability]) -> dict[int, dict]
@@ -5847,7 +5981,7 @@ async def linked_issues_for_page(self, items: list[Vulnerability]) -> dict[int, 
 
 ## VulnerabilityService.list_for_host
 
-[backend/app/services.py:3395](../../../../backend/app/services.py#L3395)
+[backend/app/services.py:3487](../../../../backend/app/services.py#L3487)
 
 ```python
 async def list_for_host(self, project_id: int, host_id: int, page: int, size: int, severity: str | None, status: str | None) -> tuple[list[Vulnerability], int]
@@ -5902,7 +6036,7 @@ NotFoundError('Хост не найден')
 
 ## VulnerabilityService.create
 
-[backend/app/services.py:3423](../../../../backend/app/services.py#L3423)
+[backend/app/services.py:3515](../../../../backend/app/services.py#L3515)
 
 ```python
 async def create(self, project_id: int, payload: dict, actor_id: int) -> Vulnerability
@@ -5957,7 +6091,7 @@ ValidationError('Уязвимость должна быть привязана �
 
 ## VulnerabilityService.get
 
-[backend/app/services.py:3455](../../../../backend/app/services.py#L3455)
+[backend/app/services.py:3547](../../../../backend/app/services.py#L3547)
 
 ```python
 async def get(self, project_id: int, vuln_id: int) -> dict
@@ -5994,7 +6128,7 @@ async def get(self, project_id: int, vuln_id: int) -> dict
 
 ## VulnerabilityService.update
 
-[backend/app/services.py:3462](../../../../backend/app/services.py#L3462)
+[backend/app/services.py:3554](../../../../backend/app/services.py#L3554)
 
 ```python
 async def update(self, project_id: int, vuln_id: int, payload: dict, actor_id: int) -> Vulnerability
@@ -6042,7 +6176,7 @@ async def update(self, project_id: int, vuln_id: int, payload: dict, actor_id: i
 
 ## VulnerabilityService.patch_status
 
-[backend/app/services.py:3498](../../../../backend/app/services.py#L3498)
+[backend/app/services.py:3590](../../../../backend/app/services.py#L3590)
 
 ```python
 async def patch_status(self, project_id: int, vuln_id: int, status: str, actor_id: int) -> Vulnerability
@@ -6076,7 +6210,7 @@ async def patch_status(self, project_id: int, vuln_id: int, status: str, actor_i
 
 ## VulnerabilityService._notify_vuln_status_changed
 
-[backend/app/services.py:3516](../../../../backend/app/services.py#L3516)
+[backend/app/services.py:3608](../../../../backend/app/services.py#L3608)
 
 ```python
 async def _notify_vuln_status_changed(self, vuln: Vulnerability, actor_id: int) -> None
@@ -6109,7 +6243,7 @@ async def _notify_vuln_status_changed(self, vuln: Vulnerability, actor_id: int) 
 
 ## VulnerabilityService.delete
 
-[backend/app/services.py:3551](../../../../backend/app/services.py#L3551)
+[backend/app/services.py:3643](../../../../backend/app/services.py#L3643)
 
 ```python
 async def delete(self, project_id: int, vuln_id: int, actor_id: int) -> None
@@ -6141,7 +6275,7 @@ async def delete(self, project_id: int, vuln_id: int, actor_id: int) -> None
 
 ## VulnerabilityService.list_assets
 
-[backend/app/services.py:3559](../../../../backend/app/services.py#L3559)
+[backend/app/services.py:3651](../../../../backend/app/services.py#L3651)
 
 ```python
 async def list_assets(self, project_id: int, vuln_id: int) -> list[VulnerabilityAsset]
@@ -6172,7 +6306,7 @@ async def list_assets(self, project_id: int, vuln_id: int) -> list[Vulnerability
 
 ## VulnerabilityService._assert_asset_in_project
 
-[backend/app/services.py:3563](../../../../backend/app/services.py#L3563)
+[backend/app/services.py:3655](../../../../backend/app/services.py#L3655)
 
 ```python
 async def _assert_asset_in_project(self, project_id: int, asset_type: AssetType, asset_id: int) -> None
@@ -6216,7 +6350,7 @@ ValidationError('Актив не найден или принадлежит др
 
 ## VulnerabilityService.add_asset
 
-[backend/app/services.py:3584](../../../../backend/app/services.py#L3584)
+[backend/app/services.py:3676](../../../../backend/app/services.py#L3676)
 
 ```python
 async def add_asset(self, project_id: int, vuln_id: int, asset_type: AssetType, asset_id: int, actor_id: int) -> VulnerabilityAsset
@@ -6264,7 +6398,7 @@ ConflictError('Связь уже существует')
 
 ## VulnerabilityService.delete_asset
 
-[backend/app/services.py:3614](../../../../backend/app/services.py#L3614)
+[backend/app/services.py:3706](../../../../backend/app/services.py#L3706)
 
 ```python
 async def delete_asset(self, project_id: int, vuln_id: int, link_id: int, actor_id: int) -> None
@@ -6313,7 +6447,7 @@ ValidationError('Уязвимость должна оставаться прив
 
 ## FileService.__init__
 
-[backend/app/services.py:3646](../../../../backend/app/services.py#L3646)
+[backend/app/services.py:3738](../../../../backend/app/services.py#L3738)
 
 ```python
 def __init__(self, db: AsyncSession, storage: MinioStorage | None=None) -> None
@@ -6338,7 +6472,7 @@ def __init__(self, db: AsyncSession, storage: MinioStorage | None=None) -> None
 
 ## FileService._ensure_vuln
 
-[backend/app/services.py:3651](../../../../backend/app/services.py#L3651)
+[backend/app/services.py:3743](../../../../backend/app/services.py#L3743)
 
 ```python
 async def _ensure_vuln(self, project_id: int, vuln_id: int) -> Vulnerability
@@ -6362,7 +6496,7 @@ async def _ensure_vuln(self, project_id: int, vuln_id: int) -> Vulnerability
 
 ## FileService.list
 
-[backend/app/services.py:3655](../../../../backend/app/services.py#L3655)
+[backend/app/services.py:3747](../../../../backend/app/services.py#L3747)
 
 ```python
 async def list(self, project_id: int, vuln_id: int) -> list[File]
@@ -6395,7 +6529,7 @@ async def list(self, project_id: int, vuln_id: int) -> list[File]
 
 ## FileService.upload
 
-[backend/app/services.py:3659](../../../../backend/app/services.py#L3659)
+[backend/app/services.py:3751](../../../../backend/app/services.py#L3751)
 
 ```python
 async def upload(self, project_id: int, vuln_id: int, upload: UploadFile, actor_id: int) -> File
@@ -6443,7 +6577,7 @@ ValidationError('Размер файла превышает 50 МБ')
 
 ## FileService.download
 
-[backend/app/services.py:3686](../../../../backend/app/services.py#L3686)
+[backend/app/services.py:3778](../../../../backend/app/services.py#L3778)
 
 ```python
 async def download(self, file_id: int, current_user: User) -> tuple[File, bytes]
@@ -6485,7 +6619,7 @@ NotFoundError('Файл не найден')
 
 ## FileService.delete
 
-[backend/app/services.py:3704](../../../../backend/app/services.py#L3704)
+[backend/app/services.py:3796](../../../../backend/app/services.py#L3796)
 
 ```python
 async def delete(self, project_id: int, vuln_id: int, file_id: int, actor_id: int) -> None
@@ -6530,7 +6664,7 @@ NotFoundError('Файл не найден')
 
 ## CommentService.__init__
 
-[backend/app/services.py:3721](../../../../backend/app/services.py#L3721)
+[backend/app/services.py:3813](../../../../backend/app/services.py#L3813)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -6553,7 +6687,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## CommentService._ensure_vuln
 
-[backend/app/services.py:3725](../../../../backend/app/services.py#L3725)
+[backend/app/services.py:3817](../../../../backend/app/services.py#L3817)
 
 ```python
 async def _ensure_vuln(self, project_id: int, vuln_id: int) -> Vulnerability
@@ -6577,7 +6711,7 @@ async def _ensure_vuln(self, project_id: int, vuln_id: int) -> Vulnerability
 
 ## CommentService._extract_mentions
 
-[backend/app/services.py:3729](../../../../backend/app/services.py#L3729)
+[backend/app/services.py:3821](../../../../backend/app/services.py#L3821)
 
 ```python
 async def _extract_mentions(self, project_id: int, content: str) -> list[User]
@@ -6601,7 +6735,7 @@ async def _extract_mentions(self, project_id: int, content: str) -> list[User]
 
 ## CommentService.list
 
-[backend/app/services.py:3732](../../../../backend/app/services.py#L3732)
+[backend/app/services.py:3824](../../../../backend/app/services.py#L3824)
 
 ```python
 async def list(self, project_id: int, vuln_id: int, page: int, size: int) -> tuple[list[CommentOut], int]
@@ -6652,7 +6786,7 @@ async def list(self, project_id: int, vuln_id: int, page: int, size: int) -> tup
 
 ## CommentService.create
 
-[backend/app/services.py:3773](../../../../backend/app/services.py#L3773)
+[backend/app/services.py:3865](../../../../backend/app/services.py#L3865)
 
 ```python
 async def create(self, project_id: int, vuln_id: int, content: str, actor: User) -> CommentOut
@@ -6694,7 +6828,7 @@ async def create(self, project_id: int, vuln_id: int, content: str, actor: User)
 
 ## CommentService.update
 
-[backend/app/services.py:3830](../../../../backend/app/services.py#L3830)
+[backend/app/services.py:3922](../../../../backend/app/services.py#L3922)
 
 ```python
 async def update(self, project_id: int, vuln_id: int, comment_id: int, content: str, actor: User) -> CommentOut
@@ -6752,7 +6886,7 @@ NotFoundError('Комментарий не найден')
 
 ## CommentService.delete
 
-[backend/app/services.py:3865](../../../../backend/app/services.py#L3865)
+[backend/app/services.py:3957](../../../../backend/app/services.py#L3957)
 
 ```python
 async def delete(self, project_id: int, vuln_id: int, comment_id: int, actor: User) -> None
@@ -6798,7 +6932,7 @@ NotFoundError('Комментарий не найден')
 
 ## ProjectNoteService.__init__
 
-[backend/app/services.py:3883](../../../../backend/app/services.py#L3883)
+[backend/app/services.py:3975](../../../../backend/app/services.py#L3975)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -6821,7 +6955,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## ProjectNoteService._lock_tree
 
-[backend/app/services.py:3887](../../../../backend/app/services.py#L3887)
+[backend/app/services.py:3979](../../../../backend/app/services.py#L3979)
 
 ```python
 async def _lock_tree(self, project_id: int) -> None
@@ -6849,7 +6983,7 @@ async def _lock_tree(self, project_id: int) -> None
 
 ## ProjectNoteService._ensure_project
 
-[backend/app/services.py:3891](../../../../backend/app/services.py#L3891)
+[backend/app/services.py:3983](../../../../backend/app/services.py#L3983)
 
 ```python
 async def _ensure_project(self, project_id: int) -> Project
@@ -6872,7 +7006,7 @@ async def _ensure_project(self, project_id: int) -> Project
 
 ## ProjectNoteService._get_note
 
-[backend/app/services.py:3895](../../../../backend/app/services.py#L3895)
+[backend/app/services.py:3987](../../../../backend/app/services.py#L3987)
 
 ```python
 async def _get_note(self, project_id: int, note_id: int) -> ProjectNote
@@ -6908,7 +7042,7 @@ NotFoundError('Страница заметки не найдена')
 
 ## ProjectNoteService._ensure_parent
 
-[backend/app/services.py:3901](../../../../backend/app/services.py#L3901)
+[backend/app/services.py:3993](../../../../backend/app/services.py#L3993)
 
 ```python
 async def _ensure_parent(self, project_id: int, parent_id: int | None) -> ProjectNote | None
@@ -6944,7 +7078,7 @@ NotFoundError('Родительская страница не найдена')
 
 ## ProjectNoteService._ensure_unique_title
 
-[backend/app/services.py:3911](../../../../backend/app/services.py#L3911)
+[backend/app/services.py:4003](../../../../backend/app/services.py#L4003)
 
 ```python
 async def _ensure_unique_title(self, project_id: int, parent_id: int | None, title: str, *, exclude_note_id: int | None=None) -> None
@@ -6984,7 +7118,7 @@ ConflictError('В этом разделе уже есть страница с т
 
 ## ProjectNoteService._next_sort_order
 
-[backend/app/services.py:3932](../../../../backend/app/services.py#L3932)
+[backend/app/services.py:4024](../../../../backend/app/services.py#L4024)
 
 ```python
 async def _next_sort_order(self, project_id: int, parent_id: int | None) -> int
@@ -7016,7 +7150,7 @@ async def _next_sort_order(self, project_id: int, parent_id: int | None) -> int
 
 ## ProjectNoteService._ensure_not_descendant_move
 
-[backend/app/services.py:3943](../../../../backend/app/services.py#L3943)
+[backend/app/services.py:4035](../../../../backend/app/services.py#L4035)
 
 ```python
 async def _ensure_not_descendant_move(self, project_id: int, note_id: int, new_parent_id: int | None) -> None
@@ -7056,7 +7190,7 @@ ValidationError('Обнаружен цикл в дереве заметок')
 
 ## ProjectNoteService.list_notes
 
-[backend/app/services.py:3957](../../../../backend/app/services.py#L3957)
+[backend/app/services.py:4049](../../../../backend/app/services.py#L4049)
 
 ```python
 async def list_notes(self, project_id: int) -> list[ProjectNote]
@@ -7091,7 +7225,7 @@ async def list_notes(self, project_id: int) -> list[ProjectNote]
 
 ## ProjectNoteService.list_activity
 
-[backend/app/services.py:3966](../../../../backend/app/services.py#L3966)
+[backend/app/services.py:4058](../../../../backend/app/services.py#L4058)
 
 ```python
 async def list_activity(self, project_id: int, limit: int=30) -> list[dict]
@@ -7147,7 +7281,7 @@ Username — через outer join к users (может быть NULL для у�
 
 ## ProjectNoteService.get_note
 
-[backend/app/services.py:4016](../../../../backend/app/services.py#L4016)
+[backend/app/services.py:4108](../../../../backend/app/services.py#L4108)
 
 ```python
 async def get_note(self, project_id: int, note_id: int) -> ProjectNote
@@ -7171,7 +7305,7 @@ async def get_note(self, project_id: int, note_id: int) -> ProjectNote
 
 ## ProjectNoteService.create_note
 
-[backend/app/services.py:4019](../../../../backend/app/services.py#L4019)
+[backend/app/services.py:4111](../../../../backend/app/services.py#L4111)
 
 ```python
 async def create_note(self, project_id: int, payload: dict, actor_id: int) -> ProjectNote
@@ -7214,7 +7348,7 @@ async def create_note(self, project_id: int, payload: dict, actor_id: int) -> Pr
 
 ## ProjectNoteService.update_note
 
-[backend/app/services.py:4056](../../../../backend/app/services.py#L4056)
+[backend/app/services.py:4148](../../../../backend/app/services.py#L4148)
 
 ```python
 async def update_note(self, project_id: int, note_id: int, payload: dict, actor_id: int) -> ProjectNote
@@ -7254,7 +7388,7 @@ async def update_note(self, project_id: int, note_id: int, payload: dict, actor_
 
 ## ProjectNoteService.move_note
 
-[backend/app/services.py:4086](../../../../backend/app/services.py#L4086)
+[backend/app/services.py:4178](../../../../backend/app/services.py#L4178)
 
 ```python
 async def move_note(self, project_id: int, note_id: int, parent_id: int | None, actor_id: int) -> ProjectNote
@@ -7299,7 +7433,7 @@ ValidationError('Нельзя переместить страницу в сам�
 
 ## ProjectNoteService.reorder_notes
 
-[backend/app/services.py:4106](../../../../backend/app/services.py#L4106)
+[backend/app/services.py:4198](../../../../backend/app/services.py#L4198)
 
 ```python
 async def reorder_notes(self, project_id: int, parent_id: int | None, items: list[dict], actor_id: int) -> list[ProjectNote]
@@ -7353,7 +7487,7 @@ ValidationError('Для ручной сортировки нужно перед�
 
 ## ProjectNoteService.delete_note
 
-[backend/app/services.py:4147](../../../../backend/app/services.py#L4147)
+[backend/app/services.py:4239](../../../../backend/app/services.py#L4239)
 
 ```python
 async def delete_note(self, project_id: int, note_id: int, actor_id: int) -> None
@@ -7404,7 +7538,7 @@ ConflictError('Нельзя удалить страницу: после пере
 
 ## ProjectNoteService._get_comment
 
-[backend/app/services.py:4184](../../../../backend/app/services.py#L4184)
+[backend/app/services.py:4276](../../../../backend/app/services.py#L4276)
 
 ```python
 async def _get_comment(self, project_id: int, note_id: int, comment_id: int) -> ProjectNoteComment
@@ -7441,7 +7575,7 @@ NotFoundError('Комментарий не найден')
 
 ## ProjectNoteService.list_comments
 
-[backend/app/services.py:4198](../../../../backend/app/services.py#L4198)
+[backend/app/services.py:4290](../../../../backend/app/services.py#L4290)
 
 ```python
 async def list_comments(self, project_id: int, note_id: int, page: int, size: int) -> tuple[list[ProjectNoteCommentOut], int]
@@ -7485,7 +7619,7 @@ async def list_comments(self, project_id: int, note_id: int, page: int, size: in
 
 ## ProjectNoteService.create_comment
 
-[backend/app/services.py:4233](../../../../backend/app/services.py#L4233)
+[backend/app/services.py:4325](../../../../backend/app/services.py#L4325)
 
 ```python
 async def create_comment(self, project_id: int, note_id: int, content: str, actor: User) -> ProjectNoteCommentOut
@@ -7525,7 +7659,7 @@ async def create_comment(self, project_id: int, note_id: int, content: str, acto
 
 ## ProjectNoteService.update_comment
 
-[backend/app/services.py:4294](../../../../backend/app/services.py#L4294)
+[backend/app/services.py:4386](../../../../backend/app/services.py#L4386)
 
 ```python
 async def update_comment(self, project_id: int, note_id: int, comment_id: int, content: str, actor: User) -> ProjectNoteCommentOut
@@ -7569,7 +7703,7 @@ ForbiddenError('Можно редактировать только свой ко
 
 ## ProjectNoteService.delete_comment
 
-[backend/app/services.py:4333](../../../../backend/app/services.py#L4333)
+[backend/app/services.py:4425](../../../../backend/app/services.py#L4425)
 
 ```python
 async def delete_comment(self, project_id: int, note_id: int, comment_id: int, actor: User) -> None
@@ -7609,7 +7743,7 @@ ForbiddenError('Можно удалить только свой коммента
 
 ## ProjectCredentialService.__init__
 
-[backend/app/services.py:4359](../../../../backend/app/services.py#L4359)
+[backend/app/services.py:4451](../../../../backend/app/services.py#L4451)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -7632,7 +7766,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## ProjectCredentialService._ensure_project
 
-[backend/app/services.py:4363](../../../../backend/app/services.py#L4363)
+[backend/app/services.py:4455](../../../../backend/app/services.py#L4455)
 
 ```python
 async def _ensure_project(self, project_id: int) -> Project
@@ -7655,7 +7789,7 @@ async def _ensure_project(self, project_id: int) -> Project
 
 ## ProjectCredentialService._get_credential
 
-[backend/app/services.py:4367](../../../../backend/app/services.py#L4367)
+[backend/app/services.py:4459](../../../../backend/app/services.py#L4459)
 
 ```python
 async def _get_credential(self, project_id: int, credential_id: int) -> ProjectCredential
@@ -7691,7 +7825,7 @@ NotFoundError('Учётные данные не найдены')
 
 ## ProjectCredentialService._read_password
 
-[backend/app/services.py:4378](../../../../backend/app/services.py#L4378)
+[backend/app/services.py:4470](../../../../backend/app/services.py#L4470)
 
 ```python
 def _read_password(credential: ProjectCredential) -> str | None
@@ -7716,7 +7850,7 @@ def _read_password(credential: ProjectCredential) -> str | None
 
 ## ProjectCredentialService._serialize
 
-[backend/app/services.py:4388](../../../../backend/app/services.py#L4388)
+[backend/app/services.py:4480](../../../../backend/app/services.py#L4480)
 
 ```python
 def _serialize(credential: ProjectCredential) -> dict
@@ -7739,7 +7873,7 @@ def _serialize(credential: ProjectCredential) -> dict
 
 ## ProjectCredentialService.list_credentials
 
-[backend/app/services.py:4404](../../../../backend/app/services.py#L4404)
+[backend/app/services.py:4496](../../../../backend/app/services.py#L4496)
 
 ```python
 async def list_credentials(self, project_id: int) -> list[dict]
@@ -7772,7 +7906,7 @@ async def list_credentials(self, project_id: int) -> list[dict]
 
 ## ProjectCredentialService.get_credential
 
-[backend/app/services.py:4413](../../../../backend/app/services.py#L4413)
+[backend/app/services.py:4505](../../../../backend/app/services.py#L4505)
 
 ```python
 async def get_credential(self, project_id: int, credential_id: int) -> dict
@@ -7797,7 +7931,7 @@ async def get_credential(self, project_id: int, credential_id: int) -> dict
 
 ## ProjectCredentialService.create_credential
 
-[backend/app/services.py:4417](../../../../backend/app/services.py#L4417)
+[backend/app/services.py:4509](../../../../backend/app/services.py#L4509)
 
 ```python
 async def create_credential(self, project_id: int, payload: dict, actor_id: int) -> dict
@@ -7833,7 +7967,7 @@ async def create_credential(self, project_id: int, payload: dict, actor_id: int)
 
 ## ProjectCredentialService.update_credential
 
-[backend/app/services.py:4440](../../../../backend/app/services.py#L4440)
+[backend/app/services.py:4532](../../../../backend/app/services.py#L4532)
 
 ```python
 async def update_credential(self, project_id: int, credential_id: int, payload: dict, actor_id: int) -> dict
@@ -7868,7 +8002,7 @@ async def update_credential(self, project_id: int, credential_id: int, payload: 
 
 ## ProjectCredentialService.delete_credential
 
-[backend/app/services.py:4461](../../../../backend/app/services.py#L4461)
+[backend/app/services.py:4553](../../../../backend/app/services.py#L4553)
 
 ```python
 async def delete_credential(self, project_id: int, credential_id: int, actor_id: int) -> None
@@ -7899,7 +8033,7 @@ async def delete_credential(self, project_id: int, credential_id: int, actor_id:
 
 ## NotificationService.__init__
 
-[backend/app/services.py:4479](../../../../backend/app/services.py#L4479)
+[backend/app/services.py:4571](../../../../backend/app/services.py#L4571)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -7915,7 +8049,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## NotificationService._contexts
 
-[backend/app/services.py:4482](../../../../backend/app/services.py#L4482)
+[backend/app/services.py:4574](../../../../backend/app/services.py#L4574)
 
 ```python
 async def _contexts(self, notifications: list[Notification]) -> dict[int, NotificationContext]
@@ -7974,7 +8108,7 @@ async def _contexts(self, notifications: list[Notification]) -> dict[int, Notifi
 
 ## NotificationService.list
 
-[backend/app/services.py:4559](../../../../backend/app/services.py#L4559)
+[backend/app/services.py:4651](../../../../backend/app/services.py#L4651)
 
 ```python
 async def list(self, user_id: int, page: int, size: int, is_read: bool | None) -> tuple[list[NotificationOut], int]
@@ -8020,7 +8154,7 @@ async def list(self, user_id: int, page: int, size: int, is_read: bool | None) -
 
 ## NotificationService.unread_count
 
-[backend/app/services.py:4585](../../../../backend/app/services.py#L4585)
+[backend/app/services.py:4677](../../../../backend/app/services.py#L4677)
 
 ```python
 async def unread_count(self, user_id: int) -> int
@@ -8052,7 +8186,7 @@ async def unread_count(self, user_id: int) -> int
 
 ## NotificationService.mark_read
 
-[backend/app/services.py:4590](../../../../backend/app/services.py#L4590)
+[backend/app/services.py:4682](../../../../backend/app/services.py#L4682)
 
 ```python
 async def mark_read(self, notification_id: int, user_id: int) -> Notification
@@ -8091,7 +8225,7 @@ NotFoundError('Уведомление не найдено')
 
 ## NotificationService.mark_all_read
 
-[backend/app/services.py:4601](../../../../backend/app/services.py#L4601)
+[backend/app/services.py:4693](../../../../backend/app/services.py#L4693)
 
 ```python
 async def mark_all_read(self, user_id: int) -> None
@@ -8121,7 +8255,7 @@ async def mark_all_read(self, user_id: int) -> None
 
 ## ImportService.__init__
 
-[backend/app/services.py:4609](../../../../backend/app/services.py#L4609)
+[backend/app/services.py:4701](../../../../backend/app/services.py#L4701)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -8137,7 +8271,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## ImportService._find_matching_host
 
-[backend/app/services.py:4612](../../../../backend/app/services.py#L4612)
+[backend/app/services.py:4704](../../../../backend/app/services.py#L4704)
 
 ```python
 async def _find_matching_host(self, project_id: int, host_data) -> Host | None
@@ -8178,7 +8312,7 @@ ValidationError(f"Найдено несколько host для ip/hostname ({ho
 
 ## ImportService._merge_host_fields
 
-[backend/app/services.py:4641](../../../../backend/app/services.py#L4641)
+[backend/app/services.py:4733](../../../../backend/app/services.py#L4733)
 
 ```python
 def _merge_host_fields(host: Host, host_data) -> None
@@ -8195,7 +8329,7 @@ def _merge_host_fields(host: Host, host_data) -> None
 
 ## ImportService._merge_service_fields
 
-[backend/app/services.py:4652](../../../../backend/app/services.py#L4652)
+[backend/app/services.py:4744](../../../../backend/app/services.py#L4744)
 
 ```python
 def _merge_service_fields(service: Service, service_data) -> None
@@ -8212,7 +8346,7 @@ def _merge_service_fields(service: Service, service_data) -> None
 
 ## ImportService._decode_text_payload
 
-[backend/app/services.py:4660](../../../../backend/app/services.py#L4660)
+[backend/app/services.py:4752](../../../../backend/app/services.py#L4752)
 
 ```python
 def _decode_text_payload(payload: bytes) -> str
@@ -8242,7 +8376,7 @@ ValidationError('Файл должен быть в кодировке UTF-8')
 
 ## ImportService._validate_openapi_payload
 
-[backend/app/services.py:4667](../../../../backend/app/services.py#L4667)
+[backend/app/services.py:4759](../../../../backend/app/services.py#L4759)
 
 ```python
 def _validate_openapi_payload(payload: bytes) -> None
@@ -8273,7 +8407,7 @@ ValidationError('Swagger/OpenAPI файл пуст')
 
 ## ImportService._parse_relaxed_openapi_scalar
 
-[backend/app/services.py:4674](../../../../backend/app/services.py#L4674)
+[backend/app/services.py:4766](../../../../backend/app/services.py#L4766)
 
 ```python
 def _parse_relaxed_openapi_scalar(raw_value: str) -> object
@@ -8301,7 +8435,7 @@ def _parse_relaxed_openapi_scalar(raw_value: str) -> object
 
 ## ImportService._parse_relaxed_openapi_object
 
-[backend/app/services.py:4691](../../../../backend/app/services.py#L4691)
+[backend/app/services.py:4783](../../../../backend/app/services.py#L4783)
 
 ```python
 def _parse_relaxed_openapi_object(cls, lines: list[str], index: int) -> tuple[dict, int]
@@ -8335,7 +8469,7 @@ def _parse_relaxed_openapi_object(cls, lines: list[str], index: int) -> tuple[di
 
 ## ImportService._parse_relaxed_openapi_array
 
-[backend/app/services.py:4724](../../../../backend/app/services.py#L4724)
+[backend/app/services.py:4816](../../../../backend/app/services.py#L4816)
 
 ```python
 def _parse_relaxed_openapi_array(cls, lines: list[str], index: int) -> tuple[list[object], int]
@@ -8366,7 +8500,7 @@ def _parse_relaxed_openapi_array(cls, lines: list[str], index: int) -> tuple[lis
 
 ## ImportService._normalize_relaxed_openapi_mime
 
-[backend/app/services.py:4747](../../../../backend/app/services.py#L4747)
+[backend/app/services.py:4839](../../../../backend/app/services.py#L4839)
 
 ```python
 def _normalize_relaxed_openapi_mime(value: str) -> str
@@ -8391,7 +8525,7 @@ def _normalize_relaxed_openapi_mime(value: str) -> str
 
 ## ImportService._normalize_relaxed_openapi_ref
 
-[backend/app/services.py:4757](../../../../backend/app/services.py#L4757)
+[backend/app/services.py:4849](../../../../backend/app/services.py#L4849)
 
 ```python
 def _normalize_relaxed_openapi_ref(value: str) -> str
@@ -8417,7 +8551,7 @@ def _normalize_relaxed_openapi_ref(value: str) -> str
 
 ## ImportService._normalize_relaxed_openapi_path_key
 
-[backend/app/services.py:4768](../../../../backend/app/services.py#L4768)
+[backend/app/services.py:4860](../../../../backend/app/services.py#L4860)
 
 ```python
 def _normalize_relaxed_openapi_path_key(cls, raw_path: str, path_item: object) -> str
@@ -8455,7 +8589,7 @@ def _normalize_relaxed_openapi_path_key(cls, raw_path: str, path_item: object) -
 
 ## ImportService._normalize_relaxed_openapi_document
 
-[backend/app/services.py:4796](../../../../backend/app/services.py#L4796)
+[backend/app/services.py:4888](../../../../backend/app/services.py#L4888)
 
 ```python
 def _normalize_relaxed_openapi_document(cls, value: object, key: str | None=None) -> object
@@ -8488,7 +8622,7 @@ def _normalize_relaxed_openapi_document(cls, value: object, key: str | None=None
 
 ## ImportService._load_relaxed_openapi_document
 
-[backend/app/services.py:4820](../../../../backend/app/services.py#L4820)
+[backend/app/services.py:4912](../../../../backend/app/services.py#L4912)
 
 ```python
 def _load_relaxed_openapi_document(cls, raw_text: str) -> dict
@@ -8525,7 +8659,7 @@ ValidationError('Swagger/OpenAPI файл должен быть валидным
 
 ## ImportService._load_json_or_yaml_document
 
-[backend/app/services.py:4837](../../../../backend/app/services.py#L4837)
+[backend/app/services.py:4929](../../../../backend/app/services.py#L4929)
 
 ```python
 def _load_json_or_yaml_document(cls, raw_text: str) -> dict
@@ -8567,7 +8701,7 @@ ValidationError(str(exc))
 
 ## ImportService._resolve_json_pointer
 
-[backend/app/services.py:4863](../../../../backend/app/services.py#L4863)
+[backend/app/services.py:4955](../../../../backend/app/services.py#L4955)
 
 ```python
 def _resolve_json_pointer(document: dict, ref: str) -> object
@@ -8603,7 +8737,7 @@ ValidationError(f'Swagger/OpenAPI содержит битую ссылку $ref:
 
 ## ImportService._resolve_openapi_ref
 
-[backend/app/services.py:4875](../../../../backend/app/services.py#L4875)
+[backend/app/services.py:4967](../../../../backend/app/services.py#L4967)
 
 ```python
 def _resolve_openapi_ref(cls, document: dict, value: object, depth: int=0) -> object
@@ -8642,7 +8776,7 @@ ValidationError('Некорректный $ref в Swagger/OpenAPI докумен
 
 ## ImportService._normalize_openapi_path
 
-[backend/app/services.py:4891](../../../../backend/app/services.py#L4891)
+[backend/app/services.py:4983](../../../../backend/app/services.py#L4983)
 
 ```python
 def _normalize_openapi_path(path_value: str, prefix: str) -> str
@@ -8668,7 +8802,7 @@ def _normalize_openapi_path(path_value: str, prefix: str) -> str
 
 ## ImportService._extract_openapi_host
 
-[backend/app/services.py:4896](../../../../backend/app/services.py#L4896)
+[backend/app/services.py:4988](../../../../backend/app/services.py#L4988)
 
 ```python
 def _extract_openapi_host(document: dict) -> str | None
@@ -8699,7 +8833,7 @@ def _extract_openapi_host(document: dict) -> str | None
 
 ## ImportService._extract_openapi_path_prefix
 
-[backend/app/services.py:4915](../../../../backend/app/services.py#L4915)
+[backend/app/services.py:5007](../../../../backend/app/services.py#L5007)
 
 ```python
 def _extract_openapi_path_prefix(document: dict) -> str
@@ -8728,7 +8862,7 @@ def _extract_openapi_path_prefix(document: dict) -> str
 
 ## ImportService._serialize_openapi_example
 
-[backend/app/services.py:4934](../../../../backend/app/services.py#L4934)
+[backend/app/services.py:5026](../../../../backend/app/services.py#L5026)
 
 ```python
 def _serialize_openapi_example(value: object) -> str | None
@@ -8754,7 +8888,7 @@ def _serialize_openapi_example(value: object) -> str | None
 
 ## ImportService._build_openapi_example_from_schema
 
-[backend/app/services.py:4947](../../../../backend/app/services.py#L4947)
+[backend/app/services.py:5039](../../../../backend/app/services.py#L5039)
 
 ```python
 def _build_openapi_example_from_schema(cls, document: dict, schema: object, depth: int=0) -> object
@@ -8786,7 +8920,7 @@ def _build_openapi_example_from_schema(cls, document: dict, schema: object, dept
 
 ## ImportService._extract_openapi_query_params
 
-[backend/app/services.py:4990](../../../../backend/app/services.py#L4990)
+[backend/app/services.py:5082](../../../../backend/app/services.py#L5082)
 
 ```python
 def _extract_openapi_query_params(cls, document: dict, path_item: dict, operation: dict) -> list[dict]
@@ -8825,7 +8959,7 @@ def _extract_openapi_query_params(cls, document: dict, path_item: dict, operatio
 
 ## ImportService._collect_openapi_form_params
 
-[backend/app/services.py:5027](../../../../backend/app/services.py#L5027)
+[backend/app/services.py:5119](../../../../backend/app/services.py#L5119)
 
 ```python
 def _collect_openapi_form_params(cls, document: dict, path_item: dict, operation: dict) -> list[dict]
@@ -8857,7 +8991,7 @@ def _collect_openapi_form_params(cls, document: dict, path_item: dict, operation
 
 ## ImportService._extract_openapi_request_details
 
-[backend/app/services.py:5045](../../../../backend/app/services.py#L5045)
+[backend/app/services.py:5137](../../../../backend/app/services.py#L5137)
 
 ```python
 def _extract_openapi_request_details(cls, document: dict, path_item: dict, operation: dict) -> tuple[str | None, str | None]
@@ -8904,7 +9038,7 @@ def _extract_openapi_request_details(cls, document: dict, path_item: dict, opera
 
 ## ImportService.import_openapi
 
-[backend/app/services.py:5108](../../../../backend/app/services.py#L5108)
+[backend/app/services.py:5200](../../../../backend/app/services.py#L5200)
 
 ```python
 async def import_openapi(self, project_id: int, host_id: int, payload: bytes, actor_id: int) -> OpenApiImportResult
@@ -8985,7 +9119,7 @@ ValidationError('В Swagger/OpenAPI документе отсутствует о
 
 ## ImportService.export_openapi
 
-[backend/app/services.py:5227](../../../../backend/app/services.py#L5227)
+[backend/app/services.py:5319](../../../../backend/app/services.py#L5319)
 
 ```python
 async def export_openapi(self, project_id: int, host_id: int) -> dict
@@ -9045,7 +9179,7 @@ NotFoundError('Хост не найден')
 
 ## ImportService.import_json
 
-[backend/app/services.py:5315](../../../../backend/app/services.py#L5315)
+[backend/app/services.py:5407](../../../../backend/app/services.py#L5407)
 
 ```python
 async def import_json(self, project_id: int, payload: bytes, actor_id: int) -> ImportResult
@@ -9119,7 +9253,7 @@ ValidationError(f'JSON импорта не соответствует схеме
 
 ## ReportService.__init__
 
-[backend/app/services.py:5467](../../../../backend/app/services.py#L5467)
+[backend/app/services.py:5559](../../../../backend/app/services.py#L5559)
 
 ```python
 def __init__(self, db: AsyncSession) -> None
@@ -9142,7 +9276,7 @@ def __init__(self, db: AsyncSession) -> None
 
 ## ReportService._collect_project_data
 
-[backend/app/services.py:5471](../../../../backend/app/services.py#L5471)
+[backend/app/services.py:5563](../../../../backend/app/services.py#L5563)
 
 ```python
 async def _collect_project_data(self, project_id: int) -> dict
@@ -9207,7 +9341,7 @@ ServiceUnavailableError('Не удалось расшифровать сохра
 
 ## ReportService._build_report_indexes
 
-[backend/app/services.py:5532](../../../../backend/app/services.py#L5532)
+[backend/app/services.py:5624](../../../../backend/app/services.py#L5624)
 
 ```python
 def _build_report_indexes(data: dict) -> dict
@@ -9237,7 +9371,7 @@ def _build_report_indexes(data: dict) -> dict
 
 ## ReportService._resolve_step_files
 
-[backend/app/services.py:5564](../../../../backend/app/services.py#L5564)
+[backend/app/services.py:5656](../../../../backend/app/services.py#L5656)
 
 ```python
 def _resolve_step_files(step: dict, files_by_id: dict[int, File]) -> list[File]
@@ -9264,7 +9398,7 @@ def _resolve_step_files(step: dict, files_by_id: dict[int, File]) -> list[File]
 
 ## ReportService._is_image_file
 
-[backend/app/services.py:5577](../../../../backend/app/services.py#L5577)
+[backend/app/services.py:5669](../../../../backend/app/services.py#L5669)
 
 ```python
 def _is_image_file(file_meta: File) -> bool
@@ -9287,7 +9421,7 @@ def _is_image_file(file_meta: File) -> bool
 
 ## ReportService._normalize_report_image_bytes
 
-[backend/app/services.py:5581](../../../../backend/app/services.py#L5581)
+[backend/app/services.py:5673](../../../../backend/app/services.py#L5673)
 
 ```python
 def _normalize_report_image_bytes(image_bytes: bytes) -> bytes | None
@@ -9317,7 +9451,7 @@ def _normalize_report_image_bytes(image_bytes: bytes) -> bytes | None
 
 ## ReportService._download_report_images
 
-[backend/app/services.py:5597](../../../../backend/app/services.py#L5597)
+[backend/app/services.py:5689](../../../../backend/app/services.py#L5689)
 
 ```python
 async def _download_report_images(self, files: list[File]) -> dict[int, bytes]
@@ -9341,7 +9475,7 @@ async def _download_report_images(self, files: list[File]) -> dict[int, bytes]
 
 ## ReportService.generate
 
-[backend/app/services.py:5611](../../../../backend/app/services.py#L5611)
+[backend/app/services.py:5703](../../../../backend/app/services.py#L5703)
 
 ```python
 async def generate(self, project_id: int, kind: Literal['szi', 'pp']) -> bytes

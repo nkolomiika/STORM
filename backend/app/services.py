@@ -27,7 +27,7 @@ from cvss import CVSS4
 from fastapi import BackgroundTasks, HTTPException, UploadFile
 from pydantic import EmailStr, TypeAdapter, ValidationError as PydanticValidationError
 from PIL import Image as PillowImage, ImageOps, UnidentifiedImageError
-from sqlalchemy import Select, and_, delete, func, or_, select, text, update
+from sqlalchemy import Select, and_, delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import load_only, selectinload
@@ -35,6 +35,7 @@ from sqlalchemy.orm.attributes import set_committed_value
 
 from app import notification_events
 from app.config import get_settings
+from app.asset_identity import lock_asset_addresses
 from app.tracker_spaces import normalize_project_ticket
 from app.tracker_metadata import normalize_project_versions, normalize_project_components
 from app.enums import (
@@ -1541,7 +1542,7 @@ class ProjectService:
             query = query.join(ProjectMember, ProjectMember.project_id == Project.id).where(ProjectMember.user_id == current_user.id)
         count_query = select(func.count()).select_from(query.subquery())
         total = await self.db.scalar(count_query) or 0
-        items = (await self.db.scalars(query.order_by(Project.created_at.desc()).offset((page - 1) * size).limit(size))).all()
+        items = (await self.db.scalars(query.order_by(Project.created_at.desc(), Project.id.desc()).offset((page - 1) * size).limit(size))).all()
         return list(items), total
 
     async def get_project(self, project_id: int) -> Project:
@@ -1611,7 +1612,7 @@ class ProjectService:
         for key, value in payload.items():
             if value is not None:
                 setattr(project, key, value)
-            elif key == "timeline_frozen_at" or key.startswith("appsec_"):
+            elif key in {"start_date", "end_date", "timeline_frozen_at"} or key.startswith("appsec_"):
                 setattr(project, key, None)
         await self.db.flush()
         await self.db.refresh(project)
@@ -2423,32 +2424,57 @@ class AssetService:
         items = (await self.db.scalars(items_query)).all()
         return list(items), total
 
+    async def _find_host_identity(self, project_id: int, name: str, *, is_ip: bool, exclude_id: int | None = None) -> int | None:
+        """Сериализует запись адреса и ищет соответствующий объект внутри проекта."""
+        await lock_asset_addresses(self.db, project_id, [name])
+        match = (and_(Host.hostname.is_(None), Host.ip_address == name) if is_ip
+                 else func.lower(func.rtrim(Host.hostname, ".")) == name)
+        query = select(Host.id).where(Host.project_id == project_id, match)
+        if exclude_id is not None:
+            query = query.where(Host.id != exclude_id)
+        if is_ip:
+            query = query.order_by(Host.origin.desc())  # Приоритет записи IP перед служебным хостом прежних версий.
+        return await self.db.scalar(query.order_by(Host.id).limit(1))
+
     async def create_host(self, project_id: int, payload: dict, actor_id: int, *, background_tasks: BackgroundTasks | None = None) -> Host:
-        """Создаёт хост и, при probe=true, атомарно сохраняет задачу защищённой пробивки."""
+        """Сохраняет домен или отдельную запись IP и при запросе ставит задачу соответствующего типа."""
+        from app.farm.hosts import HostFarmService
+        from app.farm.ips import IpFarmService
         probe = payload.pop("probe", False)
-        job = None
-        if probe:
-            from app.farm.hosts import HostFarmService
-            raw = payload.get("hostname") or payload.get("ip_address") or ""
-            targets, invalid = HostFarmService.parse_targets(raw)
-            if len(targets) != 1 or invalid:
-                raise ValidationError("Укажите корректное имя хоста или IP-адрес")
-            target = next(iter(targets.values()))
+        raw = payload.get("hostname") or payload.get("ip_address") or ""
+        targets, invalid = HostFarmService.parse_targets(raw)
+        if len(targets) != 1 or invalid:
+            raise ValidationError("Укажите корректное имя хоста или IP-адрес")
+        target = next(iter(targets.values()))
+        if not payload.get("hostname") and not target.is_ip:
+            raise ValidationError("Укажите корректный IPv4 или IPv6 адрес")
+        if target.is_ip:
+            payload["ip_address"] = normalize_ip_literal(target.hostname)
+            payload["hostname"] = None
+            payload["origin"] = "ip"
+            payload["ip_addresses"] = [payload["ip_address"] if address == raw else address
+                                       for address in payload.get("ip_addresses", [])]
+        else:
+            payload["hostname"] = target.hostname
+        key = payload["ip_address"] if target.is_ip else target.hostname
+        existing = await self._find_host_identity(project_id, key, is_ip=target.is_ip)
+        if existing is not None:
+            if not probe:
+                raise ConflictError("Хост или IP-адрес уже есть в проекте")
+            host = await self._get_host(project_id, existing)
             if target.is_ip:
-                payload["ip_address"] = target.hostname
-                payload["hostname"] = None
-            else:
-                payload["hostname"] = target.hostname
-            # Повторные/параллельные импорты не создают дубли и не пробивают старый хост.
-            if self.db.bind.dialect.name == "postgresql":
-                await self.db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:target, 0))"),
-                    {"target": f"storm-host:{project_id}:{target.hostname}"})
-            match = Host.ip_address == target.hostname if target.is_ip else func.lower(Host.hostname) == target.hostname
-            existing = await self.db.scalar(select(Host.id).where(Host.project_id == project_id, match).order_by(Host.id).limit(1))
-            if existing is not None:
-                return await self._get_host(project_id, existing)
-            if not settings.recon_worker_enabled and background_tasks is None:
-                raise ValidationError("Не удалось запустить проверку хоста. Попробуйте ещё раз.")
+                host.origin = "ip"
+                if not any(entry.ip_address == key for entry in host.ip_addresses):
+                    entry = HostIpAddress(ip_address=key, is_primary=True)
+                    set_committed_value(entry, "ports", [])
+                    host.ip_addresses.append(entry)
+                await self.db.execute(delete(ProjectHiddenIp).where(ProjectHiddenIp.project_id == project_id,
+                                                                    ProjectHiddenIp.ip_address == key))
+                await self.db.commit()
+            return host
+        if probe and not settings.recon_worker_enabled and background_tasks is None:
+            raise ValidationError("Не удалось запустить проверку хоста. Попробуйте ещё раз.")
+        job = None
         ip_entries = self._normalize_host_ip_entries(payload.pop("ip_address", None), payload.pop("ip_addresses", None))
         host = Host(project_id=project_id, ip_address=ip_entries[0]["ip_address"] if ip_entries else None, **payload)
         self.db.add(host)
@@ -2460,7 +2486,10 @@ class AssetService:
         await self._replace_host_ip_addresses(host, ip_entries)
         await self.db.flush()
         if probe:
-            job = await HostFarmService(self.db).create_job(project_id, raw, actor_id, probe_existing=True, commit=False)
+            if target.is_ip:
+                job = await IpFarmService(self.db).create_job(project_id, raw, actor_id, force=True, commit=False)
+            else:
+                job = await HostFarmService(self.db).create_job(project_id, raw, actor_id, probe_existing=True, commit=False)
         events = await notification_events.queue_mentions(self.db, project_id, host.notes or "", actor_id, {"host_id": host.id, "hostname": host.hostname})
         await self.audit.log("CREATE", user_id=actor_id, entity_type="host", entity_id=host.id)
         if job is not None:
@@ -2543,6 +2572,16 @@ class AssetService:
 
     async def update_host(self, project_id: int, host_id: int, payload: dict, actor_id: int) -> Host:
         host = await self._get_host(project_id, host_id)
+        if payload.get("hostname") is not None:
+            from app.farm.core import parse_token
+            name = payload["hostname"].strip().lower().rstrip(".")
+            parsed = parse_token(name)
+            if not parsed or parsed[1] or parsed[0] != name or host.origin == "ip":
+                raise ValidationError("Укажите доменное имя хоста")
+            duplicate = await self._find_host_identity(project_id, name, is_ip=False, exclude_id=host_id)
+            if duplicate is not None:
+                raise ConflictError("Хост или IP-адрес уже есть в проекте")
+            payload["hostname"] = name
         previous_notes = getattr(host, "notes", None) or ""
         has_ip_payload = "ip_addresses" in payload or "ip_address" in payload
         raw_ip_entries = payload.pop("ip_addresses", None)
@@ -3020,6 +3059,59 @@ class AssetService:
             {"event": "deleted", "entity": "js", "project_id": str(project_id), "data": {}},
         )
         return deleted
+
+    async def set_endpoint_group_host(self, project_id: int, source: int, hostname: str, actor_id: int) -> int:
+        """Переименовывает домен или переносит эндпоинты на другой адрес, сохраняя их ID и обсуждения."""
+        from app.farm.core import parse_token
+        name = hostname.strip().lower().rstrip(".")
+        parsed = parse_token(name)
+        if not parsed or parsed[2] is not None or any(c in name for c in "/@?#"):
+            raise ValidationError("Укажите корректное имя хоста или IP-адрес")
+        name, is_ip = parsed[:2]
+        destination = await self._find_host_identity(project_id, name, is_ip=is_ip)
+        ids = {source} if destination is None else {source, destination}
+        locked = await self.db.scalars(select(Host).where(Host.project_id == project_id, Host.id.in_(ids))
+                                       .order_by(Host.id).with_for_update())
+        hosts = {host.id: host for host in locked}
+        if hosts.keys() != ids:
+            raise NotFoundError("Хост не найден")
+        if source == destination:
+            return source
+        if not await self.db.scalar(select(Endpoint.id).where(Endpoint.host_id == source).limit(1)):
+            if destination is not None:
+                return destination
+            raise NotFoundError("Группа эндпоинтов не найдена")
+        if destination is None and hosts[source].hostname and not is_ip:
+            await self.update_host(project_id, source, {"hostname": name}, actor_id)
+            return source
+        if destination is None:
+            host = Host(project_id=project_id, hostname=None if is_ip else name, ip_address=name if is_ip else None,
+                        origin="ip" if is_ip else "host")
+            self.db.add(host)
+            await self.db.flush()
+            if is_ip:
+                self.db.add(HostIpAddress(host_id=host.id, ip_address=name, is_primary=True))
+            destination = host.id
+            ids.add(destination)
+        rows = await self.db.execute(select(Endpoint.host_id, Endpoint.method, Endpoint.path)
+                                     .where(Endpoint.host_id.in_(ids)).order_by(Endpoint.id).with_for_update())
+        routes = {source: set(), destination: set()}
+        for host_id, method, path in rows:
+            routes[host_id].add((method, path))
+        if routes[source] & routes[destination]:
+            raise ConflictError("На выбранном хосте уже есть эндпоинт с таким же методом и путём")
+        result = await self.db.execute(update(Endpoint).where(Endpoint.host_id == source).values(host_id=destination))
+        mentions = await self.db.scalars(select(Notification).where(
+            Notification.project_id == project_id, Notification.context_data["host_id"].as_integer() == source,
+            Notification.context_data["endpoint_id"].as_integer().is_not(None),
+        ).with_for_update())
+        for mention in mentions:
+            mention.context_data = {**mention.context_data, "host_id": destination, "hostname": name}
+        await self.audit.log("UPDATE", user_id=actor_id, entity_type="host", entity_id=source,
+                             details={"endpoints_moved": result.rowcount, "destination_host_id": destination})
+        await ws_manager.broadcast(project_id, {"event": "updated", "entity": "host", "project_id": str(project_id),
+                                               "data": {"id": str(destination)}})
+        return destination
 
     async def create_endpoint(self, project_id: int, host_id: int, payload: dict, actor_id: int) -> Endpoint:
         await self._ensure_host(project_id, host_id)

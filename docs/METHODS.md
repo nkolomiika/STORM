@@ -8,6 +8,7 @@
 
 | Модуль | Методов | Документация |
 | --- | --- | --- |
+| `backend/app/asset_identity.py` | 1 | [Методы](reference/backend/app/asset_identity.py.md) |
 | `backend/app/auth_limits.py` | 4 | [Методы](reference/backend/app/auth_limits.py.md) |
 | `backend/app/config.py` | 15 | [Методы](reference/backend/app/config.py.md) |
 | `backend/app/database.py` | 1 | [Методы](reference/backend/app/database.py.md) |
@@ -45,7 +46,7 @@
 | `backend/app/public_errors.py` | 2 | [Методы](reference/backend/app/public_errors.py.md) |
 | `backend/app/reports/word_builder.py` | 130 | [Методы](reference/backend/app/reports/word_builder.py.md) |
 | `backend/app/routers/agent_tokens.py` | 3 | [Методы](reference/backend/app/routers/agent_tokens.py.md) |
-| `backend/app/routers/assets.py` | 27 | [Методы](reference/backend/app/routers/assets.py.md) |
+| `backend/app/routers/assets.py` | 28 | [Методы](reference/backend/app/routers/assets.py.md) |
 | `backend/app/routers/audit_logs.py` | 1 | [Методы](reference/backend/app/routers/audit_logs.py.md) |
 | `backend/app/routers/auth.py` | 25 | [Методы](reference/backend/app/routers/auth.py.md) |
 | `backend/app/routers/comments.py` | 4 | [Методы](reference/backend/app/routers/comments.py.md) |
@@ -70,7 +71,7 @@
 | `backend/app/schemas.py` | 16 | [Методы](reference/backend/app/schemas.py.md) |
 | `backend/app/secret_rotation.py` | 2 | [Методы](reference/backend/app/secret_rotation.py.md) |
 | `backend/app/security.py` | 22 | [Методы](reference/backend/app/security.py.md) |
-| `backend/app/services.py` | 254 | [Методы](reference/backend/app/services.py.md) |
+| `backend/app/services.py` | 256 | [Методы](reference/backend/app/services.py.md) |
 | `backend/app/storage/minio_client.py` | 7 | [Методы](reference/backend/app/storage/minio_client.py.md) |
 | `backend/app/task_tracker.py` | 16 | [Методы](reference/backend/app/task_tracker.py.md) |
 | `backend/app/tracker_metadata.py` | 7 | [Методы](reference/backend/app/tracker_metadata.py.md) |
@@ -80,17 +81,18 @@
 | `backend/app/works.py` | 25 | [Методы](reference/backend/app/works.py.md) |
 | `backend/app/ws_manager.py` | 10 | [Методы](reference/backend/app/ws_manager.py.md) |
 | `frontend/src/StormRoot.tsx` | 1 | [Методы](reference/frontend/src/StormRoot.tsx.md) |
-| `frontend/src/api.ts` | 105 | [Методы](reference/frontend/src/api.ts.md) |
+| `frontend/src/api.ts` | 106 | [Методы](reference/frontend/src/api.ts.md) |
 | `frontend/src/cvss.ts` | 3 | [Методы](reference/frontend/src/cvss.ts.md) |
 | `frontend/src/errorMessages.ts` | 2 | [Методы](reference/frontend/src/errorMessages.ts.md) |
 | `frontend/src/markdownUrlTransform.ts` | 2 | [Методы](reference/frontend/src/markdownUrlTransform.ts.md) |
 | `frontend/src/store.ts` | 8 | [Методы](reference/frontend/src/store.ts.md) |
 | `frontend/src/storm/EndpointDiscussion.tsx` | 3 | [Методы](reference/frontend/src/storm/EndpointDiscussion.tsx.md) |
+| `frontend/src/storm/HostPicker.tsx` | 2 | [Методы](reference/frontend/src/storm/HostPicker.tsx.md) |
 | `frontend/src/storm/ImageCaret.ts` | 4 | [Методы](reference/frontend/src/storm/ImageCaret.ts.md) |
 | `frontend/src/storm/PasswordInput.tsx` | 1 | [Методы](reference/frontend/src/storm/PasswordInput.tsx.md) |
 | `frontend/src/storm/ResizableImage.ts` | 21 | [Методы](reference/frontend/src/storm/ResizableImage.ts.md) |
 | `frontend/src/storm/StormActivate.tsx` | 2 | [Методы](reference/frontend/src/storm/StormActivate.tsx.md) |
-| `frontend/src/storm/StormApp.tsx` | 326 | [Методы](reference/frontend/src/storm/StormApp.tsx.md) |
+| `frontend/src/storm/StormApp.tsx` | 323 | [Методы](reference/frontend/src/storm/StormApp.tsx.md) |
 | `frontend/src/storm/StormAppSecFields.tsx` | 7 | [Методы](reference/frontend/src/storm/StormAppSecFields.tsx.md) |
 | `frontend/src/storm/StormDatePicker.tsx` | 9 | [Методы](reference/frontend/src/storm/StormDatePicker.tsx.md) |
 | `frontend/src/storm/StormDocs.tsx` | 9 | [Методы](reference/frontend/src/storm/StormDocs.tsx.md) |
@@ -101,9 +103,10 @@
 | `frontend/src/storm/StormResetPassword.tsx` | 2 | [Методы](reference/frontend/src/storm/StormResetPassword.tsx.md) |
 | `frontend/src/storm/StormSelect.tsx` | 3 | [Методы](reference/frontend/src/storm/StormSelect.tsx.md) |
 | `frontend/src/storm/StormToaster.tsx` | 1 | [Методы](reference/frontend/src/storm/StormToaster.tsx.md) |
-| `frontend/src/storm/SwaggerEndpointImport.tsx` | 5 | [Методы](reference/frontend/src/storm/SwaggerEndpointImport.tsx.md) |
+| `frontend/src/storm/SwaggerEndpointImport.tsx` | 6 | [Методы](reference/frontend/src/storm/SwaggerEndpointImport.tsx.md) |
 | `frontend/src/storm/Tip.tsx` | 3 | [Методы](reference/frontend/src/storm/Tip.tsx.md) |
 | `frontend/src/storm/UserAvatar.tsx` | 1 | [Методы](reference/frontend/src/storm/UserAvatar.tsx.md) |
+| `frontend/src/storm/assetAddress.ts` | 4 | [Методы](reference/frontend/src/storm/assetAddress.ts.md) |
 | `frontend/src/storm/docs/index.ts` | 1 | [Методы](reference/frontend/src/storm/docs/index.ts.md) |
 | `frontend/src/storm/hostIndex.ts` | 1 | [Методы](reference/frontend/src/storm/hostIndex.ts.md) |
 | `frontend/src/storm/i18n.ts` | 6 | [Методы](reference/frontend/src/storm/i18n.ts.md) |
@@ -115,4 +118,4 @@
 | `frontend/src/storm/theme.ts` | 5 | [Методы](reference/frontend/src/storm/theme.ts.md) |
 | `frontend/src/storm/useReconJobPolling.ts` | 1 | [Методы](reference/frontend/src/storm/useReconJobPolling.ts.md) |
 
-Всего: backend **934**, frontend **563**, модулей **106**.
+Всего: backend **938**, frontend **568**, модулей **109**.

@@ -6,7 +6,7 @@
 
 ## IpFarmService.parse_ip_targets
 
-[backend/app/farm/ips.py:46](../../../../../backend/app/farm/ips.py#L46)
+[backend/app/farm/ips.py:47](../../../../../backend/app/farm/ips.py#L47)
 
 ```python
 def parse_ip_targets(raw: str) -> tuple[dict[str, ParsedTarget], list[str]]
@@ -31,7 +31,7 @@ def parse_ip_targets(raw: str) -> tuple[dict[str, ParsedTarget], list[str]]
 
 ## IpFarmService._existing_target_keys
 
-[backend/app/farm/ips.py:59](../../../../../backend/app/farm/ips.py#L59)
+[backend/app/farm/ips.py:60](../../../../../backend/app/farm/ips.py#L60)
 
 ```python
 async def _existing_target_keys(self, project_id: int, targets: dict[str, ParsedTarget]) -> set[str]
@@ -54,13 +54,13 @@ IP держит свои замеры на своих origin='ip' строках
 <details>
 <summary>Прямые вызовы в теле</summary>
 
-- `HostIpAddress.ip_address.in_`
+- `Host.hostname.is_`
+- `Host.ip_address.in_`
 - `and_`
 - `list`
 - `rows.all`
 - `select`
-- `select(HostIpAddress.ip_address).join`
-- `select(HostIpAddress.ip_address).join(Host, Host.id == HostIpAddress.host_id).where`
+- `select(Host.ip_address).where`
 - `self.db.scalars`
 - `set`
 - `targets.keys`
@@ -140,12 +140,14 @@ IP держит свои результаты на СВОИХ origin='ip' хос
 <summary>Прямые вызовы в теле</summary>
 
 - `Host`
+- `Host.hostname.is_`
+- `Host.origin.desc`
 - `and_`
+- `lock_asset_addresses`
 - `select`
 - `select(Host).options`
-- `select(Host).options(selectinload(Host.ip_addresses)).join`
-- `select(Host).options(selectinload(Host.ip_addresses)).join(HostIpAddress, HostIpAddress.host_id == Host.id).where`
-- `select(Host).options(selectinload(Host.ip_addresses)).join(HostIpAddress, HostIpAddress.host_id == Host.id).where(and_(Host.project_id == project_id, Host.origin == 'ip', HostIpAddress.ip_address == ip)).order_by`
+- `select(Host).options(selectinload(Host.ip_addresses)).where`
+- `select(Host).options(selectinload(Host.ip_addresses)).where(and_(Host.project_id == project_id, Host.hostname.is_(None), Host.ip_address == ip)).order_by`
 - `selectinload`
 - `self.db.add`
 - `self.db.flush`
@@ -156,7 +158,7 @@ IP держит свои результаты на СВОИХ origin='ip' хос
 
 ## IpFarmService._persist_ips
 
-[backend/app/farm/ips.py:144](../../../../../backend/app/farm/ips.py#L144)
+[backend/app/farm/ips.py:145](../../../../../backend/app/farm/ips.py#L145)
 
 ```python
 async def _persist_ips(self, project_id: int, targets: dict[str, ParsedTarget], resolved: dict[str, ResolvedHost], reverse: dict[str, ReverseResult], probes: list[ProbeResult], actor_id: int, techs_by_port: dict[tuple[str, int], list[Tech]] | None=None) -> IpFarmResult
@@ -217,7 +219,7 @@ RuntimeError('не удалось завести адрес')
 
 ## IpFarmService.probe_and_import
 
-[backend/app/farm/ips.py:236](../../../../../backend/app/farm/ips.py#L236)
+[backend/app/farm/ips.py:237](../../../../../backend/app/farm/ips.py#L237)
 
 ```python
 async def probe_and_import(self, project_id: int, raw: str, actor_id: int, *, transport=None, detector=None, skip_targets: list[str] | None=None, resolve_hosts: bool=True) -> IpFarmResult
@@ -273,7 +275,7 @@ ValidationError(f'Слишком много IP: {len(targets)} (максимум
 
 ## IpFarmService.create_job
 
-[backend/app/farm/ips.py:293](../../../../../backend/app/farm/ips.py#L293)
+[backend/app/farm/ips.py:294](../../../../../backend/app/farm/ips.py#L294)
 
 ```python
 async def create_job(self, project_id: int, raw: str, actor_id: int, *, force: bool=False, commit: bool=True) -> HostFarmJob
@@ -314,6 +316,8 @@ ValidationError(f'Слишком много IP: {len(targets)} (максимум
 - `delete(ProjectHiddenIp).where`
 - `len`
 - `list`
+- `lock_asset_addresses`
+- `self._ensure_skeletons`
 - `self._existing_target_keys`
 - `self.db.add`
 - `self.db.commit`

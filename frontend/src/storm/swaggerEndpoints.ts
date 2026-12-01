@@ -6,7 +6,9 @@ const object = (value: unknown): JsonObject => value !== null && typeof value ==
 export const ENDPOINT_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "TRACE", "QUERY"] as const;
 const methods = new Set<string>(ENDPOINT_METHODS);
 
-export function parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost = "unknown") {
+export class MissingSwaggerHost extends UserInputError {}
+
+export function parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost = "") {
   const files = new Map(documents.map((doc) => [doc.name, doc.value]));
   if (files.size !== documents.length) throw new UserInputError("JSON filenames must be unique");
   const lines = new Set<string>();
@@ -44,8 +46,8 @@ export function parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost
   const add = (method: string, base: string, path: string) => {
     method = method.toUpperCase();
     if (!methods.has(method)) { warnings.add(`Unsupported HTTP method: ${method}`); return; }
-    if (!base || (!/^https?:\/\//i.test(base) && !base.startsWith("//") && !fallback)) {
-      throw new UserInputError("Select a project host for relative URLs");
+    if (!fallback && !/^[a-z][a-z\d+.-]*:/i.test(base) && !base.startsWith("//")) {
+      throw new MissingSwaggerHost("Select a project host for relative URLs");
     }
     let url: URL;
     try { url = new URL(base, fallback || "https://local.invalid/"); }
@@ -71,7 +73,7 @@ export function parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost
           const operation = object(rawOperation);
           const method = operation.method ?? operation.httpMethod;
           if (typeof api.path === "string" && typeof method === "string") {
-            add(method, typeof spec.basePath === "string" ? spec.basePath : fallback, api.path);
+            add(method, typeof spec.basePath === "string" && spec.basePath ? spec.basePath : "/", api.path);
             declarations++;
           }
         }
@@ -82,10 +84,11 @@ export function parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost
     const swagger2 = version.startsWith("2.");
     let rootServers = serverUrls(spec.servers);
     if (swagger2) {
-      const host = typeof spec.host === "string" ? spec.host : "";
+      const host = typeof spec.host === "string" ? spec.host.trim() : "";
       const prefix = typeof spec.basePath === "string" ? spec.basePath : "";
       const schemes = Array.isArray(spec.schemes) && spec.schemes.length ? spec.schemes : ["https"];
-      rootServers = host ? schemes.map((scheme) => `${scheme}://${host}${prefix}`) : [prefix || "/"];
+      const authority = host || (fallback && Array.isArray(spec.schemes) && spec.schemes.length ? new URL(fallback).host : "");
+      rootServers = authority ? schemes.map((scheme) => `${scheme}://${authority}${prefix}`) : [prefix || "/"];
     }
     if (!rootServers.length) rootServers = ["/"];
     for (const [path, rawPath] of Object.entries(object(spec.paths))) {
@@ -106,7 +109,7 @@ export function parseSwaggerDocuments(documents: SwaggerDocument[], fallbackHost
         }
       } catch (error) {
         // Ошибка адреса требует выбора хоста, иначе нельзя корректно заполнить поля.
-        if (error instanceof Error && error.message === "Select a project host for relative URLs") throw error;
+        if (error instanceof MissingSwaggerHost) throw error;
         warnings.add(error instanceof UserInputError ? error.message : "Invalid endpoint");
       }
     }

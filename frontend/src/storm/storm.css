@@ -252,11 +252,21 @@ html, body, #root {
   outline: none;
   box-shadow: none !important;
 }
-:root[data-theme="dark"] .storm :is(.finp, .esel, .pillinp, .fq input) { border-color: var(--st-control-border); }
+/* Нейтральная рамка полей, включая календарь и выбор статуса. */
+.storm :is(.finp, .esel, .pillinp, .fq input, .stormmd) { border-color: var(--st-field-border); }
 :root[data-theme="dark"] .storm ::placeholder { opacity: 1; }
 
 /* Фокус текстовых полей не добавляет голубую обводку или свечение. */
-.storm :is(input, textarea, select, [role="combobox"], [contenteditable="true"]):is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+.storm :is(input, textarea, select, .finp, [role="combobox"], [contenteditable="true"]):is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+.storm :is(.finp, .esel, .pillinp, .fq input):focus-visible,
+.storm .stormmd:has([contenteditable="true"]:focus-visible) { border-color: var(--st-field-focus); }
+.storm :is(input, textarea, [contenteditable="true"], [contenteditable="true"] *)::selection {
+  background-color: var(--st-field-selection);
+  color: var(--st-text);
+}
 
 .storm :is(.storm-markdown, .stormmd-input) table { border-collapse: collapse; width: 100%; margin: 12px 0; }
 .storm :is(.storm-markdown, .stormmd-input) :is(th, td) { border: 1px solid var(--st-control-border); padding: 9px 12px; vertical-align: top; min-width: 80px; }
@@ -273,7 +283,7 @@ html, body, #root {
    Не задаём общий цвет текста: основной (--st-text), в том числе у кнопок,
    должен сохраняться. Меняем только серый/белый текст и нейтральные иконки.
    Кнопки с заливкой accent/accent-2 и addbtn не меняются при наведении. */
-.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):not(.brand-home):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):not(.brand-home, .finp):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
   background: var(--st-accent-soft) !important;
   outline: none;
   box-shadow: none !important;
@@ -281,16 +291,20 @@ html, body, #root {
 
 .storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):where(.actbtn, .iconbtn, .addbtn, .filter-pill, .tab:not(.on), .sectab:not(.on), .stdoc-apilink,
       [style*="color: var(--st-text-2)"], [style*="color: var(--st-text-3)"],
-      [style*="color: var(--st-text-faint)"], [style*="color: var(--st-on-accent)"]):not(:where([style*="color: var(--st-text);"], [style*="color: black"], [style*="color: rgb(0, 0, 0)"])):not(.brand-home):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) { color: var(--st-accent-2) !important; }
+      [style*="color: var(--st-text-faint)"], [style*="color: var(--st-on-accent)"]):not(:where([style*="color: var(--st-text);"], [style*="color: black"], [style*="color: rgb(0, 0, 0)"])):not(.brand-home, .finp):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) { color: var(--st-accent-2) !important; }
 
-.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):not(.brand-home):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)
+.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):not(.brand-home, .finp):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)
   > svg:is([stroke="var(--st-text-2)"], [stroke="var(--st-text-3)"], [stroke="var(--st-text-faint)"], [stroke="var(--st-on-accent)"]) {
   stroke: var(--st-accent-2);
 }
 
 /* Удаление остаётся красным. Фон не перекрашивает недоступные действия. */
-.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):is(.del, [style*="background: var(--st-danger)"], [style*="color: var(--st-danger)"]):not(.brand-home):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):is(.del, [style*="background: var(--st-danger)"], [style*="color: var(--st-danger)"]):not(.brand-home, .finp):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
   background: var(--st-danger-soft) !important;
   color: var(--st-danger) !important;
 }
-.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):is(.del, [style*="background: var(--st-danger)"], [style*="color: var(--st-danger)"]):not(.brand-home):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > svg:not([stroke="none"]) { stroke: currentColor; }
+.storm :where(button, [role="button"], .actbtn, .iconbtn, .addbtn, .tab, .filter-pill, .sectab, .listitem, .nav, .notifitem, .reconrow, .stdoc-apilink, .clk:not(.prow):not(.prow *)):is(.del, [style*="background: var(--st-danger)"], [style*="color: var(--st-danger)"]):not(.brand-home, .finp):not(.addbtn):not([style*="background: var(--st-accent)"]):not([style*="background: var(--st-accent-2)"]):not([style*="background: var(--st-accent-muted)"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > svg:not([stroke="none"]) { stroke: currentColor; }
+
+.storm .host-picker-options { margin-top: 4px; padding: 5px; background: var(--st-surface); border: 1px solid var(--st-border-light); border-radius: 10px; max-height: min(200px, 25vh); overflow-y: auto; }
+.storm .host-picker-options [role="option"] { padding: 7px 10px; border-radius: 6px; overflow-wrap: anywhere; }
+.storm .host-picker-options [aria-selected="true"] { background: var(--st-accent-soft); }

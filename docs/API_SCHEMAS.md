@@ -204,6 +204,14 @@ IP агента: привязка к хосту необязательна, ад
 | `request_content_type` | `string \| null` | нет | — |
 | `request_headers` | `list[EndpointRequestHeader]` | нет | — |
 
+## EndpointGroupHostUpdate
+
+
+
+| Поле | Тип | Required | Ограничения/описание |
+| --- | --- | --- | --- |
+| `hostname` | `string` | да | {"maxLength": 255, "minLength": 1} |
+
 ## EndpointOut
 
 

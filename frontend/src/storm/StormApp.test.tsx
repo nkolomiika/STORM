@@ -224,6 +224,7 @@ vi.mock("../api", async (importOriginal) => {
     })),
     getEndpoints: vi.fn(async (_pid: number, hostId: number) => endpointsByHost[hostId] ?? []),
     updateEndpoint: vi.fn(async (_pid: number, _hostId: number, id: number, _payload: { request_raw?: string }) => ({ id, host_id: 11, method: "POST", path: "/changed", query_params: [], request_headers: [], request_content_type: null, request_body: null, description: null, ...ts })),
+    setEndpointGroupHost: vi.fn(async () => undefined),
     createHost: vi.fn(async () => hosts[1]),
     updateHost: vi.fn(async () => hosts[0]),
     changeIpAddress: vi.fn(async (_pid: number, previous: string, address: string) => ({
@@ -556,18 +557,34 @@ describe("StormApp (design prototype port)", () => {
     else expect(within(link.closest('.prow') as HTMLElement).queryByRole('button', { name: 'Export to Task Tracker' })).not.toBeInTheDocument();
   });
 
-  it("lets a pentester edit their project without offering project deletion", async () => {
-    const user = { ...useAuthStore.getState().user!, id: 5, username: 'diana', role: 'pentester' as const, project_role: 'pentester' as const };
+  it("lets a pentester edit an existing project from either entry point while the member list is pending", async () => {
+    const user = { ...useAuthStore.getState().user!, id: 5, role: 'pentester' as const, project_role: 'pentester' as const };
     useAuthStore.setState({ user });
-    vi.mocked(api.getProjectMembers).mockResolvedValueOnce([{ user_id: 5, username: 'diana', email: 'diana@example.com', avatar_url: null, role: 'pentester', project_role: 'pentester', added_at: '2026-11-20T00:00:00Z' }]);
+    vi.mocked(api.getProjectMembers).mockImplementationOnce(() => new Promise(() => {}));
+    const projects = await api.getProjects();
+    const project = { ...projects.items[1], appsec_ticket_key: 'APPSEC-123', appsec_component_code: 'c1',
+      appsec_component_name: 'EVPC', appsec_version_code: 'v1', appsec_version_name: 'Platform 4.3.0' };
+    vi.mocked(api.getProjects)
+      .mockResolvedValueOnce({ ...projects, items: [projects.items[0]], pages: 2 })
+      .mockResolvedValueOnce({ ...projects, items: [project], page: 2, pages: 2 });
     render(<MemoryRouter initialEntries={['/projects']}><StormApp /></MemoryRouter>);
-    const row = (await screen.findByText('Northwind API')).closest('.prow') as HTMLElement;
-    expect(row.querySelector('.actbtn:not(.del)')).toBeInTheDocument();
+    const row = (await screen.findByText(project.name)).closest('.prow') as HTMLElement;
+    expect(api.getProjects).toHaveBeenCalledWith(2, 100);
     expect(row.querySelector('.actbtn.del')).not.toBeInTheDocument();
-    fireEvent.click(within(row).getByText('Northwind API'));
-    await waitFor(() => expect(screen.getByRole('button', { name: /Edit/i })).toBeInTheDocument());
-    fireEvent.click(screen.getByRole('button', { name: /Edit/i }));
-    expect(screen.getByText('Edit project')).toBeInTheDocument();
+    fireEvent.click(within(row).getByRole('button', { name: 'Edit project' }));
+    const modal = screen.getByRole('heading', { name: 'Edit project' }).closest('.modalcard') as HTMLElement;
+    expect(modal.closest('.modalback')).toHaveClass('open');
+    expect(within(modal).getByDisplayValue(project.name)).toBeInTheDocument();
+    fireEvent.click(within(modal).getByRole('button', { name: 'Cancel' }));
+    fireEvent.click(within(row).getByText(project.name));
+    const main = document.querySelector('main')!;
+    fireEvent.click(await within(main).findByRole('button', { name: 'Edit project' }));
+    expect(api.getProjectMembers).toHaveBeenCalledWith(project.id);
+    expect(modal.closest('.modalback')).toHaveClass('open');
+    expect(within(modal).getByText('Platform 4.3.0')).toBeInTheDocument();
+    fireEvent.change(within(modal).getByDisplayValue(project.name), { target: { value: 'Edited by member' } });
+    fireEvent.click(within(modal).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(api.updateProject).toHaveBeenCalledWith(project.id, { name: 'Edited by member' }));
   });
 
   it.each(["", "   "])("resets vulnerability severity when its CVSS vector is cleared to %j", async (empty) => {
@@ -1242,7 +1259,20 @@ describe("StormApp (design prototype port)", () => {
     const dialog = document.querySelector(".modalback.open") as HTMLElement;
     fireEvent.change(within(dialog).getByDisplayValue("api.northwind.test"), { target: { value: "renamed.example.com" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
-    await waitFor(() => expect(api.updateHost).toHaveBeenCalledWith(2, 11, { hostname: "renamed.example.com" }));
+    await waitFor(() => expect(api.setEndpointGroupHost).toHaveBeenCalledWith(2, 11, "renamed.example.com"));
+  });
+
+  it("offers existing destinations in the endpoint group editor to an ordinary member", async () => {
+    useAuthStore.setState({ user: { ...useAuthStore.getState().user!, id: 99, role: "pentester", project_role: "pentester" } });
+    await openEndpointsView();
+    expect(screen.queryByRole("button", { name: "Delete endpoints: api.northwind.test" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Edit host: api.northwind.test" }));
+    const dialog = document.querySelector(".modalback.open") as HTMLElement;
+    fireEvent.focus(within(dialog).getByRole("combobox"));
+    fireEvent.click(within(dialog).getByRole("option", { name: "test.com" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(api.setEndpointGroupHost).toHaveBeenCalledWith(2, 11, "test.com"));
+    expect(api.updateHost).not.toHaveBeenCalled();
   });
 
   it("opens the request via pencil and saves a changed endpoint with matching copy buttons", async () => {
@@ -1311,7 +1341,7 @@ describe("StormApp (design prototype port)", () => {
     expect(screen.getByRole("textbox", { name: "Will be imported" })).toHaveValue("HEAD https://api.northwind.test/api/pets");
   });
 
-  it.each([{ host: "unknown", servers: [] }, { host: "newapi.test", servers: [{ url: "https://newapi.test" }] }])("creates one $host host from Swagger when it does not exist", async ({ host, servers }) => {
+  it.each([{ host: "manual.test", servers: [] }, { host: "newapi.test", servers: [{ url: "https://newapi.test" }] }])("creates one $host host from Swagger when it does not exist", async ({ host, servers }) => {
     await openEndpointsView();
     const base = await api.getHosts(2);
     vi.mocked(api.createHost).mockResolvedValueOnce({ ...base.items[0], id: 900, hostname: host, ip_addresses: [], ip_address: null });
@@ -1320,12 +1350,25 @@ describe("StormApp (design prototype port)", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "Export" })[0]);
     fireEvent.click(screen.getByRole("button", { name: "Upload Swagger JSON" }));
     fireEvent.change(screen.getByLabelText("Swagger JSON files"), { target: { files: [new File([JSON.stringify({ openapi: "3.2.1", servers, paths: { "/first": { query: {} }, "/second": { options: {} } } })], "api.json")] } });
+    if (!servers.length) {
+      fireEvent.change(await screen.findByRole("combobox", { name: "Host" }), { target: { value: host } });
+      fireEvent.click(screen.getByRole("button", { name: "Use this host" }));
+    }
     await screen.findByRole("textbox", { name: "Will be imported" });
     expect(api.createHost).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Add endpoints" }));
     await waitFor(() => expect(api.createEndpoint).toHaveBeenCalledWith(2, 900, { path: "/second", method: "OPTIONS" }));
     expect(api.createHost).toHaveBeenCalledTimes(1);
     expect(api.createHost).toHaveBeenCalledWith(2, { hostname: host, probe: true });
+  });
+
+  it("imports an IP endpoint on its own IP record even when a domain resolves to that address", async () => {
+    await openEndpointsView();
+    fireEvent.click(screen.getByRole("button", { name: "Add endpoints" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Paste endpoints" }), { target: { value: "http://203.0.113.10/orders\nhttps://[2001:db8::7]/hello" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add endpoints" }));
+    await waitFor(() => expect(api.createHost).toHaveBeenCalledWith(2, { ip_address: "2001:db8::7", probe: true }));
+    expect(api.createEndpoint).toHaveBeenCalledWith(2, 14, { path: "/orders", method: "GET" });
   });
 
   it("reuses existing hosts and creates one new host for all its pasted endpoints", async () => {
@@ -1453,6 +1496,22 @@ describe("StormApp (design prototype port)", () => {
     // job is then polled (mock → done), which reloads the hosts.
     expect(await screen.findByText(/Probing 2 hosts/)).toBeInTheDocument();
     await waitFor(() => expect(vi.mocked(api.getHostFarmJob)).toHaveBeenCalled(), { timeout: 3000 });
+  });
+
+  it("routes IPs from Add hosts and retries only the failed part of a mixed import", async () => {
+    await openHostsSection();
+    fireEvent.click(await screen.findByRole("button", { name: /Add hosts/i }));
+    vi.mocked(api.startIpFarm).mockRejectedValueOnce(new Error("unavailable"));
+    fireEvent.change(screen.getByRole("textbox", { name: "Paste hosts" }), {
+      target: { value: "docs.example\n192.0.2.5\n2001:db8::1" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Probe & add/i }));
+    const preview = screen.getByRole("textbox", { name: "Will be imported" });
+    await waitFor(() => expect(preview).toHaveValue("192.0.2.5\n[2001:db8::1]"));
+    fireEvent.click(screen.getByRole("button", { name: /Probe & add/i }));
+    await waitFor(() => expect(api.startIpFarm).toHaveBeenCalledTimes(2));
+    expect(api.startIpFarm).toHaveBeenCalledWith(2, "192.0.2.5\n[2001:db8::1]");
+    expect(api.startHostFarm).toHaveBeenCalledExactlyOnceWith(2, "docs.example");
   });
 
   /* The IPs view: one row per address (however many hosts or names it has), a
@@ -1677,12 +1736,13 @@ describe("StormApp (design prototype port)", () => {
     expect(screen.getByText("Add IPs", { selector: "h2" })).toBeInTheDocument();
     expect(screen.queryByText("Paste hosts")).not.toBeInTheDocument();
     expect(screen.getByText("Paste IPs")).toBeInTheDocument();
-    // Hostnames are filtered out of the preview: this farm only takes addresses.
+    // Both address types remain in the preview, each is submitted to its own section.
     fireEvent.change(screen.getByPlaceholderText(/1\.2\.3\.4/), {
       target: { value: "1.2.3.4\nexample.com\n5.6.7.8:8443" },
     });
     fireEvent.click(screen.getByRole("button", { name: /Probe & add/i }));
-    expect(vi.mocked(api.startIpFarm)).toHaveBeenCalledWith(2, "1.2.3.4\n5.6.7.8:8443");
+    await waitFor(() => expect(api.startIpFarm).toHaveBeenCalledWith(2, "1.2.3.4\n5.6.7.8:8443"));
+    expect(api.startHostFarm).toHaveBeenCalledWith(2, "example.com");
     expect(await screen.findByText(/Probing 2 IPs/)).toBeInTheDocument();
     await waitFor(() => expect(vi.mocked(api.getIpFarmJob)).toHaveBeenCalled(), { timeout: 3000 });
   });
@@ -1701,7 +1761,7 @@ describe("StormApp (design prototype port)", () => {
     fireEvent.click(await screen.findByText("Northwind API"));
     const main = document.querySelector("main") as HTMLElement;
     fireEvent.click(within(main).getByRole("button", { name: /Edit/i }));
-    const modal = screen.getByText("Edit project").closest(".modalcard") as HTMLElement;
+    const modal = screen.getByRole("heading", { name: "Edit project" }).closest(".modalcard") as HTMLElement;
     expect(within(modal).queryByText("Description")).not.toBeInTheDocument();
     const nameInput = within(modal).getByDisplayValue("Northwind API");
     fireEvent.change(nameInput, { target: { value: "Northwind API v2" } });

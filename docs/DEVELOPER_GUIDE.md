@@ -83,7 +83,7 @@ APPSEC-тикет необязателен при создании и редак
 | Экран и состояние проекта | `frontend/src/storm/StormApp.tsx` | `StormApp.test.tsx` |
 | Авторизация и уведомления UI | `frontend/src/store.ts`, `StormRoot.tsx`, `StormToaster.tsx` | Тесты store и маршрутов |
 | Редактор заметок и изображения | `StormMarkdownEditor.tsx`, `ResizableImage.ts`, `ImageCaret.ts`, `imageSize.ts` | Тесты редактора и сериализации |
-| Импорт Swagger | `swaggerEndpoints.ts`, `SwaggerEndpointImport.tsx` | Тесты версий, `$ref`, servers, unknown |
+| Импорт Swagger | `swaggerEndpoints.ts`, `SwaggerEndpointImport.tsx` | Тесты версий, `$ref`, абсолютных и относительных адресов, выбора хоста |
 | Сканирование и фоновые задания | `backend/app/farm`, `worker/recon_worker.py` | Тесты с подменой сети, отдельный интеграционный стенд |
 | События UI | `ws_manager.py`, `routers/websocket.py` | Ограничения одного процесса в ревью |
 | Word-отчёты | `reports/word_builder.py`, шаблоны DOCX | Тесты отчётов |
@@ -145,7 +145,7 @@ flowchart LR
 
 Данные находятся в `endpoint_comments`; новая миграция `0021` совместима с уже созданной startup-таблицей. Удаление эндпоинта каскадно удаляет его комментарии. `EndpointCommentService` сохраняет запись и AuditLog одной транзакцией: отказ аудита откатывает комментарий. Остальные внутренние CRUD также не должны выполнять commit перед записью аудита.
 
-По текущему решению владельца кнопка загрузки Swagger JSON находится на экране экспорта эндпоинтов. Парсинг выполняется в браузере; до подтверждения `Add` данные не записываются. Результат заполняет Paste endpoints/Will be imported. Хост берётся из спецификации, при отсутствии используется `unknown`; недостающие хосты создаются при подтверждении импорта.
+Кнопка загрузки Swagger JSON доступна при добавлении и экспорте эндпоинтов. Парсер работает в браузере. Для относительных адресов без хоста форма запрашивает домен или IP и повторно разбирает загруженные документы с выбранным адресом. Результат заполняет Paste endpoints/Will be imported. Сохранение начинается после подтверждения импорта. Новые домены и отдельные IP ставятся в соответствующую очередь проверки.
 
 Поддерживаются Swagger 1.x API Declaration, Swagger 2.0 и OpenAPI 3.x. Swagger 1.x Resource Listing требует самих API Declaration, поскольку один listing не содержит маршрутов. Поддержка конкретных версий, локальных `$ref`, переменных servers и методов проверяется в `swaggerEndpoints.test.ts`; предупреждения о неподдерживаемых custom methods нельзя тихо превращать в GET.
 

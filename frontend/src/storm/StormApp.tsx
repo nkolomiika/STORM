@@ -24,6 +24,8 @@ import "./storm.css";
 import { Icon, SberMark } from "./icons";
 import { EndpointDiscussion } from "./EndpointDiscussion";
 import { buildHostIndex } from "./hostIndex";
+import { HostPicker } from "./HostPicker";
+import { parseAssetAddress, parseHostOrigin, isIpHostname, urlHostname } from "./assetAddress";
 import { SwaggerEndpointImport } from "./SwaggerEndpointImport";
 import StormMarkdown from "./StormMarkdown";
 import { UserAvatar } from "./UserAvatar";
@@ -68,6 +70,7 @@ import {
   getHost as apiGetHost,
   createHost as apiCreateHost,
   updateHost as apiUpdateHost,
+  setEndpointGroupHost,
   changeIpAddress as apiChangeIpAddress,
   deleteHost as apiDeleteHost,
   startHostFarm as apiStartHostFarm,
@@ -259,7 +262,7 @@ interface StormState {
      `null` = not fetched yet. */
   aggTimes: Record<number, { hosts: string[]; openVulns: string[] }> | null;
   reloadTick: number;
-  projEditId: number | null;
+  projEditProject: ApiProjectRow | null;
   confirmProjectId: number | null;
   /** Удаляемый пользователь на странице /members (там нет открытого проекта). */
   confirmUserId: number | null;
@@ -413,7 +416,7 @@ interface StormState {
   projEditStart: string;
   projEditEnd: string;
   projEditStatus: ProjectStatus;
-  projEditAppsec: AppSecFieldsValue;
+  projEditAppsecChanges: Partial<AppSecFieldsValue>;
   section: SectionId;
   expanded: number[];
   profileTab: ProfileTab;
@@ -529,7 +532,7 @@ const initialState: StormState = {
   projectsError: null,
   aggTimes: null,
   reloadTick: 0,
-  projEditId: null,
+  projEditProject: null,
   confirmProjectId: null,
   confirmUserId: null,
   activity: null,
@@ -641,7 +644,7 @@ const initialState: StormState = {
   projEditStart: "",
   projEditEnd: "",
   projEditStatus: "active",
-  projEditAppsec: { appsec_components: [], appsec_product_code: null, appsec_component_code: null, appsec_component_name: null, appsec_versions: [], appsec_assignee: null, appsec_assignee_name: null, appsec_ticket_url: null, appsec_ticket_key: null },
+  projEditAppsecChanges: {},
   section: "overview",
   expanded: [],
   profileTab: "account",
@@ -950,8 +953,8 @@ interface ApiProjectRow {
   openFindings: number;
   totalFindings: number;
   hostsCount: number;
-  /** AppSec-тикет проекта — чтобы в разделе Tasks показать ссылку на проект. */
-  appsec_ticket_key: string | null;
+  /** Поля существующего проекта для редактирования и привязки в Tasks. */
+  appsec: AppSecFieldsValue;
   stsMissing: string[];
 }
 
@@ -1089,12 +1092,14 @@ function toStormHost(h: ApiHost, endpoints: Endpoint[] = []): Host {
     host: h.hostname || h.ip_address || "—",
     ip: h.ip_address || "",
     ips: h.ip_addresses.map((a) => a.ip_address),
-    ipEntries: h.ip_addresses.map((a) => ({
+    ipEntries: !h.ip_addresses.length && !h.hostname && h.ip_address
+      ? [{ ip: h.ip_address, ports: [], hostnames: [] }]
+      : h.ip_addresses.map((a) => ({
       ip: a.ip_address,
       ports: (a.ports as ApiPortWithServices[]).map(toStormPort),
       hostnames: a.hostnames ?? [],
     })),
-    origin: h.origin === "ip" ? "ip" : "host",
+    origin: h.origin === "ip" || (!h.hostname && h.ip_address) ? "ip" : "host",
     status: h.status,
     ports: toStormPorts(h),
     endpoints,
@@ -1507,7 +1512,14 @@ export function StormApp() {
           getProjectStats().catch(() => [] as ProjectStats[]),
         ]);
         const statsById = new Map(stats.map((s) => [s.project_id, s]));
-        const rows: ApiProjectRow[] = res.items.map((p) => {
+        const projects = new Map(res.items.map((project) => [project.id, project]));
+        for (let page = 2; page <= res.pages; page++) {
+          if (cancelled) return;
+          const next = await getProjects(page, res.size);
+          if (!next.items.length) break;
+          for (const project of next.items) projects.set(project.id, project);
+        }
+        const rows: ApiProjectRow[] = Array.from(projects.values(), (p) => {
           const st = statsById.get(p.id);
           return {
             id: p.id,
@@ -1521,7 +1533,17 @@ export function StormApp() {
             openFindings: st?.open_findings ?? 0,
             totalFindings: st?.total_findings ?? 0,
             hostsCount: st?.hosts_count ?? 0,
-            appsec_ticket_key: p.appsec_ticket_key ?? null,
+            appsec: {
+              appsec_ticket_key: p.appsec_ticket_key ?? null,
+              appsec_ticket_url: p.appsec_ticket_url ?? null,
+              appsec_assignee: p.appsec_assignee ?? null,
+              appsec_assignee_name: p.appsec_assignee_name ?? null,
+              appsec_product_code: p.appsec_product_code ?? null,
+              appsec_component_code: p.appsec_component_code ?? null,
+              appsec_component_name: p.appsec_component_name ?? null,
+              appsec_components: p.appsec_components?.length ? p.appsec_components : p.appsec_component_code ? [{ code: p.appsec_component_code, name: p.appsec_component_name || p.appsec_component_code }] : [],
+              appsec_versions: p.appsec_versions?.length ? p.appsec_versions : p.appsec_version_code ? [{ code: p.appsec_version_code, name: p.appsec_version_name || p.appsec_version_code }] : [],
+            },
             stsMissing: missingStsProjectFields(p),
           };
         });
@@ -1790,6 +1812,7 @@ export function StormApp() {
 
   /** Hosts rendered by the whole Recon section. Backend-only — never the seed. */
   const hosts: Host[] = state.apiHosts ?? [];
+  const hostChoices = useMemo(() => [...new Set(hosts.map((h) => h.host).filter((name) => name !== "—"))], [hosts]);
   const hostIndex = useMemo(() => buildHostIndex(hosts), [hosts]);
   /* Subdomains are not a stored field — they are simply the project's other hosts
      that live under this one's name (www.acme.com under acme.com). Derived here so
@@ -1963,8 +1986,8 @@ export function StormApp() {
   const canManageMembers = isAdmin || isProjectCreator || isProjectLead;
   /** Видеть список участников может любой участник проекта — но только смотреть, без управления. */
   const canViewMembers = canManageMembers || isProjectMember;
-  /** Карточку проекта может редактировать любой участник; удаление — только менеджеры. */
-  const canEditProject = canManageMembers || isProjectMember;
+  // Сервер уже проверил доступ к проекту при выдаче строки. Список участников загружается отдельно.
+  const canEditProject = authUser != null && projRow != null;
   /* In the projects list there is no membership loaded per row, but a non-admin
      only ever receives projects they belong to (rule 1.1) — so a listed row plus
      the global lead role already means "lead of a project I'm in". */
@@ -2248,59 +2271,23 @@ export function StormApp() {
   };
 
   // ================= edit project =================
-  // Opened from a list row → targets a real backend project (projEditId set).
-  // AppSec-поля (компонент/версия/исполнитель) не входят в список-строку — при
-  // открытии редактора догружаем их из проекта, если включён Works.
-  const loadProjAppsec = (id: number | null) => {
-    if (!id) return;
-    void apiGetProject(id)
-      .then((p) =>
-        setState({
-          projEditAppsec: {
-            appsec_components: p.appsec_components?.length ? p.appsec_components : p.appsec_component_code ? [{ code: p.appsec_component_code, name: p.appsec_component_name || p.appsec_component_code }] : [],
-            appsec_product_code: p.appsec_product_code ?? null,
-            appsec_component_code: p.appsec_component_code,
-            appsec_component_name: p.appsec_component_name,
-            appsec_versions: p.appsec_versions?.length ? p.appsec_versions : p.appsec_version_code ? [{ code: p.appsec_version_code, name: p.appsec_version_name || p.appsec_version_code }] : [],
-            appsec_assignee_name: p.appsec_assignee_name ?? null,
-            appsec_assignee: p.appsec_assignee,
-            appsec_ticket_url: p.appsec_ticket_url,
-            appsec_ticket_key: p.appsec_ticket_key,
-          },
-        })
-      )
-      .catch(() => {});
-  };
-  const EMPTY_APPSEC: AppSecFieldsValue = { appsec_components: [], appsec_product_code: null, appsec_component_code: null, appsec_component_name: null, appsec_versions: [], appsec_assignee: null, appsec_assignee_name: null, appsec_ticket_url: null, appsec_ticket_key: null };
-  const openProjEditRow = (row: ApiProjectRow) => {
+  /** Открывает редактор с данными выбранного проекта, включая прежний формат полей APPSEC. */
+  const openProjEdit = (row: ApiProjectRow) => {
     setState({
       projEditOpen: true,
-      projEditId: row.id,
+      projEditProject: row,
       projEditName: row.name,
       projEditStart: row.startISO,
       projEditEnd: row.endISO,
       projEditStatus: row.status,
-      projEditAppsec: EMPTY_APPSEC,
+      projEditAppsecChanges: {},
     });
-    loadProjAppsec(row.id);
-  };
-  // Opened from the project detail — targets the open project.
-  const openProjEdit = () => {
-    setState({
-      projEditOpen: true,
-      projEditId: state.openProjectId,
-      projEditName: projRow?.name ?? "",
-      projEditStart: projRow?.startISO ?? "",
-      projEditEnd: projRow?.endISO ?? "",
-      projEditStatus: projRow?.status ?? "active",
-      projEditAppsec: EMPTY_APPSEC,
-    });
-    loadProjAppsec(state.openProjectId);
   };
   const closeProjEdit = () => setState({ projEditOpen: false });
   const saveProjEdit = async () => {
     const name = state.projEditName.trim();
-    if (!name || !state.projEditId) {
+    const project = state.projEditProject;
+    if (!name || !project) {
       setState({ projEditOpen: false });
       return;
     }
@@ -2309,13 +2296,12 @@ export function StormApp() {
       return;
     }
     try {
-      await apiUpdateProject(state.projEditId, {
-        name,
-        start_date: state.projEditStart || undefined,
-        end_date: state.projEditEnd || undefined,
-        status: state.projEditStatus,
-        ...state.projEditAppsec,
-      });
+      const changes: Parameters<typeof apiUpdateProject>[1] = { ...state.projEditAppsecChanges };
+      if (name !== project.name) changes.name = name;
+      if (state.projEditStart !== project.startISO) changes.start_date = state.projEditStart || null;
+      if (state.projEditEnd !== project.endISO) changes.end_date = state.projEditEnd || null;
+      if (state.projEditStatus !== project.status) changes.status = state.projEditStatus;
+      if (Object.keys(changes).length) await apiUpdateProject(project.id, changes);
       setState({ projEditOpen: false });
       reloadProjects();
     } catch (e) {
@@ -2381,7 +2367,7 @@ export function StormApp() {
     }
     if (scope === "endpoints") {
       // Only the endpoint URL — no method prefix.
-      return endpointGroups.flatMap((g) => g.endpoints.map((e) => `https://${g.host}${e.p}`));
+      return endpointGroups.flatMap((g) => g.endpoints.map((e) => `https://${urlHostname(g.host)}${e.p}`));
     }
     /* The table nests subdomains under their parent, so hostsList on its own would
        leave them out of the export. Expand every row with its subdomains and dedupe:
@@ -2676,11 +2662,11 @@ export function StormApp() {
     const target = endpoint.path + (query ? `?${query}` : "");
     const headers = (endpoint.request_headers ?? []).filter((header) => !["host", "content-type"].includes(header.name.toLowerCase())).map((header) => `${header.name}: ${header.value}`);
     if (endpoint.request_content_type) headers.unshift(`Content-Type: ${endpoint.request_content_type}`);
-    return [`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${host}`, ...headers, "", endpoint.request_body ?? ""].join("\n").trimEnd();
+    return [`${endpoint.method ?? "GET"} ${target} HTTP/1.1`, `Host: ${urlHostname(host)}`, ...headers, "", endpoint.request_body ?? ""].join("\n").trimEnd();
   };
   const openEndpoint = (ep: { method: Method; path: string; host: string; hostId: number; endpointId: number }, projectId = state.openProjectId) => {
     const version = ++endpointRequestVersion.current;
-    const raw = `${ep.method} ${ep.path} HTTP/1.1\nHost: ${ep.host}`;
+    const raw = `${ep.method} ${ep.path} HTTP/1.1\nHost: ${urlHostname(ep.host)}`;
     setState({ epOpen: true, epData: ep, epRequest: raw, epRequestOriginal: raw, epLoading: true, epSaving: false });
     const pid = projectId;
     if (pid == null) return;
@@ -2750,7 +2736,7 @@ export function StormApp() {
     }));
   const copyCurl = (ep: { method: Method; path: string; host: string }) => {
     try {
-      void navigator.clipboard?.writeText(`curl -X ${ep.method} 'https://${ep.host}${ep.path}'`);
+      void navigator.clipboard?.writeText(`curl -X ${ep.method} 'https://${urlHostname(ep.host)}${ep.path}'`);
       pushToast(t("cURL copied"), "success");
     } catch {
       /* clipboard unavailable */
@@ -2786,13 +2772,13 @@ export function StormApp() {
       const arr = Array.isArray(cur) ? cur : [];
       return { editorForm: { ...s.editorForm, [k]: arr.filter((_, i) => i !== idx) } };
     });
-  const openEditor = (type: EditorType, mode: "add" | "edit", index: number) => {
+  const openEditor = (type: EditorType, mode: "add" | "edit", index: number, endpointGroup = false) => {
     let form: Record<string, string | string[]> = {};
     if (mode === "edit") {
       if (type === "host") {
         const e = hosts[index];
         if (!e) return;
-        form = { host: e.host };
+        form = { host: e.host, hostId: String(e.id), scope: endpointGroup ? "endpoints" : "host" };
       } else if (type === "ip") {
         const row = ipsRows[index];
         if (!row) return;
@@ -2831,15 +2817,12 @@ export function StormApp() {
   const normalizeHostToken = (token: string): string | null => {
     const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(token);
     if (hasScheme && !/^https?:\/\//i.test(token)) return null; // non-web scheme → rejected
-    let u: URL;
-    try {
-      u = new URL(hasScheme ? token : `http://${token}`);
-    } catch {
-      return null;
-    }
-    const host = u.hostname.toLowerCase().replace(/\.$/, "");
-    if (!host) return null;
-    let port = u.port;
+    const u = parseAssetAddress(token);
+    if (!u) return null;
+    const host = u.hostname;
+    const authority = token.replace(/^https?:\/\//i, "").split(/[/?#]/, 1)[0];
+    const explicitPort = authority.match(/^(?:\[[^\]]+\]|[^:]+):(\d+)$/)?.[1];
+    let port = u.port || (explicitPort ? String(Number(explicitPort)) : "");
     if (!port && hasScheme) port = /^https:/i.test(token) ? "443" : "80";
     return port ? `${host}:${port}` : host;
   };
@@ -2860,87 +2843,53 @@ export function StormApp() {
     }
     return out.join("\n");
   };
-  /** Raw paste → deduped IP list. Same normalization, minus anything that is not
-   *  an address literal — the IP farm rejects hostnames server-side anyway, so
-   *  filtering here keeps the preview honest about what will actually be sent. */
-  const isIpLiteral = (host: string): boolean => {
-    const bare = host.replace(/^\[|\]$/g, "");
-    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(bare)) return bare.split(".").every((o) => Number(o) <= 255);
-    return bare.includes(":");
-  };
-  const normalizeIpList = (raw: string): string =>
-    normalizeHostList(raw)
-      .split("\n")
-      .filter((line) => {
-        // Strip a trailing :port, but only when it is not part of an IPv6 literal.
-        const m = /^(\[[^\]]+\]|[^:]+)(?::(\d+))?$/.exec(line);
-        return isIpLiteral(m ? m[1] : line);
-      })
-      .join("\n");
-
   // Note: never null hostFarmJob here — a running probe keeps polling in the
   // background (banner + live statuses) whether or not this page is open.
   const openHostImport = () => setState({ hostImportOpen: true, hostImportRaw: "", hostImportPreview: "", hostImportBusy: false });
   const closeHostImport = () => setState({ hostImportOpen: false, hostImportRaw: "", hostImportPreview: "", hostImportBusy: false });
   const openIpImport = () => setState({ ipImportOpen: true, ipImportRaw: "", ipImportPreview: "", ipImportBusy: false });
   const closeIpImport = () => setState({ ipImportOpen: false, ipImportRaw: "", ipImportPreview: "", ipImportBusy: false });
-  const submitIpImport = async () => {
+  const submitAssetImport = async (page: "hosts" | "ips") => {
     const pid = state.openProjectId;
-    const raw = state.ipImportPreview.trim();
-    if (pid == null || !raw) {
-      pushToast(t("Paste at least one IP"), "error");
-      return;
+    const fromHosts = page === "hosts";
+    const preview = fromHosts ? state.hostImportPreview : state.ipImportPreview;
+    if (pid == null || !preview.trim()) return;
+    const domains: string[] = [], addresses: string[] = [];
+    const invalid: string[] = [];
+    for (const line of new Set(preview.split(/\r?\n/).map((v) => v.trim()).filter(Boolean))) {
+      const url = parseAssetAddress(line);
+      if (!url) invalid.push(line);
+      else (isIpHostname(url.hostname) ? addresses : domains).push(line);
     }
-    setState({ ipImportBusy: true });
-    try {
-      const job = await apiStartIpFarm(pid, raw);
-      setState({ ipImportOpen: false, ipImportRaw: "", ipImportPreview: "", ipImportBusy: false });
-      reloadHosts();
-      // Nothing new to probe — every address was already added. The server closed
-      // the job on the spot; report the skip instead of a "Probing 0 IPs…" banner.
-      if (!isFarmJobInFlight(job.status)) {
-        setState({ ipFarmJob: null });
-        if (job.result) ipFarmDoneToast(job.result);
-        return;
-      }
-      // Unlike the host farm there are no skeleton rows: until an address is
-      // reverse-resolved we cannot tell whether it belongs to an existing host.
-      // Rows still stream in — the farm commits per address.
-      setState({ ipFarmJob: job });
-      pushToast(`${t("Probing")} ${job.targets_total ?? ""} ${t("IPs")}…`.replace("  ", " "), "success");
-    } catch (e) {
-      setState({ ipImportBusy: false });
-      pushToast(getApiErrorMessage(e, t("Couldn't start IP import")), "error");
+    if (invalid.length) { pushToast(t("Enter a valid hostname or IP address"), "error"); return; }
+    setState(fromHosts ? { hostImportBusy: true } : { ipImportBusy: true });
+    // При частичном успехе в предпросмотре остаются только строки, которые нужно повторить.
+    const failed: string[] = [];
+    if (domains.length) {
+      try {
+        const job = await apiStartHostFarm(pid, domains.join("\n"));
+        if (isFarmJobInFlight(job.status)) {
+          setState({ hostFarmJob: job });
+          pushToast(`${t("Probing")} ${job.targets_total} ${t("hosts")}…`, "success");
+        } else if (job.result) hostFarmDoneToast(job.result);
+      } catch (e) { failed.push(...domains); pushToast(getApiErrorMessage(e, t("Couldn't start host import")), "error"); }
     }
-  };
-  const submitHostImport = async () => {
-    const pid = state.openProjectId;
-    // Submit the edited preview (the final list the user sees), not the raw paste.
-    const raw = state.hostImportPreview.trim();
-    if (pid == null || !raw) {
-      pushToast(t("Paste at least one host"), "error");
-      return;
+    if (addresses.length) {
+      try {
+        const job = await apiStartIpFarm(pid, addresses.join("\n"));
+        if (isFarmJobInFlight(job.status)) {
+          setState({ ipFarmJob: job });
+          pushToast(`${t("Probing")} ${job.targets_total} ${t("IPs")}…`, "success");
+        } else if (job.result) ipFarmDoneToast(job.result);
+      } catch (e) { failed.push(...addresses); pushToast(getApiErrorMessage(e, t("Couldn't start IP import")), "error"); }
     }
-    setState({ hostImportBusy: true });
-    try {
-      const job = await apiStartHostFarm(pid, raw);
-      // The server creates the hosts up front, so close the page and show them now;
-      // statuses/ports fill in as the background probe commits per host (poll effect).
-      setState({ hostImportOpen: false, hostImportRaw: "", hostImportPreview: "", hostImportBusy: false });
-      reloadHosts();
-      // Nothing new to probe — every host was already added. The server closed the
-      // job on the spot; report the skip instead of a "Probing 0 hosts…" banner.
-      if (!isFarmJobInFlight(job.status)) {
-        setState({ hostFarmJob: null });
-        if (job.result) hostFarmDoneToast(job.result);
-        return;
-      }
-      setState({ hostFarmJob: job });
-      pushToast(`${t("Probing")} ${job.targets_total ?? ""} ${t("hosts")}…`.replace("  ", " "), "success");
-    } catch (e) {
-      setState({ hostImportBusy: false });
-      pushToast(getApiErrorMessage(e, t("Couldn't start host import")), "error");
+    if (!failed.length) {
+      if (fromHosts) closeHostImport(); else closeIpImport();
+    } else {
+      const remaining = failed.join("\n");
+      setState(fromHosts ? { hostImportPreview: remaining, hostImportBusy: false } : { ipImportPreview: remaining, ipImportBusy: false });
     }
+    reloadHosts();
   };
 
   /* Импорт эндпоинтов сохраняет предпросмотр URL с необязательным HTTP-методом.
@@ -2962,7 +2911,7 @@ export function StormApp() {
     try {
       const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(target) ? target : `https://${target}`);
       if (!["http:", "https:"].includes(u.protocol) || u.username || u.password) return null;
-      host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+      host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
       url = `${u.protocol}//${u.host}${u.pathname}${u.search}`;
       path = (u.pathname || "/") + (u.search || "");
     } catch {
@@ -3013,12 +2962,12 @@ export function StormApp() {
     setState({ epImportBusy: true });
     let added = 0;
     let skipped = 0;
-    const importHosts = new Map(hosts.map((h) => [h.host.toLowerCase(), h]));
+    const importHosts = new Map(hosts.filter((h) => !state.hiddenIps.includes(h.host)).map((h) => [h.host.toLowerCase().replace(/\.$/, ""), h]));
     for (const ep of parsed) {
       let host = importHosts.get(ep.host);
       if (!host) {
         try {
-          host = toStormHost(await apiCreateHost(pid, { hostname: ep.host, probe: true }));
+          host = toStormHost(await apiCreateHost(pid, isIpHostname(ep.host) ? { ip_address: ep.host, probe: true } : { hostname: ep.host, probe: true }));
           importHosts.set(ep.host, host);
         } catch (error) { pushToast(getApiErrorMessage(error, t("Couldn't add host")), "error"); skipped++; continue; }
       }
@@ -3041,20 +2990,19 @@ export function StormApp() {
      IP the probe materialises, so neither is editable here. New hosts come from
      the host/endpoint import flows, never this editor. */
   const saveHostEditor = async () => {
-    const { editorIndex: index, editorForm: f } = state;
+    const f = state.editorForm;
     const pid = state.openProjectId;
-    if (pid == null) {
-      setState({ editorOpen: false });
-      return;
-    }
-    const target = hosts[index];
-    if (!target) {
-      setState({ editorOpen: false });
-      return;
-    }
-    const hostname = fstr(f.host).trim();
+    const source = hosts.find((h) => h.id === Number(f.hostId));
+    if (pid == null || !source) return;
+    const input = parseHostOrigin(fstr(f.host));
+    if (!input) { pushToast(t("Enter a valid hostname or IP address"), "error"); return; }
+    const name = input.hostname.replace(/^\[|\]$/g, "");
     try {
-      await apiUpdateHost(pid, target.id, { hostname });
+      if (f.scope === "endpoints") {
+        await setEndpointGroupHost(pid, source.id, name);
+      } else if (name !== source.host) {
+        await apiUpdateHost(pid, source.id, { hostname: name });
+      }
       setState({ editorOpen: false });
       reloadHosts();
     } catch (e) {
@@ -4323,7 +4271,7 @@ export function StormApp() {
     const uniq = new Set<string>();
     for (const h of rows) {
       const name = h.host.trim().toLowerCase();
-      if (!name || h.origin === "ip" || isIpLiteral(name) || uniq.has(name)) continue;
+      if (!name || h.origin === "ip" || isIpHostname(name) || uniq.has(name)) continue;
       uniq.add(name);
       out.push(name);
     }
@@ -4658,7 +4606,7 @@ export function StormApp() {
               {/* Правки доступны участникам; удаление — admin / создателю / lead-участнику. */}
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 4 }}>
                 {authUser != null && (
-                  <Tip label={t("Edit")}><div className="actbtn" onClick={(e) => { e.stopPropagation(); openProjEditRow(r); }}><Icon name="edit" size={15} /></div></Tip>
+                  <Tip label={t("Edit project")}><button type="button" className="actbtn" aria-label={t("Edit project")} onClick={(e) => { e.stopPropagation(); openProjEdit(r); }}><Icon name="edit" size={15} /></button></Tip>
                 )}
                 {canDeleteProjectRow(r) && (
                   <Tip label={t("Delete")}><div className="actbtn del" onClick={(e) => { e.stopPropagation(); askDeleteProject(r); }}><Icon name="trash" size={15} /></div></Tip>
@@ -4711,7 +4659,7 @@ export function StormApp() {
         return;
       }
       setState({ ...emptyProjectDraft(), newName: detail.summary.slice(0, 255), modalOpen: true, newAppsec: {
-        ...EMPTY_APPSEC,
+        ...emptyAppsecFields(),
         appsec_ticket_url: detail.url || task.url,
         appsec_ticket_key: detail.key,
         appsec_assignee: detail.assignee_username ?? null,
@@ -4786,7 +4734,7 @@ export function StormApp() {
             const stColor = tvs ? VSTATUS[tvs] : catc.color;
             const stText = tvs ? t(VSTATUS_LABEL[tvs]) : task.status;
             // Уже есть проект с этим тикетом? Тогда вместо «+» — ссылка на проект.
-            const linkedProject = allProjects.find((p) => p.appsec_ticket_key === task.key);
+            const linkedProject = allProjects.find((p) => p.appsec.appsec_ticket_key === task.key);
             const projectExists = task.project_exists ?? Boolean(linkedProject);
             const projectId = task.project_exists !== undefined ? task.project_id : linkedProject?.id;
             return (
@@ -5091,7 +5039,7 @@ export function StormApp() {
 
         {/* header row */}
         {sec === "overview" ? (
-          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20, marginBottom: 24 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: 20, marginBottom: 24 }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                 <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, letterSpacing: "-.8px", color: "var(--st-text)" }}>{d.title || projName}</h1>
@@ -5101,13 +5049,13 @@ export function StormApp() {
                 </span>
               </div>
             </div>
-            <div style={{ display: "flex", gap: 10, flex: "none" }}>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <button className="clk" onClick={openExportModal} style={{ height: 42, padding: "0 16px", border: "1px solid var(--st-border)", borderRadius: 10, background: "var(--st-surface)", font: "700 13px Inter,sans-serif", color: "var(--st-accent-2)", display: "inline-flex", alignItems: "center", gap: 7 }}>
                 <Icon name="file-check" size={16} sw={2.2} color="var(--st-accent-2)" />{t("Generate report")}
               </button>
               {canEditProject && (
-                <button className="clk" onClick={openProjEdit} style={{ height: 42, padding: "0 18px", border: "none", borderRadius: 11, background: "var(--st-accent-2)", color: "var(--st-on-accent)", font: "700 13px Inter,sans-serif", display: "flex", alignItems: "center", gap: 8 }}>
-                  <Icon name="edit" size={16} color="var(--st-on-accent)" />{t("Edit")}
+                <button type="button" className="clk" onClick={() => openProjEdit(projRow)} style={{ height: 42, padding: "0 18px", border: "none", borderRadius: 11, background: "var(--st-accent-2)", color: "var(--st-on-accent)", font: "700 13px Inter,sans-serif", display: "flex", alignItems: "center", gap: 8 }}>
+                  <Icon name="edit" size={16} color="var(--st-on-accent)" />{t("Edit project")}
                 </button>
               )}
             </div>
@@ -5161,7 +5109,7 @@ export function StormApp() {
                 </button>
               )}
               {sec === "hosts" && rv === "endpoints" && state.epImportOpen && (
-                <SwaggerEndpointImport disabled={state.epImportBusy} onParsed={importSwaggerEndpoints} />
+                <SwaggerEndpointImport hosts={hostChoices} disabled={state.epImportBusy} onParsed={importSwaggerEndpoints} />
               )}
               {sec === "hosts" && rv === "endpoints" && !state.epImportOpen && (
                 <>
@@ -5476,7 +5424,7 @@ export function StormApp() {
       onRaw: (v) => setState({ hostImportRaw: v, hostImportPreview: normalizeHostList(v) }),
       onPreview: (v) => setState({ hostImportPreview: v }),
       onCancel: closeHostImport,
-      onSubmit: submitHostImport,
+      onSubmit: () => submitAssetImport("hosts"),
     });
 
   const renderIpImport = () =>
@@ -5489,10 +5437,10 @@ export function StormApp() {
       raw: state.ipImportRaw,
       preview: state.ipImportPreview,
       busy: state.ipImportBusy,
-      onRaw: (v) => setState({ ipImportRaw: v, ipImportPreview: normalizeIpList(v) }),
+      onRaw: (v) => setState({ ipImportRaw: v, ipImportPreview: normalizeHostList(v) }),
       onPreview: (v) => setState({ ipImportPreview: v }),
       onCancel: closeIpImport,
-      onSubmit: submitIpImport,
+      onSubmit: () => submitAssetImport("ips"),
     });
 
   const renderEpImport = () =>
@@ -5615,7 +5563,7 @@ export function StormApp() {
           <div style={{ flex: "none", display: "flex", alignItems: "center", gap: 10, padding: "16px 22px", borderBottom: "1px solid var(--st-divider)" }}>
             <button type="button" className="clk back-arrow" onClick={closeReconExport} aria-label={t("Back")} title={t("Back")} style={{ color: "var(--st-text-3)" }}><Icon name="chevron-left" size={20} /></button>
             <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: "var(--st-text)" }}>{title}</h2>
-            <div style={{ marginLeft: "auto" }}>{scope === "endpoints" && <SwaggerEndpointImport disabled={state.epImportBusy} onParsed={importSwaggerEndpoints} />}</div>
+            <div style={{ marginLeft: "auto" }}>{scope === "endpoints" && <SwaggerEndpointImport hosts={hostChoices} disabled={state.epImportBusy} onParsed={importSwaggerEndpoints} />}</div>
           </div>
           <div style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", padding: "18px 22px 20px" }}>
             <div style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
@@ -5901,16 +5849,16 @@ export function StormApp() {
           {reconFilterRow("endpoints")}
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {endpointGroups.slice(0, LIST_CAP).map((g) => (
-              <div key={g.host} style={{ background: "var(--st-surface)", border: "1px solid var(--st-border-light)", borderRadius: 14, overflow: "hidden" }}>
+              <div key={g.hostId} style={{ background: "var(--st-surface)", border: "1px solid var(--st-border-light)", borderRadius: 14, overflow: "hidden" }}>
                 <div className="prow clk" onClick={() => toggleEpGroup(g.host)} style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 18px" }}>
                   <Icon name="chevron-right" size={15} color="var(--st-text-faint)" sw={2.4} style={{ transform: g.expanded ? "rotate(90deg)" : "none", transition: "transform .2s" }} />
                   <Icon name="globe2" size={16} color="var(--st-text-3)" />
                   <span className="mono" style={{ font: "700 14px 'JetBrains Mono',monospace", color: "var(--st-text)", flex: 1 }}>{g.host}</span>
                   <span className="mono" style={{ fontSize: 11.5, fontWeight: 700, color: "var(--st-text-2)", background: "var(--st-hover)", borderRadius: 7, padding: "3px 9px" }}>{g.count}</span>
-                  {canManageMembers && <div className="endpoint-actions">
-                    <Tip label={`${t("Edit host")}: ${g.host}`}><button type="button" className="actbtn" aria-label={`${t("Edit host")}: ${g.host}`} title={t("Edit host")} onClick={(event) => { event.stopPropagation(); openEditor("host", "edit", hosts.findIndex((host) => host.id === g.hostId)); }}><Icon name="edit" size={15} /></button></Tip>
-                    <Tip label={`${t("Delete endpoints")}: ${g.host}`}><button type="button" className="actbtn del" aria-label={`${t("Delete endpoints")}: ${g.host}`} title={t("Delete endpoints")} disabled={deletingEndpointHosts.includes(g.hostId)} onClick={(event) => { event.stopPropagation(); askDeleteEndpoints(g); }}><Icon name="trash" size={15} /></button></Tip>
-                  </div>}
+                  <div className="endpoint-actions">
+                    <Tip label={`${t("Edit host")}: ${g.host}`}><button type="button" className="actbtn" aria-label={`${t("Edit host")}: ${g.host}`} title={t("Edit host")} onClick={(event) => { event.stopPropagation(); openEditor("host", "edit", hosts.findIndex((host) => host.id === g.hostId), true); }}><Icon name="edit" size={15} /></button></Tip>
+                    {canManageMembers && <Tip label={`${t("Delete endpoints")}: ${g.host}`}><button type="button" className="actbtn del" aria-label={`${t("Delete endpoints")}: ${g.host}`} title={t("Delete endpoints")} disabled={deletingEndpointHosts.includes(g.hostId)} onClick={(event) => { event.stopPropagation(); askDeleteEndpoints(g); }}><Icon name="trash" size={15} /></button></Tip>}
+                  </div>
                 </div>
                 <Collapse open={g.expanded}>
                   <div style={{ borderTop: "1px solid var(--st-divider)" }}>
@@ -7349,7 +7297,12 @@ export function StormApp() {
               />
             </div>
             <div style={{ marginTop: 16 }}>
-              <StormAppSecFields key={`${state.projEditId ?? "edit"}:${state.projEditOpen}`} value={state.projEditAppsec} onChange={(p) => setState({ projEditAppsec: { ...state.projEditAppsec, ...p } })} works={state.worksEnabled} t={t} />
+              <StormAppSecFields
+                key={`${state.projEditProject?.id ?? "edit"}:${state.projEditOpen}`}
+                value={{ ...(state.projEditProject?.appsec ?? emptyAppsecFields()), ...state.projEditAppsecChanges }}
+                onChange={(patch) => setState((s) => ({ projEditAppsecChanges: { ...s.projEditAppsecChanges, ...patch } }))}
+                works={state.worksEnabled} t={t}
+              />
             </div>
             <div className="project-date-fields">
               <div><label className="flabel">{t("Start date")}</label><StormDatePicker value={state.projEditStart} onChange={(v) => setState({ projEditStart: v })} max={state.projEditEnd || undefined} /></div>
@@ -7565,7 +7518,11 @@ export function StormApp() {
             {editorFields.map((f) => (
               <div key={f.key}>
                 <label className="flabel">{t(f.label)}</label>
-                {f.isText && <input className="finp" placeholder={t(f.placeholder)} value={f.value} onChange={f.onInput} />}
+                {f.isText && (state.editorType === "host" && f.key === "host"
+                  ? <HostPicker label={t(f.label)} hosts={hostChoices} value={f.value} onChange={(v) => updateForm(f.key, v)} />
+                  : <input className="finp" placeholder={t(f.placeholder)} value={f.value} onChange={f.onInput} />)}
+                {state.editorType === "host" && state.editorForm.scope === "endpoints" && f.key === "host" &&
+                  <small style={{ color: "var(--st-text-3)" }}>{t("Select an existing host to move all endpoints to it.")}</small>}
                 {f.isTextarea && <textarea className="finp" rows={3} placeholder={t(f.placeholder)} value={f.value} onChange={f.onInput} />}
                 {f.isSelect && (
                   <StormSelect

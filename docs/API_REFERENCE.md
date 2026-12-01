@@ -1,6 +1,6 @@
 # HTTP API: контракты методов
 
-Документированных HTTP-операций: **171**.
+Документированных HTTP-операций: **172**.
 
 Справочник сгенерирован из актуальных OpenAPI v1/v2. Тела запросов и ответы описаны в [схемах](API_SCHEMAS.md). Для удобного вызова используйте защищённый Swagger `/api/v1/docs` или `/api/v2/docs` в запущенном приложении.
 
@@ -1514,7 +1514,7 @@ Operation ID: `delete_project_credential_api_v1_projects__project_id__credential
 
 Operation ID: `list_host_creation_times_api_v1_projects__project_id__host_creation_times_get`.
 
-Обработчик: `list_host_creation_times` — [backend/app/routers/assets.py:39](../backend/app/routers/assets.py#L39).
+Обработчик: `list_host_creation_times` — [backend/app/routers/assets.py:40](../backend/app/routers/assets.py#L40).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1538,7 +1538,7 @@ Operation ID: `list_host_creation_times_api_v1_projects__project_id__host_creati
 
 Operation ID: `list_hosts_api_v1_projects__project_id__hosts_get`.
 
-Обработчик: `list_hosts` — [backend/app/routers/assets.py:49](../backend/app/routers/assets.py#L49).
+Обработчик: `list_hosts` — [backend/app/routers/assets.py:50](../backend/app/routers/assets.py#L50).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1562,7 +1562,7 @@ Operation ID: `list_hosts_api_v1_projects__project_id__hosts_get`.
 
 Operation ID: `create_host_api_v1_projects__project_id__hosts_post`.
 
-Обработчик: `create_host` — [backend/app/routers/assets.py:69](../backend/app/routers/assets.py#L69).
+Обработчик: `create_host` — [backend/app/routers/assets.py:70](../backend/app/routers/assets.py#L70).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1585,7 +1585,7 @@ Operation ID: `create_host_api_v1_projects__project_id__hosts_post`.
 
 Operation ID: `get_host_api_v1_projects__project_id__hosts__host_id__get`.
 
-Обработчик: `get_host` — [backend/app/routers/assets.py:84](../backend/app/routers/assets.py#L84).
+Обработчик: `get_host` — [backend/app/routers/assets.py:85](../backend/app/routers/assets.py#L85).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1606,7 +1606,7 @@ Operation ID: `get_host_api_v1_projects__project_id__hosts__host_id__get`.
 
 Operation ID: `update_host_api_v1_projects__project_id__hosts__host_id__put`.
 
-Обработчик: `update_host` — [backend/app/routers/assets.py:95](../backend/app/routers/assets.py#L95).
+Обработчик: `update_host` — [backend/app/routers/assets.py:96](../backend/app/routers/assets.py#L96).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1630,7 +1630,7 @@ Operation ID: `update_host_api_v1_projects__project_id__hosts__host_id__put`.
 
 Operation ID: `delete_host_api_v1_projects__project_id__hosts__host_id__delete`.
 
-Обработчик: `delete_host` — [backend/app/routers/assets.py:110](../backend/app/routers/assets.py#L110).
+Обработчик: `delete_host` — [backend/app/routers/assets.py:111](../backend/app/routers/assets.py#L111).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1652,7 +1652,7 @@ Operation ID: `delete_host_api_v1_projects__project_id__hosts__host_id__delete`.
 
 Operation ID: `change_ip_address_api_v1_projects__project_id__ip_addresses__old_ip__put`.
 
-Обработчик: `change_ip_address` — [backend/app/routers/assets.py:124](../backend/app/routers/assets.py#L124).
+Обработчик: `change_ip_address` — [backend/app/routers/assets.py:125](../backend/app/routers/assets.py#L125).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1676,7 +1676,7 @@ Operation ID: `change_ip_address_api_v1_projects__project_id__ip_addresses__old_
 
 Operation ID: `list_hidden_ips_api_v1_projects__project_id__hidden_ips_get`.
 
-Обработчик: `list_hidden_ips` — [backend/app/routers/assets.py:141](../backend/app/routers/assets.py#L141).
+Обработчик: `list_hidden_ips` — [backend/app/routers/assets.py:142](../backend/app/routers/assets.py#L142).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1697,7 +1697,7 @@ Operation ID: `list_hidden_ips_api_v1_projects__project_id__hidden_ips_get`.
 
 Operation ID: `hide_ip_api_v1_projects__project_id__hidden_ips_post`.
 
-Обработчик: `hide_ip` — [backend/app/routers/assets.py:151](../backend/app/routers/assets.py#L151).
+Обработчик: `hide_ip` — [backend/app/routers/assets.py:152](../backend/app/routers/assets.py#L152).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1720,7 +1720,7 @@ Operation ID: `hide_ip_api_v1_projects__project_id__hidden_ips_post`.
 
 Operation ID: `unhide_ip_api_v1_projects__project_id__hidden_ips__ip_address__delete`.
 
-Обработчик: `unhide_ip` — [backend/app/routers/assets.py:165](../backend/app/routers/assets.py#L165).
+Обработчик: `unhide_ip` — [backend/app/routers/assets.py:166](../backend/app/routers/assets.py#L166).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1742,7 +1742,7 @@ Operation ID: `unhide_ip_api_v1_projects__project_id__hidden_ips__ip_address__de
 
 Operation ID: `list_ports_api_v1_projects__project_id__hosts__host_id__ports_get`.
 
-Обработчик: `list_ports` — [backend/app/routers/assets.py:178](../backend/app/routers/assets.py#L178).
+Обработчик: `list_ports` — [backend/app/routers/assets.py:179](../backend/app/routers/assets.py#L179).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1763,7 +1763,7 @@ Operation ID: `list_ports_api_v1_projects__project_id__hosts__host_id__ports_get
 
 Operation ID: `create_port_api_v1_projects__project_id__hosts__host_id__ports_post`.
 
-Обработчик: `create_port` — [backend/app/routers/assets.py:190](../backend/app/routers/assets.py#L190).
+Обработчик: `create_port` — [backend/app/routers/assets.py:191](../backend/app/routers/assets.py#L191).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1787,7 +1787,7 @@ Operation ID: `create_port_api_v1_projects__project_id__hosts__host_id__ports_po
 
 Operation ID: `get_port_api_v1_projects__project_id__hosts__host_id__ports__port_id__get`.
 
-Обработчик: `get_port` — [backend/app/routers/assets.py:205](../backend/app/routers/assets.py#L205).
+Обработчик: `get_port` — [backend/app/routers/assets.py:206](../backend/app/routers/assets.py#L206).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1809,7 +1809,7 @@ Operation ID: `get_port_api_v1_projects__project_id__hosts__host_id__ports__port
 
 Operation ID: `update_port_api_v1_projects__project_id__hosts__host_id__ports__port_id__put`.
 
-Обработчик: `update_port` — [backend/app/routers/assets.py:218](../backend/app/routers/assets.py#L218).
+Обработчик: `update_port` — [backend/app/routers/assets.py:219](../backend/app/routers/assets.py#L219).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1834,7 +1834,7 @@ Operation ID: `update_port_api_v1_projects__project_id__hosts__host_id__ports__p
 
 Operation ID: `delete_port_api_v1_projects__project_id__hosts__host_id__ports__port_id__delete`.
 
-Обработчик: `delete_port` — [backend/app/routers/assets.py:234](../backend/app/routers/assets.py#L234).
+Обработчик: `delete_port` — [backend/app/routers/assets.py:235](../backend/app/routers/assets.py#L235).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1857,7 +1857,7 @@ Operation ID: `delete_port_api_v1_projects__project_id__hosts__host_id__ports__p
 
 Operation ID: `list_services_api_v1_projects__project_id__hosts__host_id__ports__port_id__services_get`.
 
-Обработчик: `list_services` — [backend/app/routers/assets.py:248](../backend/app/routers/assets.py#L248).
+Обработчик: `list_services` — [backend/app/routers/assets.py:249](../backend/app/routers/assets.py#L249).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1879,7 +1879,7 @@ Operation ID: `list_services_api_v1_projects__project_id__hosts__host_id__ports_
 
 Operation ID: `create_service_api_v1_projects__project_id__hosts__host_id__ports__port_id__services_post`.
 
-Обработчик: `create_service` — [backend/app/routers/assets.py:265](../backend/app/routers/assets.py#L265).
+Обработчик: `create_service` — [backend/app/routers/assets.py:266](../backend/app/routers/assets.py#L266).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1904,7 +1904,7 @@ Operation ID: `create_service_api_v1_projects__project_id__hosts__host_id__ports
 
 Operation ID: `update_service_api_v1_projects__project_id__hosts__host_id__ports__port_id__services__service_id__put`.
 
-Обработчик: `update_service` — [backend/app/routers/assets.py:281](../backend/app/routers/assets.py#L281).
+Обработчик: `update_service` — [backend/app/routers/assets.py:282](../backend/app/routers/assets.py#L282).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1930,7 +1930,7 @@ Operation ID: `update_service_api_v1_projects__project_id__hosts__host_id__ports
 
 Operation ID: `delete_service_api_v1_projects__project_id__hosts__host_id__ports__port_id__services__service_id__delete`.
 
-Обработчик: `delete_service` — [backend/app/routers/assets.py:305](../backend/app/routers/assets.py#L305).
+Обработчик: `delete_service` — [backend/app/routers/assets.py:306](../backend/app/routers/assets.py#L306).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1954,7 +1954,7 @@ JS-файлы проекта с находками (пагинация) — ра
 
 Operation ID: `list_js_files_api_v1_projects__project_id__js_files_get`.
 
-Обработчик: `list_js_files` — [backend/app/routers/assets.py:320](../backend/app/routers/assets.py#L320).
+Обработчик: `list_js_files` — [backend/app/routers/assets.py:321](../backend/app/routers/assets.py#L321).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -1976,7 +1976,7 @@ Operation ID: `list_js_files_api_v1_projects__project_id__js_files_get`.
 
 Operation ID: `bulk_delete_js_files_api_v1_projects__project_id__js_files_bulk_delete_post`.
 
-Обработчик: `bulk_delete_js_files` — [backend/app/routers/assets.py:336](../backend/app/routers/assets.py#L336).
+Обработчик: `bulk_delete_js_files` — [backend/app/routers/assets.py:337](../backend/app/routers/assets.py#L337).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -1999,7 +1999,7 @@ Operation ID: `bulk_delete_js_files_api_v1_projects__project_id__js_files_bulk_d
 
 Operation ID: `delete_js_for_host_api_v1_projects__project_id__js_files_hosts__host_id__delete`.
 
-Обработчик: `delete_js_for_host` — [backend/app/routers/assets.py:352](../backend/app/routers/assets.py#L352).
+Обработчик: `delete_js_for_host` — [backend/app/routers/assets.py:353](../backend/app/routers/assets.py#L353).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -2023,7 +2023,7 @@ Zip-архив найденных .js. Файлы в БД не хранятся 
 
 Operation ID: `download_js_archive_api_v1_projects__project_id__js_files_archive_get`.
 
-Обработчик: `download_js_archive` — [backend/app/routers/assets.py:365](../backend/app/routers/assets.py#L365).
+Обработчик: `download_js_archive` — [backend/app/routers/assets.py:366](../backend/app/routers/assets.py#L366).
 
 Явные dependencies: `require_project_access`, `get_current_user`, `get_db`.
 
@@ -2044,7 +2044,7 @@ Operation ID: `download_js_archive_api_v1_projects__project_id__js_files_archive
 
 Operation ID: `list_endpoints_api_v1_projects__project_id__hosts__host_id__endpoints_get`.
 
-Обработчик: `list_endpoints` — [backend/app/routers/assets.py:384](../backend/app/routers/assets.py#L384).
+Обработчик: `list_endpoints` — [backend/app/routers/assets.py:385](../backend/app/routers/assets.py#L385).
 
 Явные dependencies: `require_project_access`, `get_db`.
 
@@ -2065,7 +2065,7 @@ Operation ID: `list_endpoints_api_v1_projects__project_id__hosts__host_id__endpo
 
 Operation ID: `create_endpoint_api_v1_projects__project_id__hosts__host_id__endpoints_post`.
 
-Обработчик: `create_endpoint` — [backend/app/routers/assets.py:396](../backend/app/routers/assets.py#L396).
+Обработчик: `create_endpoint` — [backend/app/routers/assets.py:410](../backend/app/routers/assets.py#L410).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -2083,13 +2083,37 @@ Operation ID: `create_endpoint_api_v1_projects__project_id__hosts__host_id__endp
 | 201 | Successful Response | application/json: EndpointOut |
 | 422 | Validation Error | application/json: HTTPValidationError |
 
+### PUT /api/v1/projects/{project_id}/hosts/{host_id}/endpoint-group
+
+Меняет адрес группы эндпоинтов в пределах доступного проекта.
+
+Operation ID: `set_endpoint_group_host_api_v1_projects__project_id__hosts__host_id__endpoint_group_put`.
+
+Обработчик: `set_endpoint_group_host` — [backend/app/routers/assets.py:397](../backend/app/routers/assets.py#L397).
+
+Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
+
+| Параметр | Где | Тип | Обязательный | Ограничения/по умолчанию |
+| --- | --- | --- | --- | --- |
+| `project_id` | path | `integer` | да | — |
+| `host_id` | path | `integer` | да | — |
+| `Origin` | header | `string \| null` | нет | — |
+| `access_token` | cookie | `string \| null` | нет | — |
+
+Тело: `application/json`, схема `EndpointGroupHostUpdate`, обязательно.
+
+| HTTP | Ответ | Тип/схема |
+| --- | --- | --- |
+| 200 | Successful Response | application/json: object |
+| 422 | Validation Error | application/json: HTTPValidationError |
+
 ### PUT /api/v1/projects/{project_id}/hosts/{host_id}/endpoints/{endpoint_id}
 
 Обновляет endpoint.
 
 Operation ID: `update_endpoint_api_v1_projects__project_id__hosts__host_id__endpoints__endpoint_id__put`.
 
-Обработчик: `update_endpoint` — [backend/app/routers/assets.py:411](../backend/app/routers/assets.py#L411).
+Обработчик: `update_endpoint` — [backend/app/routers/assets.py:425](../backend/app/routers/assets.py#L425).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 
@@ -2114,7 +2138,7 @@ Operation ID: `update_endpoint_api_v1_projects__project_id__hosts__host_id__endp
 
 Operation ID: `delete_endpoint_api_v1_projects__project_id__hosts__host_id__endpoints__endpoint_id__delete`.
 
-Обработчик: `delete_endpoint` — [backend/app/routers/assets.py:427](../backend/app/routers/assets.py#L427).
+Обработчик: `delete_endpoint` — [backend/app/routers/assets.py:441](../backend/app/routers/assets.py#L441).
 
 Явные dependencies: `enforce_csrf`, `get_current_user`, `require_project_access`, `get_db`.
 

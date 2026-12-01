@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseSwaggerDocuments } from "./swaggerEndpoints";
 
-const parse = (value: unknown, host = "unknown") => parseSwaggerDocuments([{ name: "api.json", value }], host);
+const parse = (value: unknown, host = "") => parseSwaggerDocuments([{ name: "api.json", value }], host);
 
 describe("Swagger/OpenAPI endpoint preview", () => {
   it.each(["1.0", "1.1", "1.2"])("reads Swagger %s API Declarations", (version) => {
@@ -28,8 +28,30 @@ describe("Swagger/OpenAPI endpoint preview", () => {
   });
   it("uses a selected project host when servers are missing or relative", () => {
     const doc = { openapi: "3.0.0", servers: [{ url: "/api" }], paths: { "/pets": { get: {} } } };
-    expect(parse(doc).lines).toEqual(["GET https://unknown/api/pets"]);
+    expect(() => parse(doc)).toThrow("Select a project host");
     expect(parse(doc, "api.test").lines).toEqual(["GET https://api.test/api/pets"]);
+  });
+  it.each([
+    { swaggerVersion: "1.2", apis: [{ path: "/pets", operations: [{ method: "GET" }] }] },
+    { swagger: "2.0", paths: { "/pets": { get: {} } } },
+    { openapi: "3.1.0", paths: { "/pets": { get: {} } } },
+  ])("requires a host for missing server metadata", (doc) => {
+    expect(() => parse(doc)).toThrow("Select a project host");
+    expect(parse(doc, "[2001:db8::8]:8443").lines).toEqual(["GET https://[2001:db8::8]:8443/pets"]);
+  });
+  it("keeps a declared server when other routes need a host", () => {
+    const doc = { openapi: "3.1.0", paths: { "/one": { get: {} }, "/two": { get: { servers: [{ url: "https://known.test" }] } } } };
+    expect(parse(doc, "manual.test").lines).toEqual(["GET https://manual.test/one", "GET https://known.test/two"]);
+  });
+  it("preserves the declared Swagger scheme when only the hostname is missing", () => {
+    const spec = { swagger: "2.0", schemes: ["http"], basePath: "/api", paths: { "/pets": { get: {} } } };
+    expect(parse(spec, "custom.example:8080").lines).toEqual(["GET http://custom.example:8080/api/pets"]);
+  });
+  it("resolves an empty server against the chosen origin and honors a literal host called unknown", () => {
+    const paths = { "/ping": { get: {} } };
+    expect(parse({ openapi: "3.1.0", servers: [{ url: "" }], paths }, "custom.example").lines)
+      .toEqual(["GET https://custom.example/ping"]);
+    expect(parse({ swagger: "2.0", host: "unknown", paths }).lines).toEqual(["GET https://unknown/ping"]);
   });
   it("resolves local and uploaded JSON references without fetching URLs", () => {
     expect(parseSwaggerDocuments([
